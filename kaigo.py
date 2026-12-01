@@ -3,14 +3,18 @@
 介護サービス情報公表システムは、全国の介護サービス事業所をサービス種類別に
 CSV で公開している（1 サービス種類 = 1 全国 CSV）。各 CSV は UTF-8 BOM 付き・
 同一の 24 列スキーマ。本モジュールは全サービス種類の CSV を取得し、列を英語名へ
-そろえて 1 本の NDJSON に統合する。型変換・座標クレンジングは dbt（stg / mart）で行う。
+そろえて 1 本の NDJSON に統合する。各行は読んだ CSV の sha256 を source_sha256 に持ち、
+取得した CSV の一覧（source_file）も書き出す。型変換・座標クレンジングは dbt（stg / mart）で行う。
 """
 
 import csv
 import json
-import urllib.request
 from pathlib import Path
 
+import source_file
+from shared.fetch import fetch_file
+
+PAGE_URL = "https://www.mhlw.go.jp/stf/kaigo-kouhyou_opendata.html"
 BASE_URL = "https://www.mhlw.go.jp/content/12300000/jigyosho_{code}.csv"
 
 # サービス種類コード。介護サービス情報公表システム オープンデータ一覧に対応する
@@ -57,16 +61,19 @@ FIELDS: list[str | None] = [
 _KEYS = [f for f in FIELDS if f is not None]
 
 
-def _fetch_rows(code: str) -> list[list[str]]:
-    """1 サービス種類の全国 CSV を取得し、ヘッダを除くデータ行を返す。"""
-    with urllib.request.urlopen(BASE_URL.format(code=code)) as resp:
-        text = resp.read().decode("utf-8-sig")
-    reader = csv.reader(text.splitlines())
-    rows = list(reader)
-    return rows[1:]  # ヘッダ行を除く
+def _fetch_rows(code: str, work_dir: Path) -> tuple[list[list[str]], dict]:
+    """1 サービス種類の全国 CSV を取得し、ヘッダを除くデータ行と source_file の 1 行を返す。"""
+    path = work_dir / f"jigyosho_{code}.csv"
+    source = fetch_file(BASE_URL.format(code=code), path) | {"page_url": PAGE_URL}
+    try:
+        text = path.read_text(encoding="utf-8-sig")
+    finally:
+        path.unlink(missing_ok=True)
+    rows = list(csv.reader(text.splitlines()))
+    return rows[1:], source  # ヘッダ行を除く
 
 
-def _to_record(row: list[str]) -> dict[str, str | None]:
+def _to_record(row: list[str], source_sha256: str) -> dict[str, str | None]:
     """24 列の 1 行を英語キーのレコードへ変換する。空文字は None にする。"""
     padded = row + [""] * (len(FIELDS) - len(row))
     record: dict[str, str | None] = {}
@@ -75,18 +82,23 @@ def _to_record(row: list[str]) -> dict[str, str | None]:
             continue
         value = value.strip()
         record[key] = value or None
+    record["source_sha256"] = source_sha256
     return record
 
 
-def download_and_flatten(ndjson_path: Path) -> int:
-    """全サービス種類の CSV を取得し、統合 NDJSON を書き出す。行数を返す。"""
+def download_and_flatten(ndjson_path: Path, source_file_path: Path) -> int:
+    """全サービス種類の CSV を取得し、統合 NDJSON と source_file を書き出す。行数を返す。"""
     rows = 0
+    sources = []
     with ndjson_path.open("w", encoding="utf-8") as out:
         for code in SERVICE_CODES:
-            for row in _fetch_rows(code):
+            data, source = _fetch_rows(code, source_file_path.parent)
+            sources.append(source)
+            for row in data:
                 if not any(row):
                     continue
-                record = _to_record(row)
+                record = _to_record(row, source["sha256"])
                 out.write(json.dumps(record, ensure_ascii=False) + "\n")
                 rows += 1
+    source_file.write(sources, source_file_path)
     return rows

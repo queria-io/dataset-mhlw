@@ -37,6 +37,7 @@ from read_json(
         'hours_holiday': 'VARCHAR',
         'closed_days': 'VARCHAR',
         'available_days_note': 'VARCHAR',
-        'capacity': 'VARCHAR'
+        'capacity': 'VARCHAR',
+        'source_sha256': 'VARCHAR'
     }
 )

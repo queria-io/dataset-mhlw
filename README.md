@@ -27,11 +27,14 @@
 | `kouseikyoku.insured_institution` | 全国の保険医療機関・保険薬局。1 行が 1 医療機関コード |
 | `iryo_joho_net.facility` | 医療情報ネットの病院・診療所・歯科診療所・助産所・薬局。1 行が 1 施設 |
 | `iryo_joho_net.speciality` | 医療情報ネットの診療科。1 行が施設 × 診療科 |
+| `iryo_joho_net.source_file` | 医療情報ネットから取得したファイル。1 行が 1 ファイル |
 | `hellowork.office` | ハローワークの所在地。1 行が所在地一覧の 1 行（本所・出張所・分室・庁舎・プラザなど） |
 | `hellowork.jurisdiction` | ハローワークの管轄区域。1 行が 1 安定所 |
 | `hellowork.jurisdiction_area` | 管轄区域を項目ごとに分けたもの。1 行が安定所 × 項目 |
 | `kaigo.establishment` | 全国の介護サービス事業所。1 行が事業所 × サービス種類 |
+| `kaigo.source_file` | 介護サービス情報公表システムから取得したファイル。1 行が 1 ファイル |
 | `shougai.establishment` | 全国の障害福祉サービス等事業所。1 行が事業所 × サービス種類 |
+| `shougai.source_file` | 障害福祉サービス等情報公表システムから取得したファイル。1 行が 1 ファイル |
 | `ndb.health_checkup` | 特定健診の検査値の分布。検査項目 × 都道府県 × 検査値階層 × 性 × 年齢階級ごとの受診者数 |
 | `jisatsu.suicide_municipality` | 市区町村別・年別の自殺者数。年 × 集計地 × 市区町村 × 性 × 属性区分 × 区分 |
 | `jisatsu.suicide_municipality_monthly` | 市区町村別・月別の自殺者数。年月 × 集計地 × 市区町村 × 性 × 年齢階級 |
@@ -132,6 +135,7 @@ ORDER BY clinics DESC;
 | `latitude` / `longitude` / `geometry` | 位置（欠測の 0.0 と国外の値は NULL） |
 | `url` | ホームページ |
 | `general_beds` ほか / `total_beds` | 病床数（病院と診療所） |
+| `source_sha256` | この行を読んだファイルの SHA-256。`source_file` の `sha256` と結合すると、取得した URL と日時を確認できます |
 
 - `speciality` は病院・診療所・歯科診療所の 施設 × 診療科 で、`id` で `facility` と結合します。診療時間・休診日は収録していません
 
@@ -166,6 +170,7 @@ ORDER BY a.office_name, a.item_order;
 | `latitude` / `longitude` / `geometry` | 位置（欠測・国外誤登録は NULL） |
 | `corporate_number` / `corporate_name` | 法人番号（`houjin_bangou` と結合可）・法人名 |
 | `capacity` | 定員 |
+| `source_sha256` | この行を読んだファイルの SHA-256。`source_file` の `sha256` と結合すると、取得した URL と日時を確認できます |
 
 - 事業所が同じでも、提供するサービス種類が異なると別の行になります
 - 緯度経度は、元データに欠測（0.0）や日本国外の明らかな誤登録が混ざるため、日本の範囲内（緯度 20〜46、経度 122〜154）の値だけを採用し、それ以外は NULL にしています。地図に出すときは NULL を除いてください
@@ -187,6 +192,7 @@ ORDER BY a.office_name, a.item_order;
 | `corporate_number` / `corporate_name` | 法人番号（`houjin_bangou` と結合可）・法人名 |
 | `capacity` | 定員（定員概念のないサービスは NULL） |
 | `hours_weekday` / `hours_saturday` / `hours_sunday` / `hours_holiday` | 利用可能な時間帯 |
+| `source_sha256` | この行を読んだファイルの SHA-256。`source_file` の `sha256` と結合すると、取得した URL と日時を確認できます |
 
 - 事業所が同じでも、提供するサービス種類が異なると別の行になります。緯度経度の扱いは kaigo と同じです
 - `corporate_number` は原典の値をそのまま持っています。基本は 13 桁ですが、桁数の異なる値も一部に含まれます

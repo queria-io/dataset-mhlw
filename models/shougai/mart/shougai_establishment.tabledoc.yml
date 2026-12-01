@@ -89,3 +89,6 @@ columns:
   - name: system_no
     title: システム番号
     description: 障害福祉サービス等情報公表システム内の固有番号（連番）
+  - name: source_sha256
+    title: 元のファイルの SHA-256
+    description: この行を読んだファイルの SHA-256 です。source_file の sha256 に当たります

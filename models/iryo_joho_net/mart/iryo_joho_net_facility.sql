@@ -29,6 +29,7 @@ select
     tuberculosis_beds,
     infectious_beds,
     total_beds,
-    as_of
+    as_of,
+    source_sha256
 from {{ ref('stg_iryo_joho_net_facility') }}
 order by city_code, id

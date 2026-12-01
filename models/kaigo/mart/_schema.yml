@@ -30,3 +30,16 @@ models:
       - name: meets_ltci_standard
       - name: meets_disability_welfare_standard
       - name: note
+      - name: source_sha256
+
+  - name: kaigo_source_file
+    access: public
+    columns:
+      - name: url
+      - name: page_url
+      - name: sha256
+      - name: bytes
+      - name: media_type
+      - name: retrieved_at
+      - name: etag
+      - name: last_modified

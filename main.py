@@ -46,6 +46,10 @@ IRYO_JOHO_NET_FACILITY_NDJSON_PATH = WORK_DIR / "iryo_joho_net_facility.ndjson"
 IRYO_JOHO_NET_SPECIALITY_NDJSON_PATH = WORK_DIR / "iryo_joho_net_speciality.ndjson"
 HELLOWORK_OFFICE_NDJSON_PATH = WORK_DIR / "hellowork_office.ndjson"
 HELLOWORK_JURISDICTION_NDJSON_PATH = WORK_DIR / "hellowork_jurisdiction.ndjson"
+# 取得したファイルの一覧 (source_file)。主題ごとに 1 つ
+KAIGO_SOURCE_FILE_PATH = WORK_DIR / "kaigo_source_file.parquet"
+SHOUGAI_SOURCE_FILE_PATH = WORK_DIR / "shougai_source_file.parquet"
+IRYO_JOHO_NET_SOURCE_FILE_PATH = WORK_DIR / "iryo_joho_net_source_file.parquet"
 
 
 def dbt_build() -> None:
@@ -60,11 +64,11 @@ def main() -> None:
     WORK_DIR.mkdir(exist_ok=True)
 
     logger.info("1/10: kaigo (介護サービス事業所)")
-    rows = kaigo.download_and_flatten(KAIGO_NDJSON_PATH)
+    rows = kaigo.download_and_flatten(KAIGO_NDJSON_PATH, KAIGO_SOURCE_FILE_PATH)
     logger.info(f"  kaigo_establishment.ndjson: {rows} rows")
 
     logger.info("2/10: shougai (障害福祉サービス等事業所)")
-    rows = shougai.download_and_flatten(SHOUGAI_NDJSON_PATH)
+    rows = shougai.download_and_flatten(SHOUGAI_NDJSON_PATH, SHOUGAI_SOURCE_FILE_PATH)
     logger.info(f"  shougai_establishment.ndjson: {rows} rows")
 
     logger.info("3/10: ndb (特定健診 検査値分布)")
@@ -87,7 +91,7 @@ def main() -> None:
 
     logger.info("7/10: iryo_joho_net (医療情報ネット)")
     facilities, specialities = iryo_joho_net.download_and_flatten(
-        IRYO_JOHO_NET_FACILITY_NDJSON_PATH, IRYO_JOHO_NET_SPECIALITY_NDJSON_PATH
+        IRYO_JOHO_NET_FACILITY_NDJSON_PATH, IRYO_JOHO_NET_SPECIALITY_NDJSON_PATH, IRYO_JOHO_NET_SOURCE_FILE_PATH
     )
     logger.info(f"  iryo_joho_net_facility.ndjson: {facilities} rows, iryo_joho_net_speciality.ndjson: {specialities} rows")
 

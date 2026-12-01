@@ -31,7 +31,8 @@ with typed as (
         try_cast(tuberculosis_beds as INTEGER) as tuberculosis_beds,
         try_cast(infectious_beds as INTEGER) as infectious_beds,
         try_cast(total_beds as INTEGER) as total_beds,
-        cast(as_of as DATE) as as_of
+        cast(as_of as DATE) as as_of,
+        source_sha256
     from {{ ref('raw_iryo_joho_net_facility') }}
 )
 
