@@ -3,3 +3,4 @@ version: 2
 models:
   - name: raw_iryo_joho_net_facility
   - name: raw_iryo_joho_net_speciality
+  - name: raw_iryo_joho_net_source_file

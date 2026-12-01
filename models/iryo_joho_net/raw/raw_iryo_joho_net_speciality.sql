@@ -12,6 +12,7 @@ from read_json(
         'as_of': 'VARCHAR',
         'id': 'VARCHAR',
         'speciality_code': 'VARCHAR',
-        'speciality_name': 'VARCHAR'
+        'speciality_name': 'VARCHAR',
+        'source_sha256': 'VARCHAR'
     }
 )

@@ -31,6 +31,7 @@ from read_json(
         'shared_with_disability': 'VARCHAR',
         'meets_ltci_standard': 'VARCHAR',
         'meets_disability_welfare_standard': 'VARCHAR',
-        'note': 'VARCHAR'
+        'note': 'VARCHAR',
+        'source_sha256': 'VARCHAR'
     }
 )

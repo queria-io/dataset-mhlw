@@ -30,7 +30,8 @@ with typed as (
         shared_with_disability,
         meets_ltci_standard,
         meets_disability_welfare_standard,
-        note
+        note,
+        source_sha256
     from {{ ref('raw_establishment') }}
 )
 

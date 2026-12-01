@@ -30,6 +30,7 @@ from read_json(
         'psychiatric_beds': 'VARCHAR',
         'tuberculosis_beds': 'VARCHAR',
         'infectious_beds': 'VARCHAR',
-        'total_beds': 'VARCHAR'
+        'total_beds': 'VARCHAR',
+        'source_sha256': 'VARCHAR'
     }
 )

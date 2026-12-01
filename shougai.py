@@ -4,18 +4,21 @@
 事業所をサービス種類別に CSV で公開している（1 サービス種類 = 1 全国 CSV を ZIP 化）。
 各 CSV は UTF-8 BOM 付き・同一の 29 列スキーマ。本モジュールは公開ページから最新の
 提供時点（YYYYMM）を特定し、全サービス種類の ZIP を取得して CSV を取り出し、列を
-英語名へそろえて 1 本の NDJSON に統合する。型変換・座標クレンジングは dbt（stg / mart）
+英語名へそろえて 1 本の NDJSON に統合する。各行は読んだ ZIP の sha256 を source_sha256 に持ち、
+取得した ZIP の一覧（source_file）も書き出す。型変換・座標クレンジングは dbt（stg / mart）
 で行う。
 """
 
 import csv
-import io
 import json
 import re
 import urllib.error
 import urllib.request
 import zipfile
 from pathlib import Path
+
+import source_file
+from shared.fetch import fetch_file
 
 INDEX_URL = "https://www.wam.go.jp/content/wamnet/pcpub/top/sfkopendata/"
 ZIP_URL = (
@@ -84,42 +87,52 @@ def _latest_period() -> str:
     return max(periods) if periods else FALLBACK_PERIOD
 
 
-def _fetch_rows(period: str, code: str) -> list[list[str]]:
-    """1 サービス種類の ZIP を取得し、CSV のヘッダを除くデータ行を返す。
-    未提供のサービス種類（HTTP エラー）は空リストを返す。"""
+def _fetch_rows(period: str, code: str, work_dir: Path) -> tuple[list[list[str]], dict | None]:
+    """1 サービス種類の ZIP を取得し、CSV のヘッダを除くデータ行と source_file の 1 行を返す。
+    未提供のサービス種類（HTTP エラー）は空リストと None を返す。"""
     url = ZIP_URL.format(period=period, code=code)
+    path = work_dir / f"sfkopendata_{period}_{code}.zip"
     try:
-        with urllib.request.urlopen(url) as resp:
-            blob = resp.read()
+        source = fetch_file(url, path) | {"page_url": INDEX_URL}
     except urllib.error.HTTPError:
-        return []
-    with zipfile.ZipFile(io.BytesIO(blob)) as zf:
-        name = zf.namelist()[0]
-        text = zf.read(name).decode("utf-8-sig")
+        return [], None
+    try:
+        with zipfile.ZipFile(path) as zf:
+            name = zf.namelist()[0]
+            text = zf.read(name).decode("utf-8-sig")
+    finally:
+        path.unlink(missing_ok=True)
     rows = list(csv.reader(text.splitlines()))
-    return rows[1:]  # ヘッダ行を除く
+    return rows[1:], source  # ヘッダ行を除く
 
 
-def _to_record(row: list[str]) -> dict[str, str | None]:
+def _to_record(row: list[str], source_sha256: str) -> dict[str, str | None]:
     """29 列の 1 行を英語キーのレコードへ変換する。空文字は None にする。"""
     padded = row + [""] * (len(FIELDS) - len(row))
     record: dict[str, str | None] = {}
     for value, key in zip(padded, FIELDS):
         value = value.strip()
         record[key] = value or None
+    record["source_sha256"] = source_sha256
     return record
 
 
-def download_and_flatten(ndjson_path: Path) -> int:
-    """全サービス種類の CSV を取得し、統合 NDJSON を書き出す。行数を返す。"""
+def download_and_flatten(ndjson_path: Path, source_file_path: Path) -> int:
+    """全サービス種類の CSV を取得し、統合 NDJSON と source_file を書き出す。行数を返す。"""
     period = _latest_period()
     rows = 0
+    sources = []
     with ndjson_path.open("w", encoding="utf-8") as out:
         for code in SERVICE_CODES:
-            for row in _fetch_rows(period, code):
+            data, source = _fetch_rows(period, code, source_file_path.parent)
+            if source is None:
+                continue
+            sources.append(source)
+            for row in data:
                 if not any(row):
                     continue
-                record = _to_record(row)
+                record = _to_record(row, source["sha256"])
                 out.write(json.dumps(record, ensure_ascii=False) + "\n")
                 rows += 1
+    source_file.write(sources, source_file_path)
     return rows

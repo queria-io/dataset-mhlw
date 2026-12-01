@@ -34,5 +34,6 @@ select
     hours_holiday,
     closed_days,
     available_days_note,
-    system_no
+    system_no,
+    source_sha256
 from {{ ref('stg_shougai_establishment') }}

@@ -28,6 +28,7 @@ models:
       - name: infectious_beds
       - name: total_beds
       - name: as_of
+      - name: source_sha256
   - name: iryo_joho_net_speciality
     access: public
     columns:
@@ -35,3 +36,16 @@ models:
       - name: speciality_code
       - name: speciality_name
       - name: as_of
+      - name: source_sha256
+
+  - name: iryo_joho_net_source_file
+    access: public
+    columns:
+      - name: url
+      - name: page_url
+      - name: sha256
+      - name: bytes
+      - name: media_type
+      - name: retrieved_at
+      - name: etag
+      - name: last_modified

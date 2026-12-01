@@ -36,7 +36,8 @@ with typed as (
         hours_holiday,
         closed_days,
         available_days_note,
-        try_cast(capacity as INTEGER) as capacity
+        try_cast(capacity as INTEGER) as capacity,
+        source_sha256
     from {{ ref('raw_shougai_establishment') }}
 )
 
