@@ -21,7 +21,8 @@ jobs:
     uses: queria-io/dataset-shared/.github/workflows/sync.yml@main
     with:
       dataset_name: mhlw
-      # 日本国内の実行で取得と dbt に約 55 分かかった
-      timeout_minutes: 120
+      # 日本国内の実行で取得と dbt に約 55 分かかった。食品等営業許可の座標の無い所在地（約 6 万）の geocode が足される
+      timeout_minutes: 180
     secrets:
       DISCORD_WEBHOOK_URL: ${{ secrets.DISCORD_WEBHOOK_URL }}
+      QUERIA_API_KEY: ${{ secrets.QUERIA_API_KEY }}
