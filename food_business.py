@@ -15,6 +15,7 @@ CSV は .queria/food_business/<自治体コード>.csv にそのまま置き、d
 import http.cookiejar
 import logging
 import re
+import time
 import urllib.parse
 import urllib.request
 from pathlib import Path
@@ -34,8 +35,20 @@ _SESSION = re.compile(r'name="_sessionId" value="([^"]+)"')
 _JURISDICTION = re.compile(r'id="sidA_N(\d{5})"')
 
 
-def jurisdiction_codes() -> list[str]:
-    """オープンデータの画面から、ファイルのある自治体コードを返す。"""
+def jurisdiction_codes(retries: int = 3) -> list[str]:
+    """オープンデータの画面から、ファイルのある自治体コードを返す。接続の失敗は間隔を延ばして取り直す。"""
+    for attempt in range(retries + 1):
+        try:
+            return _jurisdiction_codes()
+        except OSError as error:
+            if attempt == retries:
+                raise
+            logger.warning("retry the open data page in %ds (%s)", 10 * 2**attempt, error)
+            time.sleep(10 * 2**attempt)
+    raise AssertionError("unreachable")
+
+
+def _jurisdiction_codes() -> list[str]:
     opener = urllib.request.build_opener(urllib.request.HTTPCookieProcessor(http.cookiejar.CookieJar()))
     with opener.open(PAGE_URL, timeout=60) as response:
         top = response.read().decode("utf-8")

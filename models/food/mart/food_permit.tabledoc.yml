@@ -45,7 +45,7 @@ columns:
     dimension: categorical
   - name: application_type
     title: 申請区分
-    description: 許可 / 届出
+    description: 許可 / 届出 / 許可(廃業) / 届出(廃業)。廃業の届出があった行は「(廃業)」が付き、closed_date に日付が入る
     dimension: categorical
   - name: address
     title: 営業施設の所在地
