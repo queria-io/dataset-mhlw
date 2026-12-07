@@ -1,0 +1,7 @@
+version: 2
+
+models:
+  - name: int_food_geocode
+    columns:
+      - name: address
+        data_tests: [unique, not_null]

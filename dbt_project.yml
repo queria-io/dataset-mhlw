@@ -69,6 +69,8 @@ models:
         +materialized: table
       stg:
         +materialized: view
+      intermediate:
+        +materialized: table
       mart:
         +materialized: table
     plans:
