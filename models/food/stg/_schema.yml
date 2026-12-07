@@ -1,0 +1,5 @@
+version: 2
+
+models:
+  - name: stg_food_permit
+  - name: stg_food_source_file

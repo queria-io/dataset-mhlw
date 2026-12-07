@@ -1,0 +1,5 @@
+$schema: https://tabledoc.queria.io/schemas/table/v1.json
+description: |-
+  食品衛生申請等システムの食品等営業許可・届出のオープンデータの生データ。
+  自治体ごとの CSV を、列の名前だけ英語にして読み込む。
+hidden: true

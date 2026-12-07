@@ -64,6 +64,13 @@ models:
         +materialized: table
       mart:
         +materialized: table
+    food:
+      raw:
+        +materialized: table
+      stg:
+        +materialized: view
+      mart:
+        +materialized: table
     plans:
       raw:
         +materialized: table
