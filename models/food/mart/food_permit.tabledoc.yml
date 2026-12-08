@@ -64,7 +64,7 @@ columns:
     description: source は配布元の値、geocoder は所在地（address）を Queria の geocoder で引いた値。緯度経度が無ければ NULL
   - name: geocoding_level
     title: geocoder の一致の細かさ
-    description: geocoder で引いた行だけ。pref（都道府県）・city（市区町村）・machiaza（町字）とそれより細かい段階。pref と city の行は緯度経度を入れない
+    description: geocoder で引いた行だけ。prefecture（都道府県）・city（市区町村）・larger_section_town（大字・町）とそれより細かい段階。prefecture と city の行は緯度経度を入れない
   - name: phone
     title: 電話番号
   - name: corporate_number
