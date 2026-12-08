@@ -39,8 +39,8 @@ from {{ ref('stg_food_permit') }} as p
 left join (
     select
         address,
-        case when match_level not in ('pref', 'city') then latitude end as latitude,
-        case when match_level not in ('pref', 'city') then longitude end as longitude,
+        case when match_level not in ('prefecture', 'city') then latitude end as latitude,
+        case when match_level not in ('prefecture', 'city') then longitude end as longitude,
         match_level as geocoding_level
     from {{ ref('int_food_geocode') }}
 ) as g on p.latitude is null and g.address = p.address
