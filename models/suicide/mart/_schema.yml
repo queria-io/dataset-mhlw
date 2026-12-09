@@ -1,0 +1,34 @@
+version: 2
+
+models:
+  - name: suicides_by_city_annual
+    access: public
+    columns:
+      - name: year
+      - name: location_basis
+      - name: prefecture_code
+      - name: local_government_code
+      - name: city_code
+      - name: municipality
+      - name: area_level
+      - name: sex
+      - name: attribute
+      - name: category
+      - name: parent_category
+      - name: count
+  - name: suicides_by_city_monthly
+    access: public
+    columns:
+      - name: year
+      - name: month
+      - name: status
+      - name: location_basis
+      - name: prefecture_code
+      - name: local_government_code
+      - name: city_code
+      - name: municipality
+      - name: area_level
+      - name: sex
+      - name: attribute
+      - name: category
+      - name: count

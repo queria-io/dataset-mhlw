@@ -1,0 +1,5 @@
+version: 2
+
+models:
+  - name: raw_disability_welfare_establishments
+  - name: raw_disability_welfare_source_files

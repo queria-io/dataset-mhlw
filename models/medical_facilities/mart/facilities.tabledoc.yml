@@ -1,0 +1,97 @@
+$schema: https://tabledoc.queria.io/schemas/table/v1.json
+title:
+  ja: 医療機関・薬局の所在地（医療情報ネット）
+  en: Locations of medical institutions and pharmacies (Medical Information Net)
+description:
+  ja: |-
+    医療情報ネット（ナビイ）に載っている全国の病院・診療所・歯科診療所・助産所・薬局の名称・所在地・緯度経度・ホームページ・病床数です。1 行が 1 施設で、半年ごと（6 月 1 日・12 月 1 日時点）に更新されます。
+
+    - id は医療情報ネットが振る番号で、保険医療機関コードではありません。医療機関コードは health_insurance.insured_institutions にあります
+    - 病床数は病院と診療所だけが持ちます
+    - 緯度経度の欠測（元データの 0.0）と日本の範囲外の値は NULL です
+  en: |-
+    The names, locations, coordinates, websites, and bed counts of hospitals, clinics, dental clinics, midwifery homes, and pharmacies nationwide listed on Medical Information Net (Navii). Each row is one facility. The data is updated twice a year, as of June 1 and December 1.
+
+    - id is a number assigned by Medical Information Net and is not the insured medical institution code. Medical institution codes are in health_insurance.insured_institutions
+    - Only hospitals and clinics have bed counts
+    - Missing coordinates (0.0 in the original data) and values outside Japan are NULL
+topics:
+  - 医療機関
+  - 病院
+  - 診療所
+  - 歯科
+  - 助産所
+  - 薬局
+  - 病床数
+  - GIS
+  - 医療情報ネット
+  - ナビイ
+  - 厚生労働省
+sources:
+  - newpage_43373
+columns:
+  - name: id
+    title: ID
+    description: 医療情報ネットが施設に振る番号。specialities と結合するキー。保険医療機関コードではない
+  - name: facility_type
+    title: 施設の種類
+    description: 病院／診療所／歯科診療所／助産所／薬局
+  - name: name
+    title: 正式名称
+  - name: name_kana
+    title: 正式名称（フリガナ）
+  - name: short_name
+    title: 略称
+  - name: short_name_kana
+    title: 略称（フリガナ）
+  - name: name_en
+    title: 英語表記
+  - name: prefecture_code
+    title: 都道府県コード
+    entity: prefecture
+  - name: city_code
+    title: 市区町村コード
+    description: 所在地の市区町村コード（5 桁）。local_government_code / address_br と結合できる
+    entity: city
+  - name: local_government_code
+    title: 地方公共団体コード
+    description: 市区町村コードに検査数字を付けた全国地方公共団体コード（6 桁）
+    entity: city
+  - name: address
+    title: 所在地
+  - name: latitude
+    title: 緯度
+    description: 十進度。欠測（元データの 0.0）と日本の範囲外の値は NULL
+  - name: longitude
+    title: 経度
+    description: 十進度。欠測（元データの 0.0）と日本の範囲外の値は NULL
+  - name: geometry
+    title: ジオメトリ
+    description: 緯度経度が有効な施設の位置（POINT）
+  - name: website_url
+    title: ホームページ
+  - name: general_beds
+    title: 一般病床数
+  - name: long_term_care_beds
+    title: 療養病床数
+  - name: long_term_care_medical_insurance_beds
+    title: 療養病床のうち医療保険適用
+  - name: long_term_care_insurance_beds
+    title: 療養病床のうち介護保険適用
+  - name: psychiatric_beds
+    title: 精神病床数
+    description: 病院のみ
+  - name: tuberculosis_beds
+    title: 結核病床数
+    description: 病院のみ
+  - name: infectious_beds
+    title: 感染症病床数
+    description: 病院のみ
+  - name: total_beds
+    title: 合計病床数
+  - name: as_of
+    title: 時点
+    description: オープンデータの基準日（6 月 1 日または 12 月 1 日）
+  - name: source_sha256
+    title: 元のファイルの SHA-256
+    description: この行を読んだファイルの SHA-256 です。medical_facilities_source_files の sha256 と同じ値です

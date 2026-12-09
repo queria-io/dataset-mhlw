@@ -1,5 +1,0 @@
-version: 2
-
-models:
-  - name: stg_iryo_joho_net_facility
-  - name: stg_iryo_joho_net_source_file

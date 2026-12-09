@@ -1,0 +1,55 @@
+$schema: https://tabledoc.queria.io/schemas/table/v1.json
+title:
+  ja: ハローワークの管轄区域（項目別）
+  en: Hello Work jurisdictions (by item)
+description:
+  ja: |-
+    公共職業安定所（ハローワーク）の管轄区域を、管轄一覧表の読点で区切った項目ごとに 1 行にしたものです。市区町村の単位で管轄を地図に塗るときに使います。
+
+    - name_only が true の項目は「水戸市」「東海村」「猿島郡」のように市区町村・郡の名前だけです。郡はその郡の町村すべてを指します
+    - 「稲敷郡のうち阿見町」「青森市（黒石公共職業安定所の管轄区域を除く。）」のように絞り込みの付いた項目は name_only が false で、city_and_county に先頭の市区町村・郡の名前が入ります
+    - 「倉敷市のうち児島稗田町、児島柳田町」のように町・字が続くとき、後ろの項目（児島柳田町）は町・字の名前です。字の名前は市区町村と同じ語尾を持つことがあるので、after_partial が true の行は市区町村の一覧と照合して確認してください
+    - 市区町村コードは持ちません。名前で市区町村の一覧と照合してください。合併・改称の前の名前が残っていることがあります
+  en: |-
+    The jurisdiction of each public employment security office (Hello Work), split into one row per item separated by Japanese commas in the jurisdiction list. Use it to shade jurisdictions on a map by municipality.
+
+    - Items with name_only true consist only of a municipality or district name, such as "水戸市", "東海村", or "猿島郡". A district refers to all towns and villages in that district
+    - Items with a qualification, such as "稲敷郡のうち阿見町" or "青森市（黒石公共職業安定所の管轄区域を除く。）", have name_only false, and city_and_county holds the leading municipality or district name
+    - When town or village-section names follow, as in "倉敷市のうち児島稗田町、児島柳田町", the later item (児島柳田町) is the name of a town or section. Section names can end in the same suffix as municipalities, so check rows with after_partial true against the list of municipalities
+    - Municipality codes are not included. Match the names against the list of municipalities. Names from before mergers or renamings may remain
+topics:
+  - ハローワーク
+  - 公共職業安定所
+  - 管轄区域
+  - 市区町村
+  - 厚生労働省
+sources:
+  - roudoukyoku
+columns:
+  - name: prefecture_code
+    title: 都道府県コード
+    description: 都道府県コード（2 桁）
+    entity: prefecture
+  - name: prefecture
+    title: 都道府県名
+  - name: office_name
+    title: 安定所名
+    description: jurisdictions・offices と結合するキー
+  - name: office_kind
+    title: 種類
+    description: main=本所、branch=出張所、annex=分室
+  - name: item_order
+    title: 項目の順
+    description: 管轄区域の中の項目の順（1 から）
+  - name: area_text
+    title: 項目
+    description: 管轄区域を括弧の外の読点で区切った 1 項目（例 水戸市、稲敷郡のうち阿見町、川口荒谷）
+  - name: city_and_county
+    title: 市区町村・郡の名前
+    description: name_only の項目はその名前、「Xのうち…」「X（…）」の形の項目は X。町・字だけの項目は NULL
+  - name: name_only
+    title: 名前だけの項目
+    description: 項目が市区町村・郡の名前だけ（語尾が 市・区・町・村・郡 で、絞り込みが無い）なら true
+  - name: after_partial
+    title: 「のうち」の後ろ
+    description: 同じ安定所の前の項目に「のうち」があれば true。この行の項目は、前の項目の市区町村の中の町・字のことがある

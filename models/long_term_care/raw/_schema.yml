@@ -1,0 +1,5 @@
+version: 2
+
+models:
+  - name: raw_long_term_care_establishments
+  - name: raw_long_term_care_source_files

@@ -5,3 +5,7 @@ models:
     columns:
       - name: address
         data_tests: [unique, not_null]
+  - name: int_food_address
+    columns:
+      - name: address
+        data_tests: [unique, not_null]

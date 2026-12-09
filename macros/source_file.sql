@@ -6,7 +6,7 @@ select * from read_parquet('.queria/{{ topic }}_source_file.parquet')
 {# 取得したファイルの記録を型付けする #}
 {% macro source_file_stg(raw) %}
 select
-    url,
+    url as source_url,
     page_url,
     sha256,
     bytes,

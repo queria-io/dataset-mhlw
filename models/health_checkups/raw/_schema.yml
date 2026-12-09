@@ -1,0 +1,4 @@
+version: 2
+
+models:
+  - name: raw_checkup_results_by_prefecture

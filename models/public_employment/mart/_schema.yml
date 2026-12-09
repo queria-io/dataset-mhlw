@@ -1,0 +1,9 @@
+version: 2
+
+models:
+  - name: offices
+    access: public
+  - name: jurisdictions
+    access: public
+  - name: jurisdiction_areas
+    access: public
