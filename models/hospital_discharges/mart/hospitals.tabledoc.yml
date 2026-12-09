@@ -1,10 +1,18 @@
 $schema: https://tabledoc.queria.io/schemas/table/v1.json
-title: DPC 調査参加病院の施設概要
-description: |-
-  DPC 退院患者調査に参加した病院の年度別の施設概要です。所在市町村、施設類型、病床数、DPC 算定病床の入院基本料を持ちます（2016〜2023 年度）。
+title:
+  ja: DPC 調査参加病院の施設概要
+  en: Overview of hospitals in the DPC survey
+description:
+  ja: |-
+    DPC 退院患者調査に参加した病院の年度別の施設概要です。所在市町村、施設類型、病床数、DPC 算定病床の入院基本料を持ちます（2016〜2023 年度）。
 
-  - DPC 準備病院と出来高算定病院の告示番号は年度ごとに振り直されます。年度をまたいで病院を追うときは serial_number（前年度の告示番号）でつないでください
-  - 年度の途中で合併した病院は合併前と合併後の 2 行を持ち、告示番号が同じになることがあります。1 年度の中では notification_number と serial_number の組で一意です
+    - DPC 準備病院と出来高算定病院の告示番号は年度ごとに振り直されます。年度をまたいで同じ病院を追うときは、serial_number（前年度の告示番号）を使って前年度の行と結合してください
+    - 年度の途中で合併した病院は合併前と合併後の 2 行を持ち、告示番号が同じになることがあります。1 年度の中では notification_number と serial_number の組で一意です
+  en: |-
+    A fiscal-year overview of the hospitals that took part in the DPC discharged patient survey. It holds the municipality, facility group, bed counts, and basic admission fee of DPC-calculated beds, for fiscal 2016 to 2023.
+
+    - Notification numbers of DPC preparation hospitals and fee-for-service hospitals are reassigned every fiscal year. To follow a hospital across fiscal years, join the previous year's row using serial_number (the previous year's notification number)
+    - A hospital that merged during a fiscal year has two rows, before and after the merger, and they can have the same notification number. Within one fiscal year, notification_number and serial_number together are unique
 topics:
   - DPC
   - 病院

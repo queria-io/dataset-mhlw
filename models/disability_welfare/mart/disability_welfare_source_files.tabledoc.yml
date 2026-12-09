@@ -1,10 +1,18 @@
 $schema: https://tabledoc.queria.io/schemas/table/v1.json
-title: 障害福祉サービス等事業所の取得ファイル
-description: |-
-  障害福祉サービス等情報公表システムのオープンデータから取得したサービス種類ごとの ZIPの一覧です。1 行が 1 つのファイルです。
+title:
+  ja: 障害福祉サービス等事業所の取得ファイル
+  en: Files retrieved for disability welfare service providers
+description:
+  ja: |-
+    障害福祉サービス等情報公表システムのオープンデータから取得したサービス種類ごとの ZIP の一覧です。1 行が 1 つのファイルです。
 
-  - establishment の source_sha256 が、この表の sha256 に当たります
-  - ファイル本体は保存していません。source_url から取得し直せます
+    - disability_welfare_establishments の source_sha256 が、このテーブルの sha256 と同じ値です
+    - ファイル本体は保存していません。source_url から取得し直せます
+  en: |-
+    The list of ZIP files for each service type retrieved from the open data of the Disability Welfare Service Information Publication System. Each row is one file.
+
+    - source_sha256 in disability_welfare_establishments refers to the sha256 of this table
+    - The files themselves are not stored. They can be downloaded again from source_url
 topics:
   - 障害福祉
   - 取得ファイル

@@ -1,10 +1,18 @@
 $schema: https://tabledoc.queria.io/schemas/table/v1.json
-title: 医療機関の診療科（医療情報ネット）
-description: |-
-  病院・診療所・歯科診療所が医療情報ネット（ナビイ）で公表している診療科です。1 行が 施設 × 診療科です。
+title:
+  ja: 医療機関の診療科（医療情報ネット）
+  en: Medical specialties of institutions (Medical Information Net)
+description:
+  ja: |-
+    病院・診療所・歯科診療所が医療情報ネット（ナビイ）で公表している診療科です。1 行が 1 施設の 1 診療科です。
 
-  - 施設の名称や所在地は facility と id で結合してください
-  - 診療時間は収録していません
+    - 施設の名称や所在地は facilities と id で結合してください
+    - 診療時間は収録していません
+  en: |-
+    The medical specialties that hospitals, clinics, and dental clinics publish on Medical Information Net (Navii). Each row is one specialty of one facility.
+
+    - Join facilities by id for the facility name and location
+    - Opening hours are not included
 topics:
   - 診療科
   - 医療機関
@@ -18,7 +26,7 @@ sources:
 columns:
   - name: id
     title: ID
-    description: 医療情報ネットの施設の番号。facility と結合するキー
+    description: 医療情報ネットの施設の番号。facilities と結合するキー
   - name: speciality_code
     title: 診療科目コード
     description: 医療情報ネットの診療科目コード（5 桁）
@@ -29,4 +37,4 @@ columns:
     description: オープンデータの基準日（6 月 1 日または 12 月 1 日）
   - name: source_sha256
     title: 元のファイルの SHA-256
-    description: この行を読んだファイルの SHA-256 です。source_file の sha256 に当たります
+    description: この行を読んだファイルの SHA-256 です。medical_facilities_source_files の sha256 と同じ値です

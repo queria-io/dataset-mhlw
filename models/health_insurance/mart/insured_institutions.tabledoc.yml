@@ -1,12 +1,22 @@
 $schema: https://tabledoc.queria.io/schemas/table/v1.json
-title: 保険医療機関・保険薬局
-description: |-
-  全国の保険医療機関・保険薬局の医療機関コード・名称・所在地・電話番号・指定年月日・病床数・診療科です。地方厚生局が毎月公開する「コード内容別医療機関一覧表」を 8 局分まとめています。1 行が 1 医療機関コードです。
+title:
+  ja: 保険医療機関・保険薬局
+  en: Insured medical institutions and insurance pharmacies
+description:
+  ja: |-
+    全国の保険医療機関・保険薬局の医療機関コード・名称・所在地・電話番号・指定年月日・病床数・診療科です。地方厚生局が毎月公開する「コード内容別医療機関一覧表」を 8 局分まとめています。1 行が 1 医療機関コードです。
 
-  - 医療機関コードは 10 桁（都道府県 2 桁 + 点数表 1 桁 + 医療機関番号 7 桁）です
-  - 医科と歯科の両方の指定を受けた機関は点数表ごとに 2 行あります。もう一方の番号は annex_institution_number にあります
-  - 開設者と管理者は個人の氏名を含むため収録していません
-  - 局によって一覧の時点が 1 か月ずれることがあります（as_of）
+    - 医療機関コードは 10 桁（都道府県 2 桁 + 点数表 1 桁 + 医療機関番号 7 桁）です
+    - 医科と歯科の両方の指定を受けた機関は点数表ごとに 2 行あります。もう一方の番号は annex_institution_number にあります
+    - 開設者と管理者は個人の氏名を含むため収録していません
+    - 局によって一覧の時点が 1 か月ずれることがあります（as_of）
+  en: |-
+    The medical institution codes, names, addresses, phone numbers, designation dates, bed counts, and departments of insured medical institutions and insurance pharmacies nationwide. It combines the "List of Medical Institutions by Code Content" published monthly by the eight Regional Bureaus of Health and Welfare. Each row is one medical institution code.
+
+    - A medical institution code has 10 digits (2-digit prefecture + 1-digit fee schedule + 7-digit institution number)
+    - An institution designated for both medical and dental care has two rows, one per fee schedule. The number of the other is in annex_institution_number
+    - Founders and administrators are not included because they contain the names of individuals
+    - The list date can differ by one month between bureaus (as_of)
 topics:
   - 医療機関コード
   - 保険医療機関

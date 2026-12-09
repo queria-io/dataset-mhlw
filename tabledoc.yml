@@ -1,10 +1,17 @@
 $schema: https://tabledoc.queria.io/schemas/dataset/v1.json
 name: mhlw
-title: 厚生労働省
-description: |-
-  厚生労働省が公開する、全国の保険医療機関・保険薬局（医療機関コード）と医療機関・薬局の所在地、介護・障害福祉サービス事業所、特定健診の検査値の分布（NDB）、市区町村別の自殺者数、DPC 調査に参加した病院の MDC 別の退院患者数、ハローワーク（公共職業安定所）の所在地と管轄区域、飲食店などの食品等営業許可・届出です。行政事業レビューのシートが関係する計画・通知等として挙げる厚生労働省のサイトの PDF も、ページごとの本文を持ちます。事業所と医療情報ネットの施設は市区町村コードで他のデータセットと結合できます。
+title:
+  ja: 厚生労働省
+  en: Ministry of Health, Labour and Welfare (MHLW)
+description:
+  ja: |-
+    厚生労働省が公開する、全国の保険医療機関・保険薬局（医療機関コード）と医療機関・薬局の所在地、介護・障害福祉サービス事業所、特定健診の検査値の分布（NDB）、市区町村別の自殺者数、DPC 調査に参加した病院の MDC 別の退院患者数、ハローワーク（公共職業安定所）の所在地と管轄区域、飲食店などの食品等営業許可・届出です。行政事業レビューのシートが関係する計画・通知等として挙げる厚生労働省のサイトの PDF も、ページごとの本文を持ちます。事業所と医療情報ネットの施設は市区町村コードで他のデータセットと結合できます。
 
-  出典：厚生労働省（地方厚生局「コード内容別医療機関一覧表」、医療情報ネット オープンデータ、介護サービス情報公表システム、障害福祉サービス等情報公表システム、NDB オープンデータ、地域における自殺の基礎資料、DPC 導入の影響評価に係る調査「退院患者調査」、都道府県労働局所在地一覧、食品衛生申請等システム オープンデータ）を加工して作成。
+    出典：厚生労働省（地方厚生局「コード内容別医療機関一覧表」、医療情報ネット オープンデータ、介護サービス情報公表システム、障害福祉サービス等情報公表システム、NDB オープンデータ、地域における自殺の基礎資料、DPC 導入の影響評価に係る調査「退院患者調査」、都道府県労働局所在地一覧、食品衛生申請等システム オープンデータ）を加工して作成。
+  en: |-
+    Data published by the Ministry of Health, Labour and Welfare: insured medical institutions and insurance pharmacies nationwide (medical institution codes) and the locations of medical institutions and pharmacies; long-term care and disability welfare service providers; the distribution of specific health checkup test values (NDB); the number of suicides by municipality; the number of discharged patients by MDC at hospitals that took part in the DPC survey; the locations and jurisdictions of Hello Work (public employment security offices); and food business permits and notifications for restaurants and similar businesses. It also holds the text of each page of the PDFs on Ministry of Health, Labour and Welfare websites that the Administrative Project Review sheets list as related plans and notices. Providers and Medical Information Net facilities can be joined with other datasets by municipality code.
+
+    Source: Created by processing data of the Ministry of Health, Labour and Welfare (Regional Bureaus of Health and Welfare "List of Medical Institutions by Code Content", Medical Information Net open data, Long-term Care Service Information Publication System, Disability Welfare Service Information Publication System, NDB Open Data, Basic Data on Suicide in the Region, the survey on evaluating the impact of DPC introduction "Discharged Patient Survey", the list of prefectural labour bureau locations, and Food Sanitation Application System open data).
 image: cover.png
 topics:
   - 介護
