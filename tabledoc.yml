@@ -110,21 +110,21 @@ update_frequency: yearly
 schemas:
   - name: plans
     title: 計画・通知等
-  - name: kaigo
+  - name: long_term_care
     title: 介護サービス
-  - name: shougai
+  - name: disability_welfare
     title: 障害福祉サービス
-  - name: ndb
+  - name: health_checkups
     title: 特定健診（NDB）
-  - name: jisatsu
+  - name: suicide
     title: 自殺統計（市区町村別）
-  - name: dpc
+  - name: hospital_discharges
     title: DPC 退院患者調査
-  - name: kouseikyoku
+  - name: health_insurance
     title: 保険医療機関・保険薬局（地方厚生局）
-  - name: iryo_joho_net
+  - name: medical_facilities
     title: 医療情報ネット
-  - name: hellowork
+  - name: public_employment
     title: ハローワーク（公共職業安定所）
   - name: food
     title: 食品等営業許可・届出

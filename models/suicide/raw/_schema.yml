@@ -1,0 +1,5 @@
+version: 2
+
+models:
+  - name: raw_suicides_by_city_annual
+  - name: raw_suicides_by_city_monthly

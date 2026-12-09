@@ -1,5 +1,0 @@
-version: 2
-
-models:
-  - name: raw_suicide_municipality
-  - name: raw_suicide_municipality_monthly

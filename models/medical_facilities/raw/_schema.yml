@@ -1,0 +1,6 @@
+version: 2
+
+models:
+  - name: raw_facilities
+  - name: raw_specialities
+  - name: raw_medical_facilities_source_files

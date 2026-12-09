@@ -1,9 +1,0 @@
-version: 2
-
-models:
-  - name: hellowork_office
-    access: public
-  - name: hellowork_jurisdiction
-    access: public
-  - name: hellowork_jurisdiction_area
-    access: public

@@ -1,19 +1,19 @@
 # 厚生労働省
 
-厚生労働省が公開するオープンデータのうち、全国の保険医療機関・保険薬局（医療機関コード）、医療機関・薬局の所在地と診療科、介護・障害福祉サービス事業所、特定健診の検査値の分布（NDB）、市区町村別の自殺者数、DPC 調査に参加した病院の MDC 別の退院患者数、ハローワーク（公共職業安定所）の所在地と管轄区域を、SQL で検索・集計できるテーブルにしたデータセットです。事業所は市区町村コードで lg_code・address_br と、法人番号で houjin_bangou と結合できます。
+厚生労働省が公開するオープンデータのうち、全国の保険医療機関・保険薬局（医療機関コード）、医療機関・薬局の所在地と診療科、介護・障害福祉サービス事業所、特定健診の検査値の分布（NDB）、市区町村別の自殺者数、DPC 調査に参加した病院の MDC 別の退院患者数、ハローワーク（公共職業安定所）の所在地と管轄区域を、SQL で検索・集計できるテーブルにしたデータセットです。事業所は市区町村コードで local_government_code・address_br と、法人番号で houjin_bangou と結合できます。
 
 ## 出典と利用条件
 
 | 原典 | スキーマ |
 | --- | --- |
-| 地方厚生局「コード内容別医療機関一覧表」（[北海道](https://kouseikyoku.mhlw.go.jp/hokkaido/gyomu/gyomu/hoken_kikan/code_ichiran.html)・[東北](https://kouseikyoku.mhlw.go.jp/tohoku/gyomu/gyomu/hoken_kikan/itiran.html)・[関東信越](https://kouseikyoku.mhlw.go.jp/kantoshinetsu/chousa/shitei.html)・[東海北陸](https://kouseikyoku.mhlw.go.jp/tokaihokuriku/newpage_00287.html)・[近畿](https://kouseikyoku.mhlw.go.jp/kinki/tyousa/shinkishitei.html)・[中国四国](https://kouseikyoku.mhlw.go.jp/chugokushikoku/chousaka/iryoukikanshitei.html)・[四国](https://kouseikyoku.mhlw.go.jp/shikoku/gyomu/gyomu/hoken_kikan/shitei/index.html)・[九州](https://kouseikyoku.mhlw.go.jp/kyushu/gyomu/gyomu/hoken_kikan/index_00006.html)） | `kouseikyoku` |
-| [医療情報ネット オープンデータ](https://www.mhlw.go.jp/stf/seisakunitsuite/bunya/kenkou_iryou/iryou/newpage_43373.html) | `iryo_joho_net` |
-| [介護サービス情報公表システム オープンデータ](https://www.mhlw.go.jp/stf/kaigo-kouhyou_opendata.html) | `kaigo` |
-| [障害福祉サービス等情報公表システム オープンデータ（WAM NET 配信）](https://www.wam.go.jp/content/wamnet/pcpub/top/sfkopendata/) | `shougai` |
-| [NDB オープンデータ](https://www.mhlw.go.jp/stf/seisakunitsuite/bunya/0000177182.html) | `ndb` |
-| [地域における自殺の基礎資料](https://www.mhlw.go.jp/stf/seisakunitsuite/bunya/0000140901.html) | `jisatsu` |
-| [DPC 導入の影響評価に係る調査「退院患者調査」の結果報告](https://www.mhlw.go.jp/stf/shingi2/newpage_00137.html) | `dpc` |
-| [都道府県労働局（労働基準監督署、公共職業安定所）所在地一覧](https://www.mhlw.go.jp/kouseiroudoushou/shozaiannai/roudoukyoku/index.html) | `hellowork` |
+| 地方厚生局「コード内容別医療機関一覧表」（[北海道](https://kouseikyoku.mhlw.go.jp/hokkaido/gyomu/gyomu/hoken_kikan/code_ichiran.html)・[東北](https://kouseikyoku.mhlw.go.jp/tohoku/gyomu/gyomu/hoken_kikan/itiran.html)・[関東信越](https://kouseikyoku.mhlw.go.jp/kantoshinetsu/chousa/shitei.html)・[東海北陸](https://kouseikyoku.mhlw.go.jp/tokaihokuriku/newpage_00287.html)・[近畿](https://kouseikyoku.mhlw.go.jp/kinki/tyousa/shinkishitei.html)・[中国四国](https://kouseikyoku.mhlw.go.jp/chugokushikoku/chousaka/iryoukikanshitei.html)・[四国](https://kouseikyoku.mhlw.go.jp/shikoku/gyomu/gyomu/hoken_kikan/shitei/index.html)・[九州](https://kouseikyoku.mhlw.go.jp/kyushu/gyomu/gyomu/hoken_kikan/index_00006.html)） | `health_insurance` |
+| [医療情報ネット オープンデータ](https://www.mhlw.go.jp/stf/seisakunitsuite/bunya/kenkou_iryou/iryou/newpage_43373.html) | `medical_facilities` |
+| [介護サービス情報公表システム オープンデータ](https://www.mhlw.go.jp/stf/kaigo-kouhyou_opendata.html) | `long_term_care` |
+| [障害福祉サービス等情報公表システム オープンデータ（WAM NET 配信）](https://www.wam.go.jp/content/wamnet/pcpub/top/sfkopendata/) | `disability_welfare` |
+| [NDB オープンデータ](https://www.mhlw.go.jp/stf/seisakunitsuite/bunya/0000177182.html) | `health_checkups` |
+| [地域における自殺の基礎資料](https://www.mhlw.go.jp/stf/seisakunitsuite/bunya/0000140901.html) | `suicide` |
+| [DPC 導入の影響評価に係る調査「退院患者調査」の結果報告](https://www.mhlw.go.jp/stf/shingi2/newpage_00137.html) | `hospital_discharges` |
+| [都道府県労働局（労働基準監督署、公共職業安定所）所在地一覧](https://www.mhlw.go.jp/kouseiroudoushou/shozaiannai/roudoukyoku/index.html) | `public_employment` |
 
 - いずれも厚生労働省が公開するデータを加工して作成したものです
 - 厚生労働省ホームページ利用規約に基づく公共データ利用規約（第1.0版、PDL1.0）およびクリエイティブ・コモンズ表示 4.0（CC BY 4.0）に従います
@@ -24,22 +24,22 @@
 
 | テーブル | 内容 |
 | --- | --- |
-| `kouseikyoku.insured_institution` | 全国の保険医療機関・保険薬局。1 行が 1 医療機関コード |
-| `iryo_joho_net.facility` | 医療情報ネットの病院・診療所・歯科診療所・助産所・薬局。1 行が 1 施設 |
-| `iryo_joho_net.speciality` | 医療情報ネットの診療科。1 行が施設 × 診療科 |
-| `iryo_joho_net.source_file` | 医療情報ネットから取得したファイル。1 行が 1 ファイル |
-| `hellowork.office` | ハローワークの所在地。1 行が所在地一覧の 1 行（本所・出張所・分室・庁舎・プラザなど） |
-| `hellowork.jurisdiction` | ハローワークの管轄区域。1 行が 1 安定所 |
-| `hellowork.jurisdiction_area` | 管轄区域を項目ごとに分けたもの。1 行が安定所 × 項目 |
-| `kaigo.establishment` | 全国の介護サービス事業所。1 行が事業所 × サービス種類 |
-| `kaigo.source_file` | 介護サービス情報公表システムから取得したファイル。1 行が 1 ファイル |
-| `shougai.establishment` | 全国の障害福祉サービス等事業所。1 行が事業所 × サービス種類 |
-| `shougai.source_file` | 障害福祉サービス等情報公表システムから取得したファイル。1 行が 1 ファイル |
-| `ndb.health_checkup` | 特定健診の検査値の分布。検査項目 × 都道府県 × 検査値階層 × 性 × 年齢階級ごとの受診者数 |
-| `jisatsu.suicide_municipality` | 市区町村別・年別の自殺者数。年 × 集計地 × 市区町村 × 性 × 属性区分 × 区分 |
-| `jisatsu.suicide_municipality_monthly` | 市区町村別・月別の自殺者数。年月 × 集計地 × 市区町村 × 性 × 年齢階級 |
-| `dpc.hospital` | DPC 退院患者調査に参加した病院の施設概要。1 行が年度 × 病院 |
-| `dpc.mdc_patients` | 病院別の退院患者数。年度 × 病院 × MDC（主要診断群）× 手術の有無 |
+| `health_insurance.insured_institutions` | 全国の保険医療機関・保険薬局。1 行が 1 医療機関コード |
+| `medical_facilities.facilities` | 医療情報ネットの病院・診療所・歯科診療所・助産所・薬局。1 行が 1 施設 |
+| `medical_facilities.specialities` | 医療情報ネットの診療科。1 行が施設 × 診療科 |
+| `medical_facilities.source_files` | 医療情報ネットから取得したファイル。1 行が 1 ファイル |
+| `public_employment.offices` | ハローワークの所在地。1 行が所在地一覧の 1 行（本所・出張所・分室・庁舎・プラザなど） |
+| `public_employment.jurisdictions` | ハローワークの管轄区域。1 行が 1 安定所 |
+| `public_employment.jurisdiction_areas` | 管轄区域を項目ごとに分けたもの。1 行が安定所 × 項目 |
+| `long_term_care.establishments` | 全国の介護サービス事業所。1 行が事業所 × サービス種類 |
+| `long_term_care.source_files` | 介護サービス情報公表システムから取得したファイル。1 行が 1 ファイル |
+| `disability_welfare.establishments` | 全国の障害福祉サービス等事業所。1 行が事業所 × サービス種類 |
+| `disability_welfare.source_files` | 障害福祉サービス等情報公表システムから取得したファイル。1 行が 1 ファイル |
+| `health_checkups.checkup_results_by_prefecture` | 特定健診の検査値の分布。検査項目 × 都道府県 × 検査値階層 × 性 × 年齢階級ごとの受診者数 |
+| `suicide.suicides_by_city_annual` | 市区町村別・年別の自殺者数。年 × 集計地 × 市区町村 × 性 × 属性区分 × 区分 |
+| `suicide.suicides_by_city_monthly` | 市区町村別・月別の自殺者数。年月 × 集計地 × 市区町村 × 性 × 年齢階級 |
+| `hospital_discharges.hospitals` | DPC 退院患者調査に参加した病院の施設概要。1 行が年度 × 病院 |
+| `hospital_discharges.discharges_by_hospital` | 病院別の退院患者数。年度 × 病院 × MDC（主要診断群）× 手術の有無 |
 
 ## 使い方
 
@@ -47,7 +47,7 @@
 
 ```sql
 SELECT count(DISTINCT establishment_number) AS establishments
-FROM mhlw.kaigo.establishment
+FROM mhlw.long_term_care.establishments
 WHERE city_code = '13212' AND service_type = '訪問介護';
 ```
 
@@ -55,7 +55,7 @@ WHERE city_code = '13212' AND service_type = '訪問介護';
 
 ```sql
 SELECT sum(count) AS suicides
-FROM mhlw.jisatsu.suicide_municipality
+FROM mhlw.suicide.suicides_by_city_annual
 WHERE year = 2024 AND location_basis = '住居地' AND sex = '総数'
   AND attribute = '総数' AND prefecture_code = '13' AND area_level <> '区';
 ```
@@ -64,12 +64,12 @@ WHERE year = 2024 AND location_basis = '住居地' AND sex = '総数'
 
 ```sql
 SELECT h.prefecture_code, sum(m.patients) AS patients
-FROM mhlw.dpc.mdc_patients AS m
-JOIN mhlw.dpc.hospital AS h
+FROM mhlw.hospital_discharges.discharges_by_hospital AS m
+JOIN mhlw.hospital_discharges.hospitals AS h
   ON m.fiscal_year = h.fiscal_year
  AND m.notification_number = h.notification_number
  AND m.serial_number IS NOT DISTINCT FROM h.serial_number
-WHERE m.fiscal_year = 2023 AND m.mdc = '05' AND m.has_surgery
+WHERE m.fiscal_year = 2023 AND m.major_diagnostic_category_code = '05' AND m.has_surgery
 GROUP BY ALL
 ORDER BY patients DESC;
 ```
@@ -78,7 +78,7 @@ ORDER BY patients DESC;
 
 ```sql
 SELECT name, postal_code, address, phone, institution_type, general_beds
-FROM mhlw.kouseikyoku.insured_institution
+FROM mhlw.health_insurance.insured_institutions
 WHERE medical_institution_code = '0110112489';
 ```
 
@@ -86,17 +86,17 @@ WHERE medical_institution_code = '0110112489';
 
 ```sql
 SELECT f.city_code, count(*) AS clinics
-FROM mhlw.iryo_joho_net.facility AS f
+FROM mhlw.medical_facilities.facilities AS f
 WHERE f.facility_type = '診療所'
   AND EXISTS (
-    SELECT 1 FROM mhlw.iryo_joho_net.speciality AS s
+    SELECT 1 FROM mhlw.medical_facilities.specialities AS s
     WHERE s.id = f.id AND s.speciality_name = '内科'
   )
 GROUP BY ALL
 ORDER BY clinics DESC;
 ```
 
-## 保険医療機関・保険薬局（kouseikyoku）
+## 保険医療機関・保険薬局（health_insurance）
 
 地方厚生局が毎月公開する「コード内容別医療機関一覧表」を 8 局分まとめたものです。
 
@@ -121,7 +121,7 @@ ORDER BY clinics DESC;
 - 市区町村コードと緯度経度は持ちません
 - 局によって一覧表の時点が 1 か月ずれることがあります
 
-## 医療情報ネット（iryo_joho_net）
+## 医療情報ネット（medical_facilities）
 
 医療情報ネット（ナビイ）のオープンデータです。半年ごと（6 月 1 日・12 月 1 日時点）に更新されます。
 
@@ -130,52 +130,52 @@ ORDER BY clinics DESC;
 | `id` | 医療情報ネットの施設の番号（医療機関コードではありません） |
 | `facility_type` | 病院／診療所／歯科診療所／助産所／薬局 |
 | `name` / `name_kana` / `short_name` / `name_en` | 名称 |
-| `prefecture_code` / `city_code` / `local_gov_code` | 都道府県コード・市区町村コード（5 桁）・全国地方公共団体コード（6 桁）。`lg_code` / `address_br` と結合可 |
+| `prefecture_code` / `city_code` / `local_government_code` | 都道府県コード・市区町村コード（5 桁）・全国地方公共団体コード（6 桁）。`local_government_code` / `address_br` と結合可 |
 | `address` | 所在地 |
 | `latitude` / `longitude` / `geometry` | 位置（欠測の 0.0 と国外の値は NULL） |
-| `url` | ホームページ |
+| `website_url` | ホームページ |
 | `general_beds` ほか / `total_beds` | 病床数（病院と診療所） |
-| `source_sha256` | この行を読んだファイルの SHA-256。`source_file` の `sha256` と結合すると、取得した URL と日時を確認できます |
+| `source_sha256` | この行を読んだファイルの SHA-256。`source_files` の `sha256` と結合すると、取得した URL と日時を確認できます |
 
-- `speciality` は病院・診療所・歯科診療所の 施設 × 診療科 で、`id` で `facility` と結合します。診療時間・休診日は収録していません
+- `specialities` は病院・診療所・歯科診療所の 施設 × 診療科 で、`id` で `facilities` と結合します。診療時間・休診日は収録していません
 
-## ハローワーク（hellowork）
+## ハローワーク（public_employment）
 
 厚生労働省の「都道府県労働局所在地一覧」の公共職業安定所の表と管轄一覧表です。3 つのテーブルは
 `prefecture_code`・`office_name`・`office_kind`（main=本所、branch=出張所、annex=分室）で結合します。
 
-- `office` は緯度経度を持ちません。`full_address` を Queria の `geocode()` に渡すと座標が得られます
-- `jurisdiction_area` は市区町村コードを持ちません。`name_only` が true の項目は市区町村・郡の名前だけなので、市区町村の一覧と名前で照合できます。`after_partial` が true の項目は「Xのうち」の後ろに続く町・字のことがあります
+- `offices` は緯度経度を持ちません。`full_address` を Queria の `geocode()` に渡すと座標が得られます
+- `jurisdiction_areas` は市区町村コードを持ちません。`name_only` が true の項目は市区町村・郡の名前だけなので、市区町村の一覧と名前で照合できます。`after_partial` が true の項目は「Xのうち」の後ろに続く町・字のことがあります
 - 一覧の更新が遅れて、合併・改称の前の市町村名が残っていることがあります
 
 ```sql
 -- 茨城県のハローワークの管轄（市区町村・郡の名前だけの項目）
-SELECT a.office_name, a.municipality_name, o.full_address
-FROM mhlw.hellowork.jurisdiction_area AS a
-JOIN mhlw.hellowork.office AS o USING (prefecture_code, office_name, office_kind)
+SELECT a.office_name, a.city_and_county, o.full_address
+FROM mhlw.public_employment.jurisdiction_areas AS a
+JOIN mhlw.public_employment.offices AS o USING (prefecture_code, office_name, office_kind)
 WHERE a.prefecture_code = '08' AND a.name_only AND NOT a.after_partial
 ORDER BY a.office_name, a.item_order;
 ```
 
-## 介護サービス（kaigo）
+## 介護サービス（long_term_care）
 
 | 列 | 内容 |
 | --- | --- |
 | `establishment_number` | 介護保険事業所番号（10 桁） |
 | `service_type` | サービスの種類（訪問介護・通所介護・介護老人福祉施設 など） |
 | `name` / `name_kana` | 事業所名 |
-| `local_gov_code` | 全国地方公共団体コード（6 桁） |
-| `prefecture_code` / `city_code` | 都道府県コード（2 桁）・市区町村コード（5 桁）。`lg_code` / `address_br` と結合可 |
+| `local_government_code` | 全国地方公共団体コード（6 桁） |
+| `prefecture_code` / `city_code` | 都道府県コード（2 桁）・市区町村コード（5 桁）。`local_government_code` / `address_br` と結合可 |
 | `prefecture` / `city` / `address` | 所在地 |
 | `latitude` / `longitude` / `geometry` | 位置（欠測・国外誤登録は NULL） |
-| `corporate_number` / `corporate_name` | 法人番号（`houjin_bangou` と結合可）・法人名 |
+| `legal_entity_number` / `corporate_name` | 法人番号（`houjin_bangou` と結合可）・法人名 |
 | `capacity` | 定員 |
-| `source_sha256` | この行を読んだファイルの SHA-256。`source_file` の `sha256` と結合すると、取得した URL と日時を確認できます |
+| `source_sha256` | この行を読んだファイルの SHA-256。`source_files` の `sha256` と結合すると、取得した URL と日時を確認できます |
 
 - 事業所が同じでも、提供するサービス種類が異なると別の行になります
 - 緯度経度は、元データに欠測（0.0）や日本国外の明らかな誤登録が混ざるため、日本の範囲内（緯度 20〜46、経度 122〜154）の値だけを採用し、それ以外は NULL にしています。地図に出すときは NULL を除いてください
 
-## 障害福祉サービス（shougai）
+## 障害福祉サービス（disability_welfare）
 
 障害者総合支援法・児童福祉法に基づく障害福祉サービス等事業所（訪問系・日中活動系・施設系・訓練系・就労系・相談支援・障害児支援）を収録しています。
 
@@ -184,20 +184,20 @@ ORDER BY a.office_name, a.item_order;
 | `establishment_number` | 障害福祉サービス等事業所番号 |
 | `service_type` | サービス種別（居宅介護・生活介護・就労継続支援B型・放課後等デイサービス など） |
 | `name` / `name_kana` | 事業所名 |
-| `local_gov_code` | 全国地方公共団体コード（5 桁） |
-| `prefecture_code` / `city_code` | 都道府県コード（2 桁）・市区町村コード（5 桁）。`lg_code` / `address_br` と結合可 |
+| `local_government_code` | 全国地方公共団体コード（5 桁） |
+| `prefecture_code` / `city_code` | 都道府県コード（2 桁）・市区町村コード（5 桁）。`local_government_code` / `address_br` と結合可 |
 | `designating_authority` | 指定機関名（指定した自治体） |
 | `address_city` / `address_detail` | 所在地 |
 | `latitude` / `longitude` / `geometry` | 位置（欠測・国外誤登録は NULL） |
-| `corporate_number` / `corporate_name` | 法人番号（`houjin_bangou` と結合可）・法人名 |
+| `legal_entity_number` / `corporate_name` | 法人番号（`houjin_bangou` と結合可）・法人名 |
 | `capacity` | 定員（定員概念のないサービスは NULL） |
 | `hours_weekday` / `hours_saturday` / `hours_sunday` / `hours_holiday` | 利用可能な時間帯 |
-| `source_sha256` | この行を読んだファイルの SHA-256。`source_file` の `sha256` と結合すると、取得した URL と日時を確認できます |
+| `source_sha256` | この行を読んだファイルの SHA-256。`source_files` の `sha256` と結合すると、取得した URL と日時を確認できます |
 
-- 事業所が同じでも、提供するサービス種類が異なると別の行になります。緯度経度の扱いは kaigo と同じです
-- `corporate_number` は原典の値をそのまま持っています。基本は 13 桁ですが、桁数の異なる値も一部に含まれます
+- 事業所が同じでも、提供するサービス種類が異なると別の行になります。緯度経度の扱いは `long_term_care` と同じです
+- `legal_entity_number` は原典の値をそのまま持っています。基本は 13 桁ですが、桁数の異なる値も一部に含まれます
 
-## 特定健診（ndb）
+## 特定健診（health_checkups）
 
 NDB（ナショナルデータベース）オープンデータの特定健診の検査値です。値は各区分に該当する受診者数で、個人単位のデータではありません。
 
@@ -206,7 +206,7 @@ NDB（ナショナルデータベース）オープンデータの特定健診�
 | `fiscal_year` | 集計対象年度（西暦） |
 | `test_item` | 検査項目（BMI・HbA1C・収縮期血圧・眼底検査（SCOTT分類） など 25 項目） |
 | `unit` | 検査値階層の単位・注記（kg/㎡・mmHg・％※NGSP値 など）。分類項目は NULL |
-| `prefecture_code` | 都道府県コード（2 桁）。`lg_code` / `census` / `address_br` と結合可 |
+| `prefecture_code` | 都道府県コード（2 桁）。`local_government_code` / `census` / `address_br` と結合可 |
 | `prefecture` | 都道府県名。判別不可は「都道府県判別不可」（コードは NULL） |
 | `sex` | 性（男／女） |
 | `age_class` | 年齢階級（40〜74 歳を 5 歳刻み） |
@@ -218,16 +218,16 @@ NDB（ナショナルデータベース）オープンデータの特定健診�
 - 年齢階級は特定健診の対象年齢（40〜74 歳）です。性ごとの小計「中計」は収録していません
 - 集計結果が 10 未満のセルは元データで秘匿されていて、`count` は NULL です
 
-## 自殺統計（jisatsu）
+## 自殺統計（suicide）
 
-警察庁の自殺統計を厚生労働省が市区町村別に再集計した資料の自殺日集計（A7 表・A8 表）を収録しています。`jisatsu.suicide_municipality` は確定値の年計で、2022 年から 2025 年です。
+警察庁の自殺統計を厚生労働省が市区町村別に再集計した資料の自殺日集計（A7 表・A8 表）を収録しています。`suicide.suicides_by_city_annual` は確定値の年計で、2022 年から 2025 年です。
 
 | 列 | 内容 |
 | --- | --- |
 | `year` | 年（西暦・暦年）。自殺日で集計 |
 | `location_basis` | 集計地。住居地（自殺者の住居があった市区町村）／発見地（自殺死体が発見された市区町村） |
 | `prefecture_code` | 都道府県コード（2 桁） |
-| `local_gov_code` / `city_code` | 全国地方公共団体コード（6 桁）・市区町村コード（5 桁）。`lg_code` / `address_br` と結合可 |
+| `local_government_code` / `city_code` | 全国地方公共団体コード（6 桁）・市区町村コード（5 桁）。`local_government_code` / `address_br` と結合可 |
 | `municipality` | 都道府県名を付けた市区町村名。政令指定都市の区は「札幌市中央区」、東京都の特別区は「東京都千代田区」の形 |
 | `area_level` | 行の種別（市区町村／区／区不詳／市区町村不詳／都道府県不詳） |
 | `sex` | 性（総数／男／女） |
@@ -243,7 +243,7 @@ NDB（ナショナルデータベース）オープンデータの特定健診�
 - 自殺死亡率は収録していません。率が必要なときは人口のテーブルと `city_code` で結合してください
 - 2022 年 1 月に自殺統計原票が見直され、職業と原因・動機の区分が変わったため、それより前の年は収録していません
 
-`jisatsu.suicide_municipality_monthly` は同じ資料の月次の自殺日集計です。2022 年 1 月から公表済みの最新月までを持ち、毎月更新します。列は `suicide_municipality` に `month`（月）と `status`（確定値／暫定値）を加えたもので、`parent_category` はありません。
+`suicide.suicides_by_city_monthly` は同じ資料の月次の自殺日集計です。2022 年 1 月から公表済みの最新月までを持ち、毎月更新します。列は `suicides_by_city_annual` に `month`（月）と `status`（確定値／暫定値）を加えたもので、`parent_category` はありません。
 
 - 確定値が出た年は確定値、まだの年は暫定値です。厚生労働省は確定値の公表時に月次の資料も確定値に差し替えるので、このテーブルも次の更新で差し替わります
 - 属性区分は総数と年齢階級だけです。ほかの属性区分は年計のテーブルにあります
@@ -254,10 +254,10 @@ NDB（ナショナルデータベース）オープンデータの特定健診�
 
 ```sql
 WITH latest AS (
-  SELECT max(year * 12 + month - 1) AS ym FROM mhlw.jisatsu.suicide_municipality_monthly
+  SELECT max(year * 12 + month - 1) AS ym FROM mhlw.suicide.suicides_by_city_monthly
 )
 SELECT city_code, municipality, sum(count) AS suicides
-FROM mhlw.jisatsu.suicide_municipality_monthly, latest
+FROM mhlw.suicide.suicides_by_city_monthly, latest
 WHERE location_basis = '住居地' AND sex = '総数' AND attribute = '総数'
   AND area_level = '市区町村'
   AND year * 12 + month - 1 > latest.ym - 12
@@ -265,11 +265,11 @@ GROUP BY ALL
 ORDER BY suicides DESC;
 ```
 
-## DPC 退院患者調査（dpc）
+## DPC 退院患者調査（hospital_discharges）
 
 中医協 DPC 評価分科会の「DPC 導入の影響評価に係る調査『退院患者調査』」の結果報告から、施設概要表と参考資料「MDC 別医療機関別件数」を収録しています。平成 28 年度（2016 年度）から令和 5 年度（2023 年度）です。DPC 対象病院のほか、DPC 準備病院と、データを提出している出来高算定病院を含みます。
 
-`dpc.hospital`:
+`hospital_discharges.hospitals`:
 
 | 列 | 内容 |
 | --- | --- |
@@ -279,24 +279,24 @@ ORDER BY suicides DESC;
 | `hospital_name` | 施設名 |
 | `facility_group` | 施設類型（大学病院本院群／DPC特定病院群／DPC標準病院群／DPC準備病院／出来高算定病院。2017 年度までは DPC対象病院Ⅰ群・Ⅱ群・Ⅲ群） |
 | `hospital_category` | DPC に参加した年度と参加の種別（例 平成15年度DPC参加病院） |
-| `prefecture_code` / `city_code` / `local_gov_code` | 所在地の都道府県コード・市区町村コード（5 桁）・全国地方公共団体コード（6 桁）。`lg_code` / `address_br` と結合可 |
-| `dpc_beds` / `dpc_basic_fee` / `dpc_bed_ratio` | DPC 算定病床数・その入院基本料・病床総数に占める割合 |
+| `prefecture_code` / `city_code` / `local_government_code` | 所在地の都道府県コード・市区町村コード（5 桁）・全国地方公共団体コード（6 桁）。`local_government_code` / `address_br` と結合可 |
+| `diagnosis_procedure_combination_beds` / `diagnosis_procedure_combination_basic_fee` / `diagnosis_procedure_combination_bed_ratio` | DPC 算定病床数・その入院基本料・病床総数に占める割合 |
 | `rehabilitation_beds` / `community_care_beds` / `psychiatric_beds` / `long_term_care_beds` / `tuberculosis_beds` / `total_beds` | 回復期リハビリテーション病棟入院料等・地域包括ケア病棟入院料・精神・療養・結核の病床数と病床総数 |
 | `months_submitted` | 当該年度にデータを提出した月の数 |
 
-`dpc.mdc_patients`:
+`hospital_discharges.discharges_by_hospital`:
 
 | 列 | 内容 |
 | --- | --- |
-| `fiscal_year` / `notification_number` / `serial_number` | 年度と病院。`dpc.hospital` と結合するキー |
-| `mdc` / `mdc_name` | 主要診断群（MDC）の 2 桁のコード（01〜18）と名称 |
+| `fiscal_year` / `notification_number` / `serial_number` | 年度と病院。`hospital_discharges.hospitals` と結合するキー |
+| `major_diagnostic_category_code` / `major_diagnostic_category_name` | 主要診断群（MDC）の 2 桁のコード（01〜18）と名称 |
 | `has_surgery` | 手術があった症例なら true。輸血関連の手技だけの症例は手術なし |
 | `patients` | 退院または転棟した患者の数 |
 
 - 施設類型は告示番号の先頭の桁で決まります（1 大学病院本院群、2 DPC 特定病院群、3 DPC 標準病院群、9 DPC 準備病院、0 出来高算定病院）。各年度の施設類型ごとの病院数は、元資料の集計条件に載る集計対象施設数と一致します
 - DPC 準備病院と出来高算定病院の告示番号は、調査参加年度ごとの施設コード順で年度ごとに振り直されます。年度をまたいで同じ病院を追うときは `serial_number`（前年度の告示番号）でつないでください
 - 年度の途中で合併した病院は、合併前と合併後の 2 行を持ち、告示番号が同じになることがあります。1 年度の中では `notification_number` と `serial_number` の組で一意です。`serial_number` は NULL を含むので、結合では `IS NOT DISTINCT FROM` で比べてください
-- 症例数が 10 未満の組み合わせと 0 件の組み合わせは公表されていないため、`dpc.mdc_patients` に行がありません
+- 症例数が 10 未満の組み合わせと 0 件の組み合わせは公表されていないため、`hospital_discharges.discharges_by_hospital` に行がありません
 - 在院日数 1 日以下、24 時間以内の死亡、移植手術ありなど、元資料の集計条件に定める症例は分析対象から除かれています
 
 ## 計画・通知等（plans）

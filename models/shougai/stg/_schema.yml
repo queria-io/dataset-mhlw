@@ -1,5 +1,0 @@
-version: 2
-
-models:
-  - name: stg_shougai_establishment
-  - name: stg_shougai_source_file

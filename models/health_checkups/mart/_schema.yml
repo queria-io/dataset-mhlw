@@ -1,0 +1,15 @@
+version: 2
+
+models:
+  - name: checkup_results_by_prefecture
+    access: public
+    columns:
+      - name: fiscal_year
+      - name: test_item
+      - name: unit
+      - name: prefecture_code
+      - name: prefecture
+      - name: sex
+      - name: age_class
+      - name: value_class
+      - name: count

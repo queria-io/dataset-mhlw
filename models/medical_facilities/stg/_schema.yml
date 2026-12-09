@@ -1,0 +1,5 @@
+version: 2
+
+models:
+  - name: stg_facilities
+  - name: stg_medical_facilities_source_files

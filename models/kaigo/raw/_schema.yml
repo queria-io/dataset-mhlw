@@ -1,5 +1,0 @@
-version: 2
-
-models:
-  - name: raw_establishment
-  - name: raw_kaigo_source_file
