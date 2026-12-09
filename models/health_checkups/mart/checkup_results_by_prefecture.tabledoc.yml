@@ -1,10 +1,18 @@
 $schema: https://tabledoc.queria.io/schemas/table/v1.json
-title: 特定健診 検査値分布
-description: |-
-  特定健診の検査値の分布を、検査項目 × 都道府県 × 検査値階層 × 性 × 年齢階級ごとの受診者数で持つ集計表です（NDB オープンデータ第 11 回、2023 年度）。
+title:
+  ja: 特定健診 検査値分布
+  en: Specific health checkup test value distribution
+description:
+  ja: |-
+    特定健診の検査値の分布を、検査項目 × 都道府県 × 検査値階層 × 性 × 年齢階級ごとの受診者数で持つ集計表です（NDB オープンデータ第 11 回、2023 年度）。
 
-  - 集計結果が 10 未満のセルは秘匿されていて、count は NULL です
-  - 検査値階層（value_class）の表現は検査項目ごとに異なります
+    - 集計結果が 10 未満のセルは秘匿されていて、count は NULL です
+    - 検査値階層（value_class）の表現は検査項目ごとに異なります
+  en: |-
+    Counts of examinees in the distribution of specific health checkup test values, by test item, prefecture, value class, sex, and age class (NDB Open Data, 11th edition, fiscal 2023).
+
+    - Cells with a count below 10 are suppressed, and count is NULL
+    - The notation of value_class differs by test item
 topics:
   - 特定健診
   - 健康診断

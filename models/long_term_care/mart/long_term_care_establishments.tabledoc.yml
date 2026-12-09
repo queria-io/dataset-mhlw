@@ -1,10 +1,18 @@
 $schema: https://tabledoc.queria.io/schemas/table/v1.json
-title: 介護サービス事業所
-description: |-
-  全国の介護サービス事業所の所在地・緯度経度・法人番号・サービス種類・定員です。
+title:
+  ja: 介護サービス事業所
+  en: Long-term care service providers
+description:
+  ja: |-
+    全国の介護サービス事業所の所在地・緯度経度・法人番号・サービス種類・定員です。
 
-  - 1 行は事業所 × サービス種類です。事業所数は establishment_number の重複を除いて数えてください
-  - 欠測や日本国外の誤登録の緯度経度は NULL です
+    - 1 行が 1 事業所の 1 サービス種類です。事業所数は establishment_number の重複を除いて集計してください
+    - 欠測や日本国外の誤登録の緯度経度は NULL です
+  en: |-
+    The locations, coordinates, corporate numbers, service types, and capacities of long-term care service providers nationwide.
+
+    - Each row is one service type of one provider. To count providers, remove duplicates of establishment_number
+    - Missing coordinates and coordinates mistakenly registered outside Japan are NULL
 topics:
   - 介護
   - 福祉
@@ -87,4 +95,4 @@ columns:
     title: 備考
   - name: source_sha256
     title: 元のファイルの SHA-256
-    description: この行を読んだファイルの SHA-256 です。source_file の sha256 に当たります
+    description: この行を読んだファイルの SHA-256 です。long_term_care_source_files の sha256 と同じ値です

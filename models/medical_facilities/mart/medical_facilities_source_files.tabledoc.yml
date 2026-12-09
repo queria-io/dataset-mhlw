@@ -1,10 +1,18 @@
 $schema: https://tabledoc.queria.io/schemas/table/v1.json
-title: 医療情報ネットの取得ファイル
-description: |-
-  医療情報ネット（ナビイ）のオープンデータから取得した施設票と診療科・診療時間票の ZIPの一覧です。1 行が 1 つのファイルです。
+title:
+  ja: 医療情報ネットの取得ファイル
+  en: Files retrieved from Medical Information Net
+description:
+  ja: |-
+    医療情報ネット（ナビイ）のオープンデータから取得した施設票と診療科・診療時間票の ZIP の一覧です。1 行が 1 つのファイルです。
 
-  - facility・speciality の source_sha256 が、この表の sha256 に当たります
-  - ファイル本体は保存していません。source_url から取得し直せます
+    - facilities・specialities の source_sha256 が、このテーブルの sha256 と同じ値です
+    - ファイル本体は保存していません。source_url から取得し直せます
+  en: |-
+    The list of ZIP files of facility tables and specialty and opening hours tables retrieved from the Medical Information Net open data. Each row is one file.
+
+    - source_sha256 in facilities and specialities refers to the sha256 of this table
+    - The files themselves are not stored. They can be downloaded again from source_url
 topics:
   - 医療
   - 取得ファイル

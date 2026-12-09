@@ -1,10 +1,18 @@
 $schema: https://tabledoc.queria.io/schemas/table/v1.json
-title: DPC 病院別・MDC 別の退院患者数
-description: |-
-  DPC 退院患者調査に参加した病院ごとの退院患者数を、MDC（主要診断群 18 区分）と手術の有無で分けて持ちます（2016〜2023 年度）。
+title:
+  ja: DPC 病院別・MDC 別の退院患者数
+  en: Discharged patients by DPC hospital and MDC
+description:
+  ja: |-
+    DPC 退院患者調査に参加した病院ごとの退院患者数を、MDC（主要診断群 18 区分）と手術の有無で分けて持ちます（2016〜2023 年度）。
 
-  - 症例数が 10 未満の組み合わせと 0 件の組み合わせは公表されていないため行がありません
-  - 病院の所在地や病床数は hospital と fiscal_year・notification_number・serial_number で結合してください。serial_number は NULL を含むので、`is not distinct from` で比べます
+    - 症例数が 10 未満の組み合わせと 0 件の組み合わせは公表されていないため行がありません
+    - 病院の所在地や病床数は hospitals と fiscal_year・notification_number・serial_number で結合してください。serial_number は NULL を含むので、`is not distinct from` で比較します
+  en: |-
+    The number of discharged patients for each hospital that took part in the DPC discharged patient survey, split by MDC (18 major diagnostic categories) and presence of surgery, for fiscal 2016 to 2023.
+
+    - Combinations with fewer than 10 cases and combinations with 0 cases are not published, so they have no row
+    - Join hospitals by fiscal_year, notification_number, and serial_number for the hospital location and beds. serial_number can be NULL, so compare it with `is not distinct from`
 topics:
   - DPC
   - MDC
@@ -22,7 +30,7 @@ columns:
     description: 調査対象の年度（西暦）。4 月から翌年 3 月までに退院した患者を集計
   - name: notification_number
     title: 告示番号
-    description: 当該年度の告示番号（5 桁）。hospital と結合するキー
+    description: 当該年度の告示番号（5 桁）。hospitals と結合するキー
   - name: serial_number
     title: 通番
     description: 前年度の告示番号。当該年度から調査に参加した病院と、合併後の病院は NULL

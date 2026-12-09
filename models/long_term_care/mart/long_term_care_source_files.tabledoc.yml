@@ -1,10 +1,18 @@
 $schema: https://tabledoc.queria.io/schemas/table/v1.json
-title: 介護サービス事業所の取得ファイル
-description: |-
-  介護サービス情報公表システムのオープンデータから取得したサービス種類ごとの CSVの一覧です。1 行が 1 つのファイルです。
+title:
+  ja: 介護サービス事業所の取得ファイル
+  en: Files retrieved for long-term care service providers
+description:
+  ja: |-
+    介護サービス情報公表システムのオープンデータから取得したサービス種類ごとの CSV の一覧です。1 行が 1 つのファイルです。
 
-  - establishment の source_sha256 が、この表の sha256 に当たります
-  - ファイル本体は保存していません。source_url から取得し直せます
+    - long_term_care_establishments の source_sha256 が、このテーブルの sha256 と同じ値です
+    - ファイル本体は保存していません。source_url から取得し直せます
+  en: |-
+    The list of CSV files for each service type retrieved from the open data of the Long-term Care Service Information Publication System. Each row is one file.
+
+    - source_sha256 in long_term_care_establishments refers to the sha256 of this table
+    - The files themselves are not stored. They can be downloaded again from source_url
 topics:
   - 介護
   - 取得ファイル

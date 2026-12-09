@@ -1,12 +1,22 @@
 $schema: https://tabledoc.queria.io/schemas/table/v1.json
-title: ハローワークの管轄区域
-description: |-
-  全国の公共職業安定所（ハローワーク）が受け持つ区域です。厚生労働省の「都道府県労働局所在地一覧」の管轄一覧表を 47 都道府県分まとめています。1 行が 1 つの安定所（本所・出張所・分室）です。
+title:
+  ja: ハローワークの管轄区域
+  en: Hello Work jurisdictions
+description:
+  ja: |-
+    全国の公共職業安定所（ハローワーク）が受け持つ区域です。厚生労働省の「都道府県労働局所在地一覧」の管轄一覧表を 47 都道府県分まとめています。1 行が 1 つの安定所（本所・出張所・分室）です。
 
-  - 出張所・分室の区域は本所の区域の一部で、本所の行にも同じ区域が含まれます
-  - 区域は一覧の文のまま持ちます（例「土浦市、つくば市、かすみがうら市、稲敷郡のうち阿見町」）。項目ごとに分けたものは jurisdiction_area にあります
-  - 一覧の更新が遅れて、合併・改称の前の市町村名が残っていることがあります（例 篠山市）
-  - 宮城県の塩釜、京都府の二条労働・千本労働の分室、福岡県の門司（港湾労働課）は、所在地の表に行がありません
+    - 出張所・分室の区域は本所の区域の一部で、本所の行にも同じ区域が含まれます
+    - 区域は一覧の文のまま持ちます（例「土浦市、つくば市、かすみがうら市、稲敷郡のうち阿見町」）。項目ごとに分けたものは jurisdiction_areas にあります
+    - 一覧の更新が遅れて、合併・改称の前の市町村名が残っていることがあります（例 篠山市）
+    - 宮城県の塩釜、京都府の二条労働・千本労働の分室、福岡県の門司（港湾労働課）は、所在地の表に行がありません
+  en: |-
+    The areas covered by the public employment security offices (Hello Work) nationwide, compiled for all 47 prefectures from the jurisdiction lists in the Ministry of Health, Labour and Welfare's "List of Prefectural Labour Bureau Locations". Each row is one office (main office, branch, or annex).
+
+    - The areas of branches and annexes are parts of the main office's area, and the main office's row also includes them
+    - The area is kept as written in the list (for example, "土浦市、つくば市、かすみがうら市、稲敷郡のうち阿見町"). The area split by item is in jurisdiction_areas
+    - The list can lag behind, so municipality names from before mergers or renamings may remain (for example, 篠山市)
+    - Shiogama in Miyagi, the annexes of Nijo Rodo and Senbon Rodo in Kyoto, and Moji (Port Labor Division) in Fukuoka have no row in the location table
 topics:
   - ハローワーク
   - 公共職業安定所
@@ -28,7 +38,7 @@ columns:
     description: 管轄一覧表に書かれた名称（例 水戸、笠間［出］）
   - name: office_name
     title: 安定所名
-    description: name から出張所・分室の印と添え書きを除いた名前。office と結合するキー
+    description: name から出張所・分室の印と添え書きを除いた名前。offices と結合するキー
   - name: office_kind
     title: 種類
     description: main=本所、branch=出張所、annex=分室
@@ -37,6 +47,6 @@ columns:
     description: 管轄一覧表の管轄区域の欄の全文
   - name: item_count
     title: 項目の数
-    description: 管轄区域を括弧の外の読点で区切った項目の数。jurisdiction_area の行数と同じ
+    description: 管轄区域を括弧の外の読点で区切った項目の数。jurisdiction_areas の行数と同じ
   - name: source_url
     title: 出典のページ

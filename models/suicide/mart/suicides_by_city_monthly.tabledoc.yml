@@ -1,12 +1,22 @@
 $schema: https://tabledoc.queria.io/schemas/table/v1.json
-title: 市区町村別の自殺者数（月別）
-description: |-
-  市区町村別・月別の自殺者数を、住居地と発見地の集計、性、年齢階級ごとに持ちます（2022 年 1 月から公表済みの最新月まで、毎月更新）。
+title:
+  ja: 市区町村別の自殺者数（月別）
+  en: Suicides by municipality (monthly)
+description:
+  ja: |-
+    市区町村別・月別の自殺者数を、住居地と発見地の集計、性、年齢階級ごとに持ちます（2022 年 1 月から公表済みの最新月まで、毎月更新）。
 
-  - 確定値が出ていない年は暫定値です（status）。暫定値は確定値の公表時に差し替わります
-  - 自殺者が 0 人の市区町村は行がありません
-  - 政令指定都市と特別区は市の行と区の行の両方を持ちます。合計は area_level = '区' を除いて足してください
-  - 12 か月の和は年計（suicides_by_city_annual）とわずかに異なります。年の値は suicides_by_city_annual を使ってください
+    - 確定値が出ていない年は暫定値です（status）。暫定値は確定値の公表時に差し替わります
+    - 自殺者が 0 人の市区町村は行がありません
+    - 政令指定都市と特別区は市の行と区の行の両方を持ちます。合計は area_level = '区' を除いて集計してください
+    - 12 か月の和は年計（suicides_by_city_annual）とわずかに異なります。年の値は suicides_by_city_annual を使ってください
+  en: |-
+    Monthly numbers of suicides by municipality, by tabulation based on place of residence and place of discovery, sex, and age class, from January 2022 to the latest published month. Updated monthly.
+
+    - Years without finalized values have provisional values (status). Provisional values are replaced when the final values are published
+    - Municipalities with no suicides have no row
+    - Designated cities and special wards have both city rows and ward rows. To total them, exclude rows with area_level = '区'
+    - The sum of 12 months differs slightly from the annual total (suicides_by_city_annual). Use suicides_by_city_annual for annual values
 topics:
   - 自殺
   - 自殺対策

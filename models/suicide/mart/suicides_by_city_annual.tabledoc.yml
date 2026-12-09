@@ -1,11 +1,20 @@
 $schema: https://tabledoc.queria.io/schemas/table/v1.json
-title: 市区町村別の自殺者数
-description: |-
-  市区町村別・年別の自殺者数を、住居地と発見地の集計、性、属性区分（年齢階級・職業・手段など）ごとに持ちます（2022〜2025 年）。
+title:
+  ja: 市区町村別の自殺者数
+  en: Suicides by municipality (annual)
+description:
+  ja: |-
+    市区町村別・年別の自殺者数を、住居地と発見地の集計、性、属性区分（年齢階級・職業・手段など）ごとに持ちます（2022〜2025 年）。
 
-  - 政令指定都市と特別区は市の行と区の行の両方を持ちます。合計は area_level = '区' を除いて足してください
-  - 秘匿された欄の count は NULL で、0 ではありません
-  - 原因・動機は 1 人につき 4 つまで計上するため、区分の和は総数と一致しません
+    - 政令指定都市と特別区は市の行と区の行の両方を持ちます。合計は area_level = '区' を除いて集計してください
+    - 秘匿された欄の count は NULL で、0 ではありません
+    - 原因・動機は 1 人につき 4 つまで計上するため、区分の和は総数と一致しません
+  en: |-
+    Annual numbers of suicides by municipality, by tabulation based on place of residence and place of discovery, sex, and attribute category (age class, occupation, method, and so on), for 2022 to 2025.
+
+    - Designated cities and special wards have both city rows and ward rows. To total them, exclude rows with area_level = '区'
+    - count is NULL for suppressed cells, not 0
+    - Up to four causes and motives are counted for each person, so the sum of the categories does not equal the total
 topics:
   - 自殺
   - 自殺対策
