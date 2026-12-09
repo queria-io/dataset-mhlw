@@ -1,0 +1,48 @@
+version: 2
+
+models:
+  - name: disability_welfare_establishments
+    access: public
+    columns:
+      - name: establishment_number
+      - name: service_type
+      - name: name
+      - name: name_kana
+      - name: local_government_code
+      - name: prefecture_code
+      - name: city_code
+      - name: designating_authority
+      - name: address_city
+      - name: address_detail
+      - name: latitude
+      - name: longitude
+      - name: geometry
+      - name: phone
+      - name: fax
+      - name: website_url
+      - name: legal_entity_number
+      - name: corporate_name
+      - name: corporate_name_kana
+      - name: corporate_address_city
+      - name: corporate_address_detail
+      - name: capacity
+      - name: hours_weekday
+      - name: hours_saturday
+      - name: hours_sunday
+      - name: hours_holiday
+      - name: closed_days
+      - name: available_days_note
+      - name: system_number
+      - name: source_sha256
+
+  - name: disability_welfare_source_files
+    access: public
+    columns:
+      - name: source_url
+      - name: page_url
+      - name: sha256
+      - name: bytes
+      - name: media_type
+      - name: retrieved_at
+      - name: etag
+      - name: last_modified

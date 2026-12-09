@@ -1,0 +1,35 @@
+version: 2
+
+models:
+  - name: hospitals
+    access: public
+    columns:
+      - name: fiscal_year
+      - name: notification_number
+      - name: serial_number
+      - name: hospital_name
+      - name: facility_group
+      - name: hospital_category
+      - name: prefecture_code
+      - name: city_code
+      - name: local_government_code
+      - name: diagnosis_procedure_combination_beds
+      - name: diagnosis_procedure_combination_basic_fee
+      - name: diagnosis_procedure_combination_bed_ratio
+      - name: rehabilitation_beds
+      - name: community_care_beds
+      - name: psychiatric_beds
+      - name: long_term_care_beds
+      - name: tuberculosis_beds
+      - name: total_beds
+      - name: months_submitted
+  - name: discharges_by_hospital
+    access: public
+    columns:
+      - name: fiscal_year
+      - name: notification_number
+      - name: serial_number
+      - name: major_diagnostic_category_code
+      - name: major_diagnostic_category_name
+      - name: has_surgery
+      - name: patients

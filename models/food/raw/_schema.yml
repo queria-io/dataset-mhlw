@@ -1,5 +1,5 @@
 version: 2
 
 models:
-  - name: raw_food_permit
-  - name: raw_food_source_file
+  - name: raw_food_permits
+  - name: raw_food_source_files

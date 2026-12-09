@@ -1,5 +1,0 @@
-version: 2
-
-models:
-  - name: raw_shougai_establishment
-  - name: raw_shougai_source_file

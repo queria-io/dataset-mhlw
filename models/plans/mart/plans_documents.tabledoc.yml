@@ -5,14 +5,14 @@ description: |-
 
   - sha256 はファイルの中身の sha256 です。plans.pages はこの値で PDF を指します。同じ中身の PDF が別の URL で載っていると、sha256 が同じ行が複数あります
   - 取得できなかった URL（リンク切れ、PDF ではない応答）と、開けない PDF（壊れたもの、パスワードが要るもの）は入っていません
-  - fetched_at が PDF を取得した日時です
-  - PDF の実体はこのデータセットに置いていません。url から厚生労働省のサイトで開けます
+  - retrieved_at が PDF を取得した日時です
+  - PDF の実体はこのデータセットに置いていません。source_url から厚生労働省のサイトで開けます
 primary_key:
-  - url
+  - source_url
 sources:
   - rssystem
 columns:
-  - name: url
+  - name: source_url
     title: PDF の URL
     description: 行政事業レビューのシートの計画通知等URL
   - name: sha256
@@ -24,5 +24,5 @@ columns:
     title: バイト数
   - name: page_count
     title: ページ数
-  - name: fetched_at
+  - name: retrieved_at
     title: 取得日時

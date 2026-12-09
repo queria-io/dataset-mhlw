@@ -1,5 +1,0 @@
-version: 2
-
-models:
-  - name: raw_hellowork_office
-  - name: raw_hellowork_jurisdiction

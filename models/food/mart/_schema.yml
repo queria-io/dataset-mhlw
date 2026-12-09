@@ -1,6 +1,6 @@
 version: 2
 
 models:
-  - name: food_permit
+  - name: food_permits
     access: public
-  - name: food_source_file
+  - name: food_source_files

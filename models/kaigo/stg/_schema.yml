@@ -1,5 +1,0 @@
-version: 2
-
-models:
-  - name: stg_establishment
-  - name: stg_kaigo_source_file

@@ -1,0 +1,5 @@
+version: 2
+
+models:
+  - name: stg_disability_welfare_establishments
+  - name: stg_disability_welfare_source_files

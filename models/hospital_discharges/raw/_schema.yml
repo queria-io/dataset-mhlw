@@ -1,0 +1,5 @@
+version: 2
+
+models:
+  - name: raw_hospitals
+  - name: raw_discharges_by_hospital

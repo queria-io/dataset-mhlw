@@ -7,76 +7,45 @@ model-paths: ["models"]
 macro-paths: ["macros", "shared/macros"]
 clean-targets: ["target", "dbt_packages"]
 
+# Published names drop mart_, the schema and the dataset from a mart model's name
+# (shared/macros/generate_alias_name.sql).
+vars:
+  public_names: true
+
 models:
   mhlw:
     +database: mhlw
-    kaigo:
-      raw:
-        +materialized: table
-      stg:
-        +materialized: view
+    # raw and stg are not published
+    +materialized: ephemeral
+    long_term_care:
       mart:
         +materialized: table
-    shougai:
-      raw:
-        +materialized: table
-      stg:
-        +materialized: view
+    disability_welfare:
       mart:
         +materialized: table
-    ndb:
-      raw:
-        +materialized: table
-      stg:
-        +materialized: view
+    health_checkups:
       mart:
         +materialized: table
-    jisatsu:
-      raw:
-        +materialized: table
-      stg:
-        +materialized: view
+    suicide:
       mart:
         +materialized: table
-    dpc:
-      raw:
-        +materialized: table
-      stg:
-        +materialized: view
+    hospital_discharges:
       mart:
         +materialized: table
-    kouseikyoku:
-      raw:
-        +materialized: table
-      stg:
-        +materialized: view
+    health_insurance:
       mart:
         +materialized: table
-    iryo_joho_net:
-      raw:
-        +materialized: table
-      stg:
-        +materialized: view
+    medical_facilities:
       mart:
         +materialized: table
-    hellowork:
-      raw:
-        +materialized: table
+    public_employment:
       mart:
         +materialized: table
     food:
-      raw:
-        +materialized: table
-      stg:
-        +materialized: view
       intermediate:
         +materialized: table
       mart:
         +materialized: table
     plans:
-      raw:
-        +materialized: table
-      stg:
-        +materialized: ephemeral
       mart:
         +materialized: table

@@ -4,11 +4,5 @@ import geocode
 
 
 def model(dbt, session):
-    addresses = (
-        dbt.ref("stg_food_permit")
-        .filter("latitude is null and address is not null")
-        .project("address")
-        .distinct()
-        .order("address")
-    )
+    addresses = dbt.ref("int_food_address").order("address")
     return geocode.geocode([a for (a,) in addresses.fetchall()])

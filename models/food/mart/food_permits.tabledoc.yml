@@ -1,0 +1,97 @@
+$schema: https://tabledoc.queria.io/schemas/table/v1.json
+title: 食品等営業許可・届出
+description: |-
+  飲食店・菓子製造業・食肉販売業などの食品等営業許可と営業届出の一覧です。食品衛生申請等システムが自治体（都道府県と保健所を置く市・特別区）ごとに公開するオープンデータを、全国分まとめています。営業施設の名称・所在地・緯度経度・電話番号・法人番号・許可の期間・廃業年月日を持ちます。
+
+  - 1 行は 1 件の許可か届出です。1 つの施設が複数の営業の種類の許可を持てば、その数だけ行があります。施設は jurisdiction_code と facility_id で数えてください
+  - 載るのは、システムで電子申請された許可・届出のうち、申請者が公開に同意したものだけです。紙の申請と、システムが始まった 2021 年 6 月より前の許可は、更新や新規の申請がシステムで出されるまで載りません。どこまで載っているかは自治体によって大きく違います
+  - jurisdiction_prefecture・jurisdiction_city は許可を出した自治体の所在地で、施設の所在地ではありません。施設の場所は address と緯度経度を使ってください
+  - 配布元に緯度経度が無い行は、所在地を Queria の geocoder で引いた座標で埋めています（coordinates_source が geocoder）。町字まで一致しなかった行と、日本国外の誤登録の緯度経度は NULL です
+  - 毎月 15 日に前月末時点のファイルに差し替わります
+topics:
+  - 食品営業許可
+  - 飲食店
+  - 施設
+  - 保健所
+  - GIS
+  - 法人番号
+sources:
+  - i2fas_opendata
+primary_key: [jurisdiction_code, facility_id, business_type]
+columns:
+  - name: jurisdiction_code
+    title: 管轄の自治体コード
+    description: 許可・届出を受けた自治体（都道府県と保健所を置く市・特別区）のコード（5 桁）。都道府県は「12000」のように下 3 桁が 000
+  - name: jurisdiction_prefecture
+    title: 管轄の都道府県名
+  - name: jurisdiction_city
+    title: 管轄の市区町村名
+    description: 許可を出した自治体の所在地の市区町村。施設の所在地ではない
+  - name: facility_id
+    title: 施設の行番号
+    description: 食品衛生申請等システムの営業施設の番号。同じ施設の許可・届出の行は同じ値になる
+  - name: name
+    title: 営業施設の名称
+    description: 営業施設の名称、屋号または商号
+  - name: name_kana
+    title: 営業施設の名称（フリガナ）
+  - name: business_type
+    title: 営業の種類
+    description: 食品衛生法の営業の種類（飲食店営業、菓子製造業、そうざい製造業、コンビニエンスストアなど）。元の丸数字は外している
+    dimension: categorical
+  - name: business_form
+    title: 業態
+    description: 飲食店営業などの業態（一般食堂、すし屋、喫茶店など）。書いていない行が多い
+    dimension: categorical
+  - name: application_type
+    title: 申請区分
+    description: 許可 / 届出
+    dimension: categorical
+  - name: address
+    title: 営業施設の所在地
+  - name: building
+    title: 営業施設の方書
+    description: 建物名・部屋番号など
+  - name: latitude
+    title: 緯度
+  - name: longitude
+    title: 経度
+  - name: geometry
+    title: ジオメトリ
+    description: 緯度経度が有効な施設の位置（POINT）
+  - name: coordinates_source
+    title: 緯度経度の出どころ
+    description: source は配布元の値、geocoder は所在地（address）を Queria の geocoder で引いた値。緯度経度が無ければ NULL
+  - name: geocoding_level
+    title: geocoder の一致の細かさ
+    description: geocoder で引いた行だけ。prefecture（都道府県）・city（市区町村）・larger_section_town（大字・町）とそれより細かい段階。prefecture と city の行は緯度経度を入れない
+  - name: phone
+    title: 電話番号
+  - name: legal_entity_number
+    title: 法人番号
+    description: 申請者が法人のときの法人番号（13 桁）
+  - name: corporate_name
+    title: 法人名
+  - name: corporate_address
+    title: 法人の住所
+  - name: permit_number
+    title: 許可番号
+    description: 届出の行は NULL
+  - name: first_permit_date
+    title: 初回の許可年月日
+  - name: permit_date
+    title: 許可年月日
+  - name: permit_start_date
+    title: 許可の開始日
+  - name: permit_expire_date
+    title: 許可の満了日
+  - name: closed_date
+    title: 廃業年月日
+    description: 廃業の届出があった日。廃業していなければ NULL
+  - name: permit_condition
+    title: 許可条件
+  - name: note
+    title: 備考
+  - name: source_sha256
+    title: 取得ファイルの SHA-256
+    description: この行を読んだファイルの SHA-256。source_file の sha256 に当たる
