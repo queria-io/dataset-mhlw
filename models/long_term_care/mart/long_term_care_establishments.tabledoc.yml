@@ -69,7 +69,7 @@ columns:
   - name: legal_entity_number
     title: 法人番号
     description: 13 桁の法人番号。houjin_bangou と結合可。個人事業者等は NULL
-    entity: corporate_number
+    entity: legal_entity
   - name: corporate_name
     title: 法人の名称
   - name: capacity
