@@ -1,0 +1,97 @@
+$schema: https://tabledoc.queria.io/schemas/table/v1.json
+title:
+  ja: 廃業した食品等営業許可・届出
+  en: Closed food business permits and notifications
+description:
+  ja: |-
+    廃業の届出があった食品等営業許可・営業届出の一覧です。食品衛生申請等システムのオープンデータには直近 1 か月分の廃業しか載らず、翌月のファイルでは消えるので、毎月の分をためています。2026 年 10 月の廃業から収録しています。
+
+    - 1 行は廃業した 1 件の許可か届出です。1 つの施設が複数の営業の種類の許可を持てば、その数だけ行があります。施設数は jurisdiction_code と facility_id の組で集計してください
+    - 自動販売機の届出も多く含みます。店の廃業を数えるときは business_type で絞ってください
+    - 載るのは、システムで電子申請された許可・届出のうち、申請者が公開に同意したものだけです。紙で届け出た廃業は載りません。全国の廃業の数ではありません
+    - 移転や営業者の交代でも廃業の届出が出るので、同じ場所で店が続いていることがあります
+    - 後の月のファイルで営業中に戻った許可・届出は除いています
+  en: |-
+    A list of food business permits and notifications for which a closure was reported. The open data of the Food Sanitation Application System holds only the closures of the latest month, and they are gone from the next month's files, so this table accumulates them month by month. It starts with closures in October 2026.
+
+    - Each row is one closed permit or notification. A facility with permits for several business types has that many rows. Count facilities by the pair jurisdiction_code and facility_id
+    - It includes many notifications for vending machines. Filter by business_type when counting closed shops
+    - Only permits and notifications that were applied for electronically in the system and whose applicants agreed to publication are included. Closures reported on paper are not. The counts are not nationwide totals
+    - A closure is also reported when a business moves or its operator changes, so a shop may still be running at the same place
+    - Permits and notifications that a later month's file lists as open again are excluded
+topics:
+  - 食品営業許可
+  - 飲食店
+  - 廃業
+  - 保健所
+  - GIS
+  - 法人番号
+sources:
+  - i2fas_opendata
+primary_key: [jurisdiction_code, facility_id, business_type, closed_date]
+columns:
+  - name: jurisdiction_code
+    title: 管轄の自治体コード
+    description: 許可・届出を受けた自治体（都道府県と保健所を置く市・特別区）のコード（5 桁）。都道府県は「12000」のように下 3 桁が 000
+  - name: jurisdiction_prefecture
+    title: 管轄の都道府県名
+  - name: jurisdiction_city
+    title: 管轄の市区町村名
+    description: 許可を出した自治体の所在地の市区町村。施設の所在地ではない
+  - name: facility_id
+    title: 施設の行番号
+    description: 食品衛生申請等システムの営業施設の番号。同じ施設の許可・届出の行は同じ値になる
+  - name: name
+    title: 営業施設の名称
+    description: 営業施設の名称、屋号または商号
+  - name: name_kana
+    title: 営業施設の名称（フリガナ）
+  - name: business_type
+    title: 営業の種類
+    description: 食品衛生法の営業の種類（飲食店営業、菓子製造業、そうざい製造業、コンビニエンスストアなど）。元の丸数字は外している
+    dimension: categorical
+  - name: business_form
+    title: 業態
+    description: 飲食店営業などの業態（一般食堂、すし屋、喫茶店など）。書いていない行が多い
+    dimension: categorical
+  - name: application_type
+    title: 申請区分
+    description: 許可(廃業) / 届出(廃業)
+    dimension: categorical
+  - name: address
+    title: 営業施設の所在地
+  - name: building
+    title: 営業施設の方書
+    description: 建物名・部屋番号など
+  - name: latitude
+    title: 緯度
+  - name: longitude
+    title: 経度
+  - name: geometry
+    title: ジオメトリ
+    description: 緯度経度が有効な施設の位置（POINT）
+  - name: coordinates_source
+    title: 緯度経度の出典
+    description: source は配布元の値、geocoder は所在地（address）を Queria の geocoder で検索した値。緯度経度が無ければ NULL
+  - name: geocoding_level
+    title: geocoder の一致の細かさ
+    description: geocoder で検索した行だけ。prefecture（都道府県）・city（市区町村）・larger_section_town（大字・町）とそれより細かい段階。prefecture と city の行は緯度経度を入れない
+  - name: legal_entity_number
+    title: 法人番号
+    description: 申請者が法人のときの法人番号（13 桁）
+  - name: corporate_name
+    title: 法人名
+  - name: permit_number
+    title: 許可番号
+    description: 届出の行は NULL
+  - name: first_permit_date
+    title: 初回の許可年月日
+  - name: permit_date
+    title: 許可年月日
+  - name: permit_start_date
+    title: 許可の開始日
+  - name: permit_expire_date
+    title: 許可の満了日
+  - name: closed_date
+    title: 廃業年月日
+    description: 届け出られた廃業の日

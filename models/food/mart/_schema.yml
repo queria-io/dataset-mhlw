@@ -3,4 +3,13 @@ version: 2
 models:
   - name: food_permits
     access: public
+  - name: food_closed_permits
+    access: public
+    columns:
+      - name: jurisdiction_code
+        data_tests: [not_null]
+      - name: facility_id
+        data_tests: [not_null]
+      - name: closed_date
+        data_tests: [not_null]
   - name: food_source_files
