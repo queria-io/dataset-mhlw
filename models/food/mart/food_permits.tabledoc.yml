@@ -98,7 +98,7 @@ columns:
     title: 許可の満了日
   - name: closed_date
     title: 廃業年月日
-    description: 廃業の届出があった日。廃業していなければ NULL
+    description: 届け出られた廃業の日。直近 1 か月分だけが載る。前の月までの廃業は food.closed_permits にある。廃業していなければ NULL
   - name: permit_condition
     title: 許可条件
   - name: note
