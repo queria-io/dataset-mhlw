@@ -58,7 +58,7 @@ FOOD_SOURCE_FILE_PATH = WORK_DIR / "food_source_file.parquet"
 
 def dbt_build() -> None:
     dbt = dbtRunner()
-    for cmd in (["deps"], ["run"], ["docs", "generate"]):
+    for cmd in (["deps"], ["build"], ["docs", "generate"]):
         result = dbt.invoke(cmd)
         if not result.success:
             raise SystemExit(f"dbt {cmd[0]} failed")
