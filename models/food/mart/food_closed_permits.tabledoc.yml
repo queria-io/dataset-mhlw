@@ -137,6 +137,7 @@ columns:
     description:
       ja: 申請者が法人のときの法人番号（13 桁）
       en: Corporate number (13 digits) when the applicant is a corporation
+    entity: legal_entity
   - name: corporate_name
     title:
       ja: 法人名
