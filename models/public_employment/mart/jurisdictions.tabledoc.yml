@@ -28,25 +28,53 @@ sources:
   - roudoukyoku
 columns:
   - name: prefecture_code
-    title: 都道府県コード
-    description: 都道府県コード（2 桁）
+    title:
+      ja: 都道府県コード
+      en: Prefecture code
+    description:
+      ja: 都道府県コード（2 桁）
+      en: Prefecture code (2 digits)
     entity: prefecture
   - name: prefecture
-    title: 都道府県名
+    title:
+      ja: 都道府県名
+      en: Prefecture name
   - name: name
-    title: 名称
-    description: 管轄一覧表に書かれた名称（例 水戸、笠間［出］）
+    title:
+      ja: 名称
+      en: Name
+    description:
+      ja: 管轄一覧表に書かれた名称（例 水戸、笠間［出］）
+      en: Name as written in the jurisdiction list (e.g. "水戸" (Mito), "笠間［出］" (Kasama, branch office))
   - name: office_name
-    title: 安定所名
-    description: name から出張所・分室の印と添え書きを除いた名前。offices と結合するキー
+    title:
+      ja: 安定所名
+      en: Employment security office name
+    description:
+      ja: name から出張所・分室の印と添え書きを除いた名前。offices と結合するキー
+      en: Name obtained by removing from name the branch or annex office marks and notes. Key that joins with offices
   - name: office_kind
-    title: 種類
-    description: main=本所、branch=出張所、annex=分室
+    title:
+      ja: 種類
+      en: Kind
+    description:
+      ja: main=本所、branch=出張所、annex=分室
+      en: main=main office, branch=branch office, annex=annex office
   - name: jurisdiction
-    title: 管轄区域
-    description: 管轄一覧表の管轄区域の欄の全文
+    title:
+      ja: 管轄区域
+      en: Area of jurisdiction
+    description:
+      ja: 管轄一覧表の管轄区域の欄の全文
+      en: Full text of the jurisdiction area field in the jurisdiction list
   - name: item_count
-    title: 項目の数
-    description: 管轄区域を括弧の外の読点で区切った項目の数。jurisdiction_areas の行数と同じ
+    title:
+      ja: 項目の数
+      en: Number of items
+    description:
+      ja: 管轄区域を括弧の外の読点で区切った項目の数。jurisdiction_areas の行数と同じ
+      en: Number of items obtained by splitting the jurisdiction area at commas outside parentheses. Same as the number of rows in jurisdiction_areas
   - name: source_url
-    title: 出典のページ
+    title:
+      ja: 出典のページ
+      en: Source page

@@ -32,66 +32,138 @@ sources:
 columns:
   - name: id
     title: ID
-    description: 医療情報ネットが施設に振る番号。specialities と結合するキー。保険医療機関コードではない
+    description:
+      ja: 医療情報ネットが施設に振る番号。specialities と結合するキー。保険医療機関コードではない
+      en: Number assigned to facilities by the Medical Information Net (Iryo Joho Net). Key to join with specialities. Not the insured medical institution code
   - name: facility_type
-    title: 施設の種類
-    description: 病院／診療所／歯科診療所／助産所／薬局
+    title:
+      ja: 施設の種類
+      en: Type of facility
+    description:
+      ja: 病院／診療所／歯科診療所／助産所／薬局
+      en: '"病院" (hospital) / "診療所" (clinic) / "歯科診療所" (dental clinic) / "助産所" (midwifery center) / "薬局" (pharmacy)'
   - name: name
-    title: 正式名称
+    title:
+      ja: 正式名称
+      en: Official name
   - name: name_kana
-    title: 正式名称（フリガナ）
+    title:
+      ja: 正式名称（フリガナ）
+      en: Official name (furigana)
   - name: short_name
-    title: 略称
+    title:
+      ja: 略称
+      en: Abbreviation
   - name: short_name_kana
-    title: 略称（フリガナ）
+    title:
+      ja: 略称（フリガナ）
+      en: Abbreviation (furigana)
   - name: name_en
-    title: 英語表記
+    title:
+      ja: 英語表記
+      en: English notation
   - name: prefecture_code
-    title: 都道府県コード
+    title:
+      ja: 都道府県コード
+      en: Prefecture code
     entity: prefecture
   - name: city_code
-    title: 市区町村コード
-    description: 所在地の市区町村コード（5 桁）。local_government_code / address_br と結合できる
+    title:
+      ja: 市区町村コード
+      en: Municipality code
+    description:
+      ja: 所在地の市区町村コード（5 桁）。local_government_code / address_br と結合できる
+      en: Municipality code (5 digits) of the address. Joins to local_government_code / address_br
     entity: city
   - name: local_government_code
-    title: 地方公共団体コード
-    description: 市区町村コードに検査数字を付けた全国地方公共団体コード（6 桁）
+    title:
+      ja: 地方公共団体コード
+      en: Local government code
+    description:
+      ja: 市区町村コードに検査数字を付けた全国地方公共団体コード（6 桁）
+      en: Local government code (6 digits), the municipality code with a check digit
     entity: city
   - name: address
-    title: 所在地
+    title:
+      ja: 所在地
+      en: Location
   - name: latitude
-    title: 緯度
-    description: 十進度。欠測（元データの 0.0）と日本の範囲外の値は NULL
+    title:
+      ja: 緯度
+      en: Latitude
+    description:
+      ja: 十進度。欠測（元データの 0.0）と日本の範囲外の値は NULL
+      en: Decimal degrees. NULL for missing values (0.0 in the source data) and values outside the range of Japan
   - name: longitude
-    title: 経度
-    description: 十進度。欠測（元データの 0.0）と日本の範囲外の値は NULL
+    title:
+      ja: 経度
+      en: Longitude
+    description:
+      ja: 十進度。欠測（元データの 0.0）と日本の範囲外の値は NULL
+      en: Decimal degrees. NULL for missing values (0.0 in the source data) and values outside the range of Japan
   - name: geometry
-    title: ジオメトリ
-    description: 緯度経度が有効な施設の位置（POINT）
+    title:
+      ja: ジオメトリ
+      en: Geometry
+    description:
+      ja: 緯度経度が有効な施設の位置（POINT）
+      en: Location of the facility with valid latitude and longitude (POINT)
   - name: website_url
-    title: ホームページ
+    title:
+      ja: ホームページ
+      en: Home page
   - name: general_beds
-    title: 一般病床数
+    title:
+      ja: 一般病床数
+      en: Number of general beds
   - name: long_term_care_beds
-    title: 療養病床数
+    title:
+      ja: 療養病床数
+      en: Number of long-term care beds
   - name: long_term_care_medical_insurance_beds
-    title: 療養病床のうち医療保険適用
+    title:
+      ja: 療養病床のうち医療保険適用
+      en: Long-term care beds covered by medical insurance
   - name: long_term_care_insurance_beds
-    title: 療養病床のうち介護保険適用
+    title:
+      ja: 療養病床のうち介護保険適用
+      en: Long-term care beds covered by long-term care insurance
   - name: psychiatric_beds
-    title: 精神病床数
-    description: 病院のみ
+    title:
+      ja: 精神病床数
+      en: Number of psychiatric beds
+    description:
+      ja: 病院のみ
+      en: Hospitals only
   - name: tuberculosis_beds
-    title: 結核病床数
-    description: 病院のみ
+    title:
+      ja: 結核病床数
+      en: Number of tuberculosis beds
+    description:
+      ja: 病院のみ
+      en: Hospitals only
   - name: infectious_beds
-    title: 感染症病床数
-    description: 病院のみ
+    title:
+      ja: 感染症病床数
+      en: Number of infectious disease beds
+    description:
+      ja: 病院のみ
+      en: Hospitals only
   - name: total_beds
-    title: 合計病床数
+    title:
+      ja: 合計病床数
+      en: Total number of beds
   - name: as_of
-    title: 時点
-    description: オープンデータの基準日（6 月 1 日または 12 月 1 日）
+    title:
+      ja: 時点
+      en: As of
+    description:
+      ja: オープンデータの基準日（6 月 1 日または 12 月 1 日）
+      en: Reference date of the open data (June 1 or December 1)
   - name: source_sha256
-    title: 元のファイルの SHA-256
-    description: この行を読んだファイルの SHA-256 です。medical_facilities_source_files の sha256 と同じ値です
+    title:
+      ja: 元のファイルの SHA-256
+      en: SHA-256 of the source file
+    description:
+      ja: この行を読んだファイルの SHA-256 です。medical_facilities_source_files の sha256 と同じ値です
+      en: SHA-256 of the file from which this row was read. Same value as sha256 in medical_facilities_source_files

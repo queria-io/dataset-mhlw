@@ -23,83 +23,175 @@ sources:
   - sfkopendata
 columns:
   - name: establishment_number
-    title: 事業所番号
-    description: 障害福祉サービス等事業所番号。サービス種類が異なると同一番号が複数行に現れる
+    title:
+      ja: 事業所番号
+      en: Establishment number
+    description:
+      ja: 障害福祉サービス等事業所番号。サービス種類が異なると同一番号が複数行に現れる
+      en: Disability welfare service establishment number. The same number appears in multiple rows when the service types differ
   - name: service_type
-    title: サービス種別
-    description: 居宅介護・生活介護・就労継続支援B型・放課後等デイサービスなど、提供する障害福祉サービス等の種類
+    title:
+      ja: サービス種別
+      en: Service category
+    description:
+      ja: 居宅介護・生活介護・就労継続支援B型・放課後等デイサービスなど、提供する障害福祉サービス等の種類
+      en: Type of disability welfare services, etc. provided, such as in-home care, daily life care, continuous employment support type B, and after-school day services
   - name: name
-    title: 事業所名
+    title:
+      ja: 事業所名
+      en: Establishment name
   - name: name_kana
-    title: 事業所名カナ
+    title:
+      ja: 事業所名カナ
+      en: Establishment name (kana)
   - name: local_government_code
-    title: 地方公共団体コード
-    description: 全国地方公共団体コード（5 桁・チェックデジットなし）
+    title:
+      ja: 地方公共団体コード
+      en: Local government code
+    description:
+      ja: 全国地方公共団体コード（5 桁・チェックデジットなし）
+      en: Local government code (5 digits, without check digit)
     entity: city
   - name: prefecture_code
-    title: 都道府県コード
-    description: 地方公共団体コードの上 2 桁
+    title:
+      ja: 都道府県コード
+      en: Prefecture code
+    description:
+      ja: 地方公共団体コードの上 2 桁
+      en: First 2 digits of the local government code
     entity: prefecture
   - name: city_code
-    title: 市区町村コード
-    description: 5 桁の全国地方公共団体コード。local_government_code / address_br と結合可
+    title:
+      ja: 市区町村コード
+      en: Municipality code
+    description:
+      ja: 5 桁の全国地方公共団体コード。local_government_code / address_br と結合可
+      en: 5-digit local government code. Can be joined with local_government_code / address_br
     entity: city
   - name: designating_authority
-    title: 指定機関名
-    description: 事業所を指定した自治体（都道府県・政令市・中核市など）の名称
+    title:
+      ja: 指定機関名
+      en: Designated organization name
+    description:
+      ja: 事業所を指定した自治体（都道府県・政令市・中核市など）の名称
+      en: Name of the local government that designated the establishment (prefecture, designated city, core city, etc.)
   - name: address_city
-    title: 事業所住所（市区町村）
-    description: 都道府県名から市区町村名までの住所
+    title:
+      ja: 事業所住所（市区町村）
+      en: Establishment address (municipality)
+    description:
+      ja: 都道府県名から市区町村名までの住所
+      en: Address from the prefecture name to the municipality name
   - name: address_detail
-    title: 事業所住所（番地以降）
+    title:
+      ja: 事業所住所（番地以降）
+      en: Establishment address (street number onward)
   - name: latitude
-    title: 緯度
-    description: 十進度（世界測地系）。欠測・国外誤登録は NULL
+    title:
+      ja: 緯度
+      en: Latitude
+    description:
+      ja: 十進度（世界測地系）。欠測・国外誤登録は NULL
+      en: Decimal degrees (World Geodetic System). NULL for missing values and erroneous registrations outside Japan
   - name: longitude
-    title: 経度
-    description: 十進度（世界測地系）。欠測・国外誤登録は NULL
+    title:
+      ja: 経度
+      en: Longitude
+    description:
+      ja: 十進度（世界測地系）。欠測・国外誤登録は NULL
+      en: Decimal degrees (World Geodetic System). NULL for missing values and erroneous registrations outside Japan
   - name: geometry
-    title: ジオメトリ
-    description: 緯度経度が有効な事業所の位置（POINT）
+    title:
+      ja: ジオメトリ
+      en: Geometry
+    description:
+      ja: 緯度経度が有効な事業所の位置（POINT）
+      en: Location of the establishment with valid latitude and longitude (POINT)
   - name: phone
-    title: 事業所電話番号
+    title:
+      ja: 事業所電話番号
+      en: Establishment phone number
   - name: fax
-    title: 事業所FAX番号
+    title:
+      ja: 事業所FAX番号
+      en: Establishment FAX number
   - name: website_url
-    title: 事業所URL
+    title:
+      ja: 事業所URL
+      en: Establishment URL
   - name: legal_entity_number
-    title: 法人番号
-    description: 13 桁の法人番号。houjin_bangou と結合可。配布元の値が 13 桁で検査用数字（1 桁目）が合うときは、その値。配布元の値が 12 桁のときは会社法人等番号とみなし、先頭に検査用数字を付けた 13 桁が houjin_bangou にあれば、その 13 桁。それ以外は NULL
+    title:
+      ja: 法人番号
+      en: Corporate number
+    description:
+      ja: 13 桁の法人番号。houjin_bangou と結合可。配布元の値が 13 桁で検査用数字（1 桁目）が合うときは、その値。配布元の値が 12 桁のときは会社法人等番号とみなし、先頭に検査用数字を付けた 13 桁が houjin_bangou にあれば、その 13 桁。それ以外は NULL
+      en: 13-digit corporate number. Can be joined with houjin_bangou. When the distributed value is 13 digits and the check digit (1st digit) matches, that value. When the distributed value is 12 digits, it is treated as the company/corporation number, and if the 13 digits with a check digit prepended exist in houjin_bangou, those 13 digits. Otherwise NULL
     entity: legal_entity
   - name: reported_legal_entity_number
-    title: 法人番号（配布元の値）
-    description: 配布元の法人番号の欄の値そのまま。13 桁でない値や、検査用数字が合わない値を含む
+    title:
+      ja: 法人番号（配布元の値）
+      en: Corporate number (distributor's value)
+    description:
+      ja: 配布元の法人番号の欄の値そのまま。13 桁でない値や、検査用数字が合わない値を含む
+      en: Value of the distributor's corporate number field as is. Includes values that are not 13 digits and values whose check digit does not match
   - name: corporate_name
-    title: 法人の名称
+    title:
+      ja: 法人の名称
+      en: Corporation name
   - name: corporate_name_kana
-    title: 法人の名称カナ
+    title:
+      ja: 法人の名称カナ
+      en: Corporation name in kana
   - name: corporate_address_city
-    title: 法人住所（市区町村）
+    title:
+      ja: 法人住所（市区町村）
+      en: Corporation address (municipality)
   - name: corporate_address_detail
-    title: 法人住所（番地以降）
+    title:
+      ja: 法人住所（番地以降）
+      en: Corporation address (lot number onward)
   - name: capacity
-    title: 定員
-    description: 事業所の定員。定員概念のないサービス（訪問系・相談支援など）は NULL
+    title:
+      ja: 定員
+      en: Capacity
+    description:
+      ja: 事業所の定員。定員概念のないサービス（訪問系・相談支援など）は NULL
+      en: Capacity of the establishment. NULL for services with no concept of capacity (home-visit types, consultation support, etc.)
   - name: hours_weekday
-    title: 利用可能な時間帯（平日）
+    title:
+      ja: 利用可能な時間帯（平日）
+      en: Available hours (weekdays)
   - name: hours_saturday
-    title: 利用可能な時間帯（土曜）
+    title:
+      ja: 利用可能な時間帯（土曜）
+      en: Available hours (Saturday)
   - name: hours_sunday
-    title: 利用可能な時間帯（日曜）
+    title:
+      ja: 利用可能な時間帯（日曜）
+      en: Available hours (Sunday)
   - name: hours_holiday
-    title: 利用可能な時間帯（祝日）
+    title:
+      ja: 利用可能な時間帯（祝日）
+      en: Available hours (holidays)
   - name: closed_days
-    title: 定休日
+    title:
+      ja: 定休日
+      en: Regular closing days
   - name: available_days_note
-    title: 利用可能曜日特記事項
+    title:
+      ja: 利用可能曜日特記事項
+      en: Special notes on available days of the week
   - name: system_number
-    title: システム番号
-    description: 障害福祉サービス等情報公表システム内の固有番号（連番）
+    title:
+      ja: システム番号
+      en: System number
+    description:
+      ja: 障害福祉サービス等情報公表システム内の固有番号（連番）
+      en: Unique number (serial number) within the disability welfare service information disclosure system
   - name: source_sha256
-    title: 元のファイルの SHA-256
-    description: この行を読んだファイルの SHA-256 です。disability_welfare_source_files の sha256 と同じ値です
+    title:
+      ja: 元のファイルの SHA-256
+      en: SHA-256 of the source file
+    description:
+      ja: この行を読んだファイルの SHA-256 です。disability_welfare_source_files の sha256 と同じ値です
+      en: SHA-256 of the file from which this row was read. Same value as sha256 in disability_welfare_source_files

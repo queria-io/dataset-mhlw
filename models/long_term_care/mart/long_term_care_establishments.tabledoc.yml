@@ -23,79 +23,167 @@ sources:
   - kaigo-kouhyou_opendata
 columns:
   - name: establishment_number
-    title: 事業所番号
-    description: 介護保険事業所番号（10 桁）。サービス種類が異なると同一番号が複数行に現れる
+    title:
+      ja: 事業所番号
+      en: Establishment number
+    description:
+      ja: 介護保険事業所番号（10 桁）。サービス種類が異なると同一番号が複数行に現れる
+      en: Long-term care insurance establishment number (10 digits). The same number appears in multiple rows when the service types differ
   - name: service_type
-    title: サービスの種類
-    description: 訪問介護・通所介護・介護老人福祉施設など、提供する介護サービスの種類
+    title:
+      ja: サービスの種類
+      en: Type of service
+    description:
+      ja: 訪問介護・通所介護・介護老人福祉施設など、提供する介護サービスの種類
+      en: Type of care service provided, such as home-visit care, outpatient day care and welfare facilities for the elderly requiring long-term care
   - name: name
-    title: 事業所名
+    title:
+      ja: 事業所名
+      en: Establishment name
   - name: name_kana
-    title: 事業所名カナ
+    title:
+      ja: 事業所名カナ
+      en: Establishment name (kana)
   - name: local_government_code
-    title: 地方公共団体コード
-    description: 全国地方公共団体コード（6 桁 = 5 桁自治体コード + チェックデジット）
+    title:
+      ja: 地方公共団体コード
+      en: Local government code
+    description:
+      ja: 全国地方公共団体コード（6 桁 = 5 桁自治体コード + チェックデジット）
+      en: Local government code (6 digits = 5-digit municipality code + check digit)
     entity: city
   - name: prefecture_code
-    title: 都道府県コード
-    description: 地方公共団体コードの上 2 桁
+    title:
+      ja: 都道府県コード
+      en: Prefecture code
+    description:
+      ja: 地方公共団体コードの上 2 桁
+      en: First 2 digits of the local government code
     entity: prefecture
   - name: city_code
-    title: 市区町村コード
-    description: 地方公共団体コードの上 5 桁（チェックデジットを除く）。local_government_code / address_br と結合可
+    title:
+      ja: 市区町村コード
+      en: Municipality code
+    description:
+      ja: 地方公共団体コードの上 5 桁（チェックデジットを除く）。local_government_code / address_br と結合可
+      en: First 5 digits of the local government code (excluding the check digit). Can be joined to local_government_code / address_br
     entity: city
   - name: prefecture
-    title: 都道府県名
+    title:
+      ja: 都道府県名
+      en: Prefecture name
   - name: city
-    title: 市区町村名
+    title:
+      ja: 市区町村名
+      en: Municipality name
   - name: address
-    title: 住所
+    title:
+      ja: 住所
+      en: Address
   - name: address_note
-    title: 方書
-    description: ビル名・建物名など住所の補足
+    title:
+      ja: 方書
+      en: Address supplement
+    description:
+      ja: ビル名・建物名など住所の補足
+      en: Supplementary address information such as building names
   - name: latitude
-    title: 緯度
-    description: 十進度（世界測地系）。欠測・国外誤登録は NULL
+    title:
+      ja: 緯度
+      en: Latitude
+    description:
+      ja: 十進度（世界測地系）。欠測・国外誤登録は NULL
+      en: Decimal degrees (World Geodetic System). NULL for missing values and erroneous registrations outside Japan
   - name: longitude
-    title: 経度
-    description: 十進度（世界測地系）。欠測・国外誤登録は NULL
+    title:
+      ja: 経度
+      en: Longitude
+    description:
+      ja: 十進度（世界測地系）。欠測・国外誤登録は NULL
+      en: Decimal degrees (World Geodetic System). NULL for missing values and erroneous registrations outside Japan
   - name: geometry
-    title: ジオメトリ
-    description: 緯度経度が有効な事業所の位置（POINT）
+    title:
+      ja: ジオメトリ
+      en: Geometry
+    description:
+      ja: 緯度経度が有効な事業所の位置（POINT）
+      en: Location of the establishment with valid latitude and longitude (POINT)
   - name: phone
-    title: 電話番号
+    title:
+      ja: 電話番号
+      en: Phone number
   - name: fax
-    title: FAX 番号
+    title:
+      ja: FAX 番号
+      en: FAX number
   - name: legal_entity_number
-    title: 法人番号
-    description: 13 桁の法人番号。houjin_bangou と結合可。個人事業者等は NULL。配布元の値が 13 桁でない、または検査用数字（1 桁目）が合わないときも NULL
+    title:
+      ja: 法人番号
+      en: Corporate number
+    description:
+      ja: 13 桁の法人番号。houjin_bangou と結合可。個人事業者等は NULL。配布元の値が 13 桁でない、または検査用数字（1 桁目）が合わないときも NULL
+      en: 13-digit corporate number. Can be joined with houjin_bangou. NULL for sole proprietors and the like. Also NULL when the distributed value is not 13 digits or the check digit (1st digit) does not match
     entity: legal_entity
   - name: reported_legal_entity_number
-    title: 法人番号（配布元の値）
-    description: 配布元の法人番号の欄の値そのまま。検査用数字が合わない値を含む
+    title:
+      ja: 法人番号（配布元の値）
+      en: Corporate number (distributor's value)
+    description:
+      ja: 配布元の法人番号の欄の値そのまま。検査用数字が合わない値を含む
+      en: Value of the distributor's corporate number field as is. Includes values whose check digit does not match
   - name: corporate_name
-    title: 法人の名称
+    title:
+      ja: 法人の名称
+      en: Corporation name
   - name: capacity
-    title: 定員
-    description: 事業所の定員。定員概念のないサービスは 0、非公表は NULL
+    title:
+      ja: 定員
+      en: Capacity
+    description:
+      ja: 事業所の定員。定員概念のないサービスは 0、非公表は NULL
+      en: Capacity of the establishment. 0 for services with no concept of capacity, NULL if not disclosed
   - name: available_days
-    title: 利用可能曜日
+    title:
+      ja: 利用可能曜日
+      en: Available days of the week
   - name: available_days_note
-    title: 利用可能曜日特記事項
+    title:
+      ja: 利用可能曜日特記事項
+      en: Special notes on available days of the week
   - name: website_url
     title: URL
-    description: 事業所の公表 URL
+    description:
+      ja: 事業所の公表 URL
+      en: Published URL of the establishment
   - name: shared_with_disability
-    title: 高齢者と障害者が同時利用可
-    description: 高齢者と障害者が同時一体的に利用できるサービスか（あり／なし）
+    title:
+      ja: 高齢者と障害者が同時利用可
+      en: Simultaneous use by elderly people and people with disabilities possible
+    description:
+      ja: 高齢者と障害者が同時一体的に利用できるサービスか（あり／なし）
+      en: Whether the service can be used simultaneously and integrally by elderly people and people with disabilities (yes / no)
   - name: meets_long_term_care_insurance_standard
-    title: 介護保険の指定基準
-    description: 介護保険の通常の指定基準を満たしているか（通常の指定基準／共生型 等）
+    title:
+      ja: 介護保険の指定基準
+      en: Designation standards under long-term care insurance
+    description:
+      ja: 介護保険の通常の指定基準を満たしているか（通常の指定基準／共生型 等）
+      en: Whether the usual designation standards of long-term care insurance are met (usual designation standards / kyosei-gata (integrated service type), etc.)
   - name: meets_disability_welfare_standard
-    title: 障害福祉の指定基準
-    description: 障害福祉の通常の指定基準を満たしているか
+    title:
+      ja: 障害福祉の指定基準
+      en: Designation standards for disability welfare
+    description:
+      ja: 障害福祉の通常の指定基準を満たしているか
+      en: Whether it meets the normal designation standards for disability welfare
   - name: note
-    title: 備考
+    title:
+      ja: 備考
+      en: Remarks
   - name: source_sha256
-    title: 元のファイルの SHA-256
-    description: この行を読んだファイルの SHA-256 です。long_term_care_source_files の sha256 と同じ値です
+    title:
+      ja: 元のファイルの SHA-256
+      en: SHA-256 of the source file
+    description:
+      ja: この行を読んだファイルの SHA-256 です。long_term_care_source_files の sha256 と同じ値です
+      en: SHA-256 of the file from which this row was read. Same value as sha256 in long_term_care_source_files

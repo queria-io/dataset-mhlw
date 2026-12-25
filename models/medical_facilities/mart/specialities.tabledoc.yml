@@ -26,15 +26,31 @@ sources:
 columns:
   - name: id
     title: ID
-    description: 医療情報ネットの施設の番号。facilities と結合するキー
+    description:
+      ja: 医療情報ネットの施設の番号。facilities と結合するキー
+      en: Facility number of the Medical Information Net (Iryo Joho Net). Key to join with facilities
   - name: speciality_code
-    title: 診療科目コード
-    description: 医療情報ネットの診療科目コード（5 桁）
+    title:
+      ja: 診療科目コード
+      en: Medical specialty code
+    description:
+      ja: 医療情報ネットの診療科目コード（5 桁）
+      en: Medical department code of the Medical Information Net (Iryo Joho Net) (5 digits)
   - name: speciality_name
-    title: 診療科目名
+    title:
+      ja: 診療科目名
+      en: Medical specialty name
   - name: as_of
-    title: 時点
-    description: オープンデータの基準日（6 月 1 日または 12 月 1 日）
+    title:
+      ja: 時点
+      en: As of
+    description:
+      ja: オープンデータの基準日（6 月 1 日または 12 月 1 日）
+      en: Reference date of the open data (June 1 or December 1)
   - name: source_sha256
-    title: 元のファイルの SHA-256
-    description: この行を読んだファイルの SHA-256 です。medical_facilities_source_files の sha256 と同じ値です
+    title:
+      ja: 元のファイルの SHA-256
+      en: SHA-256 of the source file
+    description:
+      ja: この行を読んだファイルの SHA-256 です。medical_facilities_source_files の sha256 と同じ値です
+      en: SHA-256 of the file from which this row was read. Same value as sha256 in medical_facilities_source_files
