@@ -10,3 +10,14 @@ case
     then {{ column }}
 end
 {% endmacro %}
+
+{# 12 桁の会社法人等番号の先頭に検査用数字を付けて、13 桁の法人番号にする。12 桁の数字でなければ NULL #}
+{% macro legal_entity_number_from_registration_number(column) %}
+case
+    when regexp_matches({{ column }}, '^[0-9]{12}$')
+    then cast(9 - list_sum([
+        try_cast(substr({{ column }}, 13 - i, 1) as integer) * (case when i % 2 = 0 then 2 else 1 end)
+        for i in range(1, 13)
+    ]) % 9 as varchar) || {{ column }}
+end
+{% endmacro %}

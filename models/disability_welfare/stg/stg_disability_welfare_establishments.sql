@@ -13,6 +13,7 @@ with typed as (
         designating_authority,
         corporate_name,
         corporate_name_kana,
+        corporate_number as reported_legal_entity_number,
         {{ valid_legal_entity_number('corporate_number') }} as legal_entity_number,
         corporate_address_city,
         corporate_address_detail,
@@ -42,7 +43,9 @@ with typed as (
 )
 
 select
-    * exclude (latitude_raw, longitude_raw),
+    typed.* exclude (latitude_raw, longitude_raw, legal_entity_number),
+    -- 12 桁の値は会社法人等番号とみなし、検査用数字を補った 13 桁が法人番号の台帳にあるときだけ法人番号にする
+    coalesce(typed.legal_entity_number, registry.legal_entity_number) as legal_entity_number,
     case
         when latitude_raw between 20 and 46 and longitude_raw between 122 and 154
         then latitude_raw
@@ -52,3 +55,5 @@ select
         then longitude_raw
     end as longitude
 from typed
+left join houjin_bangou.legal_entities.legal_entity_numbers as registry
+    on registry.legal_entity_number = {{ legal_entity_number_from_registration_number('typed.reported_legal_entity_number') }}
