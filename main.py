@@ -29,7 +29,9 @@ import jisatsu
 import kaigo
 import kouseikyoku
 import ndb
+import councils
 import plans
+import white_papers
 import shougai
 
 logging.basicConfig(level=logging.INFO, format="%(message)s")
@@ -106,6 +108,10 @@ def main() -> None:
     logger.info("9/11: plans (行政事業レビューが挙げる計画・通知等)")
     plans.download_plans()
     plans.build_plans_parquet()
+    logger.info("councils (会議の資料)")
+    councils.download_councils()
+    logger.info("white_papers (白書)")
+    white_papers.download_white_papers()
 
     logger.info("10/11: food_business (食品等営業許可・届出)")
     food_business.download(FOOD_BUSINESS_DIR, FOOD_SOURCE_FILE_PATH)

@@ -26,3 +26,7 @@ data/parquet/plans_*.parquet
 
 # 共通のスクリプト (git clone https://github.com/queria-io/dataset-shared.git shared)
 shared/
+
+# 白書の PDF と取り込みの途中のファイル
+data/assets/
+data/ingest/
