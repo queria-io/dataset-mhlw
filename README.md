@@ -107,6 +107,7 @@ ORDER BY clinics DESC;
 | `fee_schedule` | 医科／歯科／薬局 |
 | `institution_number` | 医療機関番号（7 桁） |
 | `name` / `postal_code` / `address` / `phone` | 名称・郵便番号・所在地・電話番号 |
+| `latitude` / `longitude` / `geometry` / `geocoding_level` | 所在地を Queria の geocoder で検索した座標と、一致の細かさ |
 | `institution_type` / `categories` | 病院／診療所／薬局と、一覧表の種別の欄（特定機能・地域支援・療養病床 など） |
 | `status` | 現存／休止／辞退 |
 | `designated_on` / `designation_reason` / `designation_period_start` | 指定年月日・登録理由・現在の指定期間の始期 |
@@ -118,7 +119,8 @@ ORDER BY clinics DESC;
 
 - 開設者と管理者は個人の氏名を含むため収録していません
 - 医科と歯科の両方の指定を受けた機関は、点数表ごとに 2 行あります
-- 市区町村コードと緯度経度は持ちません
+- 緯度経度は、都道府県名を付けた所在地を Queria の geocoder で検索した座標です。町字まで一致しなかった行は NULL です
+- 市区町村コードは持ちません
 - 局によって一覧表の時点が 1 か月ずれることがあります
 
 ## 医療情報ネット（medical_facilities）

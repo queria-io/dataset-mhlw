@@ -33,6 +33,8 @@ models:
       mart:
         +materialized: table
     health_insurance:
+      intermediate:
+        +materialized: table
       mart:
         +materialized: table
     medical_facilities:
