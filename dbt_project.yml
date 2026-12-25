@@ -62,6 +62,9 @@ models:
         +materialized: table
       mart:
         +materialized: table
+    drugs:
+      mart:
+        +materialized: table
     plans:
       mart:
         +materialized: table
