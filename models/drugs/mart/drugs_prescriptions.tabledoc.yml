@@ -1,0 +1,76 @@
+$schema: https://tabledoc.queria.io/schemas/table/v1.json
+title:
+  ja: 医薬品別の処方数量（全国）
+  en: Prescription volume by drug (national)
+description:
+  ja: |-
+    2024 年度の診療で処方された医薬品の数量を、品目ごとに全国で集計したテーブルです（第 11 回 NDB オープンデータ）。外来（院内・院外）と入院に分かれています。
+
+    - 数量が少ない値は公表されておらず、quantity は NULL です（内服薬・外用薬・歯科用薬剤は 1000 未満、注射薬は 400 未満）。伏せた値が 1 か所だけのときは、逆算を防ぐために別の値も伏せられています
+    - 公費レセプトを含む集計です。保険のきかない診療と市販薬は含みません
+    - 数量の単位は品目ごとに違います。成分をまたいで合計するときは unit をそろえてください
+  en: |-
+    The national volume of each drug prescribed in fiscal 2024, from the 11th NDB Open Data. Outpatient (dispensed in the facility or at a pharmacy) and inpatient volumes are separate rows.
+
+    - Small quantities are not published, and quantity is NULL for them (below 1,000 for oral, external, and dental drugs, below 400 for injections). When only one value would be hidden, another is hidden as well so that it cannot be worked out
+    - The figures include claims paid from public funds. Treatment outside insurance and over-the-counter drugs are not included
+    - The unit differs by product. Match unit before adding up quantities across ingredients
+topics:
+  - 医薬品
+  - 処方薬
+  - 処方数量
+  - NDB
+  - レセプト
+  - ジェネリック医薬品
+  - 厚生労働省
+sources:
+  - ndb_prescriptions
+primary_key: [fiscal_year, usage_category, care_setting, claim_drug_code]
+columns:
+  - name: fiscal_year
+    title: 年度
+    description: 診療が行われた年度（4 月から翌年 3 月まで）
+  - name: usage_category
+    title: 剤形の区分
+    description: 内服薬／外用薬／注射薬／歯科用薬剤
+    dimension: categorical
+  - name: care_setting
+    title: 外来・入院の別
+    description: 外来(院外)＝薬局で調剤、外来(院内)＝医療機関が外来で処方、入院
+    dimension: categorical
+  - name: claim_drug_code
+    title: 医薬品コード
+    description: レセプト電算処理システムの医薬品コード（9 桁）。品目を識別する
+  - name: price_listing_code
+    title: 薬価基準収載医薬品コード
+    description: drugs.price_list と結合するコード（12 桁の英数字）。集計のあとに削除された品目は price_list に無い。会社を特定しない品目では、複数の医薬品が同じコードを持つ
+  - name: ingredient_code
+    title: 成分のコード
+    description: price_listing_code の先頭 7 桁。先発品と後発品、規格の違う品目を成分でまとめるときに使う。同じ成分でも投与経路や薬効分類が違えば別のコード
+  - name: therapeutic_category_code
+    title: 薬効分類コード
+    description: 薬効分類の 3 桁のコード（217 = 血管拡張剤 など）
+    dimension: categorical
+  - name: therapeutic_category_name
+    title: 薬効分類名
+    description: 薬効分類の名称
+    dimension: categorical
+  - name: product_name
+    title: 医薬品名
+    description: 医薬品の販売名と規格
+  - name: unit
+    title: 単位
+    description: 数量の単位（錠・ｍＬ・ｇ など）。単位の違う品目の数量は合計できない
+    dimension: categorical
+  - name: price
+    title: 薬価
+    description: 集計の参考として載っている薬価（円）。今の薬価は drugs.price_list にある
+  - name: is_generic
+    title: 後発品
+    description: 後発品なら true
+  - name: quantity
+    title: 処方数量
+    description: 全国の処方数量。単位は unit。公表されていない値は NULL
+  - name: source_sha256
+    title: 取得ファイルの SHA-256
+    description: この行を読んだファイル。drugs.source_files の sha256 と同じ値

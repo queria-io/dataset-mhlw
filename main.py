@@ -13,7 +13,8 @@
 7. iryo_joho_net: 医療情報ネットの施設票と診療科・診療時間票を取得し、2 本の NDJSON へ整形する。
 8. hellowork: 都道府県労働局所在地一覧から公共職業安定所の所在地と管轄区域を取得し、2 本の NDJSON へ整形する。
 9. food_business: 食品衛生申請等システムの食品等営業許可・届出の CSV を自治体ごとに取得する。
-10. dbt:   dbt ビルド。
+10. drugs: 薬価基準収載品目リストと、NDB オープンデータの処方薬の数量を取得し、Parquet にする。
+11. dbt:   dbt ビルド。
 """
 
 import logging
@@ -22,6 +23,7 @@ from pathlib import Path
 from dbt.cli.main import dbtRunner
 
 import dpc
+import drugs
 import food_business
 import hellowork
 import iryo_joho_net
@@ -115,6 +117,9 @@ def main() -> None:
 
     logger.info("10/11: food_business (食品等営業許可・届出)")
     food_business.download(FOOD_BUSINESS_DIR, FOOD_SOURCE_FILE_PATH)
+
+    logger.info("drugs (薬価基準収載品目リストと処方数量)")
+    logger.info(f"  {drugs.download(WORK_DIR)}")
 
     logger.info("11/11: dbt build")
     dbt_build()

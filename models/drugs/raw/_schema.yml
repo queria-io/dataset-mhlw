@@ -1,0 +1,8 @@
+version: 2
+
+models:
+  - name: raw_drugs_prescriptions
+  - name: raw_drugs_prescriptions_by_prefecture
+  - name: raw_drugs_prescriptions_by_sex_and_age
+  - name: raw_drugs_price_list
+  - name: raw_drugs_source_files

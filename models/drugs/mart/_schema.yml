@@ -1,0 +1,85 @@
+version: 2
+
+models:
+  - name: drugs_prescriptions
+    access: public
+    columns:
+      - name: fiscal_year
+      - name: usage_category
+      - name: care_setting
+      - name: claim_drug_code
+      - name: price_listing_code
+      - name: ingredient_code
+      - name: therapeutic_category_code
+      - name: therapeutic_category_name
+      - name: product_name
+      - name: unit
+      - name: price
+      - name: is_generic
+      - name: quantity
+      - name: source_sha256
+  - name: drugs_prescriptions_by_prefecture
+    access: public
+    columns:
+      - name: fiscal_year
+      - name: usage_category
+      - name: care_setting
+      - name: claim_drug_code
+      - name: price_listing_code
+      - name: ingredient_code
+      - name: therapeutic_category_code
+      - name: product_name
+      - name: unit
+      - name: prefecture_code
+      - name: prefecture
+      - name: quantity
+  - name: drugs_prescriptions_by_sex_and_age
+    access: public
+    columns:
+      - name: fiscal_year
+      - name: usage_category
+      - name: care_setting
+      - name: claim_drug_code
+      - name: price_listing_code
+      - name: ingredient_code
+      - name: therapeutic_category_code
+      - name: product_name
+      - name: unit
+      - name: sex
+      - name: age_class
+      - name: age_lower
+      - name: age_upper
+      - name: quantity
+  - name: drugs_price_list
+    access: public
+    columns:
+      - name: price_listing_code
+      - name: ingredient_code
+      - name: therapeutic_category_code
+      - name: therapeutic_category_name
+      - name: usage_category
+      - name: product_name
+      - name: ingredient_name
+      - name: strength
+      - name: manufacturer_name
+      - name: price
+      - name: originator_category
+      - name: generic_category
+      - name: has_same_strength_generic
+      - name: is_in_pharmacopoeia
+      - name: is_narcotic
+      - name: transitional_expiry_date
+      - name: remarks
+      - name: effective_date
+      - name: source_sha256
+  - name: drugs_source_files
+    access: public
+    columns:
+      - name: source_url
+      - name: page_url
+      - name: sha256
+      - name: bytes
+      - name: media_type
+      - name: retrieved_at
+      - name: etag
+      - name: last_modified

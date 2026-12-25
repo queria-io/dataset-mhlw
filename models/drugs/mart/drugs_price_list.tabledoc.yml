@@ -1,0 +1,92 @@
+$schema: https://tabledoc.queria.io/schemas/table/v1.json
+title:
+  ja: 薬価基準収載品目リスト
+  en: National Health Insurance drug price list
+description:
+  ja: |-
+    保険診療で使える医薬品の品目・成分・メーカー・薬価の一覧です。1 行が 1 品目で、適用日は effective_date にあります。
+
+    - 今の品目リストだけを持ちます。過去の薬価と、削除された品目は入っていません
+    - 同じ成分の品目をまとめるときは ingredient_code を使ってください。成分名は、同じ成分でも表記が違うことがあります
+    - 処方された数量は、drugs.prescriptions などと price_listing_code で結合できます
+  en: |-
+    The drugs that can be used under Japan's public health insurance, with their ingredients, manufacturers, and prices. Each row is one listed product, and the date the list took effect is in effective_date.
+
+    - Only the current list is included, without past prices or delisted products
+    - To group products with the same active ingredient, use ingredient_code. The ingredient name can be written differently for the same ingredient
+    - Join prescription volumes in drugs.prescriptions and the related tables by price_listing_code
+topics:
+  - 医薬品
+  - 薬価
+  - 薬価基準
+  - 後発医薬品
+  - ジェネリック医薬品
+  - 成分
+  - 製薬会社
+  - 厚生労働省
+sources:
+  - yakka
+primary_key: [price_listing_code]
+columns:
+  - name: price_listing_code
+    title: 薬価基準収載医薬品コード
+    description: 薬価基準に収載されている医薬品のコード（12 桁の英数字）。1〜4 桁目が薬効分類、5〜7 桁目が投与経路と成分、8 桁目が剤形、9 桁目が規格を表す
+  - name: ingredient_code
+    title: 成分のコード
+    description: price_listing_code の先頭 7 桁。先発品と後発品、規格の違う品目を成分でまとめるときに使う。同じ成分でも投与経路や薬効分類が違えば別のコード
+  - name: therapeutic_category_code
+    title: 薬効分類コード
+    description: 薬効分類の 3 桁のコード（217 = 血管拡張剤 など）
+    dimension: categorical
+  - name: therapeutic_category_name
+    title: 薬効分類名
+    description: 薬効分類の名称
+    dimension: categorical
+  - name: usage_category
+    title: 区分
+    description: 内用薬／注射薬／外用薬／歯科用薬剤
+    dimension: categorical
+  - name: product_name
+    title: 品名
+    description: 医薬品の販売名。日本薬局方の名称で収載された品目は一般的な名称
+  - name: ingredient_name
+    title: 成分名
+    description: 有効成分の名称。成分の多い配合剤では省略されている
+  - name: strength
+    title: 規格
+    description: 有効成分の含有量と、薬価の単位（５ｍｇ１錠 など）
+  - name: manufacturer_name
+    title: メーカー名
+    description: 製造販売している会社の略称。会社を特定しない品目は NULL
+  - name: price
+    title: 薬価
+    description: 規格の単位（1 錠、1mL、1 管など）あたりの価格（円）。単位は strength に含まれる
+  - name: originator_category
+    title: 先発医薬品の区分
+    description: 先発品／準先発品。準先発品は 1967 年以前に承認・収載され、価格差のある後発品がある医薬品。どちらでもない品目は NULL
+    dimension: categorical
+  - name: generic_category
+    title: 後発医薬品の区分
+    description: 後発品／後発品（加算等の対象外）。加算等の対象外は、薬価が先発品と同じか高く、診療報酬の加算の対象にならない後発品（原典の ★）。後発品でない品目は NULL
+    dimension: categorical
+  - name: has_same_strength_generic
+    title: 同じ剤形・規格の後発品の有無
+    description: 同じ剤形・規格の後発品がある先発品なら true
+  - name: is_in_pharmacopoeia
+    title: 日本薬局方
+    description: 日本薬局方に収められた医薬品（原典の「局」）なら true
+  - name: is_narcotic
+    title: 麻薬
+    description: 麻薬（原典の「麻」）なら true
+  - name: transitional_expiry_date
+    title: 経過措置の期限
+    description: 薬価基準から削除される予定の品目を、保険診療で使える最後の日。予定の無い品目は NULL
+  - name: remarks
+    title: 備考
+    description: 収載日や薬価の変更の注記（R8.12.4収載 など）
+  - name: effective_date
+    title: 適用日
+    description: この品目リストの適用日
+  - name: source_sha256
+    title: 取得ファイルの SHA-256
+    description: この行を読んだファイル。drugs.source_files の sha256 と同じ値

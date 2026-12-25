@@ -1,0 +1,8 @@
+version: 2
+
+models:
+  - name: stg_drugs_prescriptions
+  - name: stg_drugs_prescriptions_by_prefecture
+  - name: stg_drugs_prescriptions_by_sex_and_age
+  - name: stg_drugs_price_list
+  - name: stg_drugs_source_files

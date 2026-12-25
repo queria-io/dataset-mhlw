@@ -1,6 +1,6 @@
 # 厚生労働省
 
-厚生労働省が公開するオープンデータのうち、全国の保険医療機関・保険薬局（医療機関コード）、医療機関・薬局の所在地と診療科、介護・障害福祉サービス事業所、特定健診の検査値の分布（NDB）、市区町村別の自殺者数、DPC 調査に参加した病院の MDC 別の退院患者数、ハローワーク（公共職業安定所）の所在地と管轄区域を、SQL で検索・集計できるテーブルにしたデータセットです。事業所は市区町村コードで local_government_code・address_br と、法人番号で houjin_bangou と結合できます。
+厚生労働省が公開するオープンデータのうち、全国の保険医療機関・保険薬局（医療機関コード）、医療機関・薬局の所在地と診療科、介護・障害福祉サービス事業所、特定健診の検査値の分布（NDB）、市区町村別の自殺者数、DPC 調査に参加した病院の MDC 別の退院患者数、ハローワーク（公共職業安定所）の所在地と管轄区域、医薬品の薬価と処方数量を、SQL で検索・集計できるテーブルにしたデータセットです。事業所は市区町村コードで local_government_code・address_br と、法人番号で houjin_bangou と結合できます。
 
 ## 会議の資料（councils）
 
@@ -49,6 +49,7 @@ LIMIT 20;
 | [介護サービス情報公表システム オープンデータ](https://www.mhlw.go.jp/stf/kaigo-kouhyou_opendata.html) | `long_term_care` |
 | [障害福祉サービス等情報公表システム オープンデータ（WAM NET 配信）](https://www.wam.go.jp/content/wamnet/pcpub/top/sfkopendata/) | `disability_welfare` |
 | [NDB オープンデータ](https://www.mhlw.go.jp/stf/seisakunitsuite/bunya/0000177182.html) | `health_checkups` |
+| [薬価基準収載品目リスト](https://www.mhlw.go.jp/stf/seisakunitsuite/bunya/0000078916.html)、[第 11 回 NDB オープンデータ 処方薬](https://www.mhlw.go.jp/stf/seisakunitsuite/bunya/0000177221_00017.html) | `drugs` |
 | [地域における自殺の基礎資料](https://www.mhlw.go.jp/stf/seisakunitsuite/bunya/0000140901.html) | `suicide` |
 | [DPC 導入の影響評価に係る調査「退院患者調査」の結果報告](https://www.mhlw.go.jp/stf/shingi2/newpage_00137.html) | `hospital_discharges` |
 | [都道府県労働局（労働基準監督署、公共職業安定所）所在地一覧](https://www.mhlw.go.jp/kouseiroudoushou/shozaiannai/roudoukyoku/index.html) | `public_employment` |
@@ -78,6 +79,11 @@ LIMIT 20;
 | `suicide.suicides_by_city_monthly` | 市区町村別・月別の自殺者数。年月 × 集計地 × 市区町村 × 性 × 年齢階級 |
 | `hospital_discharges.hospitals` | DPC 退院患者調査に参加した病院の施設概要。1 行が年度 × 病院 |
 | `hospital_discharges.discharges_by_hospital` | 病院別の退院患者数。年度 × 病院 × MDC（主要診断群）× 手術の有無 |
+| `drugs.price_list` | 薬価基準に収載されている医薬品の成分・メーカー・薬価。1 行が 1 品目 |
+| `drugs.prescriptions` | 品目別の処方数量（全国）。1 行が剤形の区分 × 外来・入院の別 × 品目 |
+| `drugs.prescriptions_by_prefecture` | 品目別・都道府県別の処方数量 |
+| `drugs.prescriptions_by_sex_and_age` | 品目別・性・年齢階級別の処方数量 |
+| `drugs.source_files` | 医薬品のデータとして取得したファイル。1 行が 1 ファイル |
 
 ## 使い方
 
@@ -110,6 +116,18 @@ JOIN mhlw.hospital_discharges.hospitals AS h
 WHERE m.fiscal_year = 2023 AND m.major_diagnostic_category_code = '05' AND m.has_surgery
 GROUP BY ALL
 ORDER BY patients DESC;
+```
+
+糖尿病の薬（薬効分類 396）で、薬局で調剤された数量の多い成分を出す（単位が錠の品目だけを足します）:
+
+```sql
+SELECT l.ingredient_name, sum(p.quantity) AS tablets
+FROM mhlw.drugs.prescriptions AS p
+JOIN mhlw.drugs.price_list AS l USING (price_listing_code)
+WHERE p.therapeutic_category_code = '396' AND p.care_setting = '外来(院外)' AND p.unit = '錠'
+GROUP BY ALL
+ORDER BY tablets DESC
+LIMIT 10;
 ```
 
 医療機関コード 0110112489 の医療機関を引く:
