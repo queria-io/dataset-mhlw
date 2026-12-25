@@ -109,22 +109,42 @@ spatial_coverage:
 update_frequency: yearly
 schemas:
   - name: plans
-    title: 計画・通知等
+    title:
+      ja: 計画・通知等
+      en: Plans and notices
   - name: long_term_care
-    title: 介護サービス
+    title:
+      ja: 介護サービス
+      en: Long-term care services
   - name: disability_welfare
-    title: 障害福祉サービス
+    title:
+      ja: 障害福祉サービス
+      en: Disability welfare services
   - name: health_checkups
-    title: 特定健診（NDB）
+    title:
+      ja: 特定健診（NDB）
+      en: Specific health checkups (NDB)
   - name: suicide
-    title: 自殺統計（市区町村別）
+    title:
+      ja: 自殺統計（市区町村別）
+      en: Suicide statistics (by municipality)
   - name: hospital_discharges
-    title: DPC 退院患者調査
+    title:
+      ja: DPC 退院患者調査
+      en: DPC discharged patient survey
   - name: health_insurance
-    title: 保険医療機関・保険薬局（地方厚生局）
+    title:
+      ja: 保険医療機関・保険薬局（地方厚生局）
+      en: Insured medical institutions and insurance pharmacies (Regional Bureaus of Health and Welfare)
   - name: medical_facilities
-    title: 医療情報ネット
+    title:
+      ja: 医療情報ネット
+      en: Medical Information Net
   - name: public_employment
-    title: ハローワーク（公共職業安定所）
+    title:
+      ja: ハローワーク（公共職業安定所）
+      en: Hello Work (public employment security offices)
   - name: food
-    title: 食品等営業許可・届出
+    title:
+      ja: 食品等営業許可・届出
+      en: Food business permits and notifications
