@@ -20,7 +20,7 @@ with typed as (
         try_cast(longitude as DOUBLE) as longitude_raw,
         phone,
         fax,
-        corporate_number as legal_entity_number,
+        {{ valid_legal_entity_number('corporate_number') }} as legal_entity_number,
         corporate_name,
         establishment_number,
         available_days,

@@ -13,7 +13,7 @@ with typed as (
         designating_authority,
         corporate_name,
         corporate_name_kana,
-        corporate_number as legal_entity_number,
+        {{ valid_legal_entity_number('corporate_number') }} as legal_entity_number,
         corporate_address_city,
         corporate_address_detail,
         corporate_phone,
