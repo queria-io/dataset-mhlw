@@ -11,6 +11,10 @@ models:
       - name: name
       - name: postal_code
       - name: address
+      - name: latitude
+      - name: longitude
+      - name: geometry
+      - name: geocoding_level
       - name: phone
       - name: institution_type
       - name: categories

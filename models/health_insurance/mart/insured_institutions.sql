@@ -1,14 +1,19 @@
 {# 全国の保険医療機関・保険薬局。1 行 = 1 医療機関コード。
-   医科と歯科の両方の指定を受けた機関は、点数表ごとに別のコードで 2 行を持つ。 #}
+   医科と歯科の両方の指定を受けた機関は、点数表ごとに別のコードで 2 行を持つ。
+   緯度経度は所在地を geocoder で引いた座標。町字より粗い一致は使わない。 #}
 
 select
     medical_institution_code,
-    prefecture_code,
+    i.prefecture_code,
     fee_schedule,
     institution_number,
     name,
     zip.zip3 || zip.zip4 as postal_code,
-    address,
+    i.address,
+    g.latitude,
+    g.longitude,
+    case when g.latitude is not null then st_point(g.longitude, g.latitude) end as geometry,
+    g.geocoding_level,
     phone,
     institution_type,
     categories,
@@ -32,5 +37,14 @@ select
     part_time_pharmacists,
     as_of,
     bureau
-from {{ ref('stg_insured_institutions') }}
+from {{ ref('stg_insured_institutions') }} as i
+left join (
+    select
+        prefecture_code,
+        address,
+        case when match_level not in ('prefecture', 'city') then latitude end as latitude,
+        case when match_level not in ('prefecture', 'city') then longitude end as longitude,
+        match_level as geocoding_level
+    from {{ ref('int_insured_institution_geocode') }}
+) as g on g.prefecture_code = i.prefecture_code and g.address = i.address
 order by medical_institution_code

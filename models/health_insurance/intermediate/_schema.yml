@@ -1,0 +1,5 @@
+version: 2
+
+models:
+  - name: int_insured_institution_address
+  - name: int_insured_institution_geocode
