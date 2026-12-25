@@ -1,5 +1,7 @@
 $schema: https://tabledoc.queria.io/schemas/table/v1.json
-title: 会議の資料の文字起こし
+title:
+  ja: 会議の資料の文字起こし
+  en: Transcribed meeting materials
 description: |-
   councils.materials の資料のうち、府省が作った PDF の文字起こしです。1 行が 1 つの PDF の 1 ページです。
 
