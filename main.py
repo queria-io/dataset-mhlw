@@ -29,6 +29,7 @@ import jisatsu
 import kaigo
 import kouseikyoku
 import ndb
+import councils
 import plans
 import white_papers
 import shougai
@@ -107,6 +108,8 @@ def main() -> None:
     logger.info("9/11: plans (行政事業レビューが挙げる計画・通知等)")
     plans.download_plans()
     plans.build_plans_parquet()
+    logger.info("councils (会議の資料)")
+    councils.download_councils()
     logger.info("white_papers (白書)")
     white_papers.download_white_papers()
 

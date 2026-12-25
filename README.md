@@ -2,6 +2,30 @@
 
 厚生労働省が公開するオープンデータのうち、全国の保険医療機関・保険薬局（医療機関コード）、医療機関・薬局の所在地と診療科、介護・障害福祉サービス事業所、特定健診の検査値の分布（NDB）、市区町村別の自殺者数、DPC 調査に参加した病院の MDC 別の退院患者数、ハローワーク（公共職業安定所）の所在地と管轄区域を、SQL で検索・集計できるテーブルにしたデータセットです。事業所は市区町村コードで local_government_code・address_br と、法人番号で houjin_bangou と結合できます。
 
+## 会議の資料（councils）
+
+「[審議会・研究会等](https://www.mhlw.go.jp/stf/shingi/indexshingi.html)」の一覧にある会議の資料（PDF）を収録しています。会議のページに載っている回が対象で、「過去の開催状況」などの別のページに移った回は含みません。
+
+| テーブル | 内容 |
+| --- | --- |
+| `councils.materials` | 1 行が 1 つの PDF の URL。会議・回・開催日・題名・作成者の区分 |
+| `councils.pages` | 1 行が 1 ページ。府省が作った資料の文字起こし |
+
+- 府省が作った資料は、PDF の原本をアセットとして保存しています（`councils.materials` の `asset_sha256`）。企業・団体・有識者が出した資料と、作成者が分からない資料は、題名とリンクだけを持ちます
+- 文字の入っていないページは、国立国会図書館の [NDLOCR-Lite](https://github.com/ndl-lab/ndlocr-lite)（CC BY 4.0）で読んでいます（`councils.pages` の `transcription` が `ocr`）
+- 取り込みは dataset-shared の `council_materials.py` で行います。1 秒に 1 回の頻度で、新しい開催日の資料から取得します
+
+「人口減少」を含むページを新しい順に並べる:
+
+```sql
+SELECT m.council, m.meeting_date, m.title, p.page, m.url || '#page=' || p.page AS page_url
+FROM mhlw.councils.pages AS p
+JOIN mhlw.councils.materials AS m USING (sha256)
+WHERE p.text LIKE '%人口減少%'
+ORDER BY m.meeting_date DESC NULLS LAST
+LIMIT 20;
+```
+
 ## 白書（white_papers）
 
 2021 年（令和3年版）からの厚生労働白書・労働経済白書・過労死等防止対策白書の PDF を収録しています。

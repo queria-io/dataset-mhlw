@@ -49,6 +49,9 @@ language: ja
 licenses:
   - JP-PDL-1.0
 sources:
+  - id: councils
+    title: 審議会・研究会等（厚生労働省）
+    url: https://www.mhlw.go.jp/stf/shingi/indexshingi.html
   - id: white_papers
     title: 厚生労働省の白書
     url: https://www.mhlw.go.jp/toukei_hakusho/hakusho/
@@ -111,6 +114,10 @@ spatial_coverage:
   - JP
 update_frequency: yearly
 schemas:
+  - name: councils
+    title:
+      ja: 会議の資料
+      en: Council materials
   - name: white_papers
     title:
       ja: 白書
