@@ -21,6 +21,7 @@ models:
       - name: phone
       - name: fax
       - name: legal_entity_number
+      - name: reported_legal_entity_number
       - name: corporate_name
       - name: capacity
       - name: available_days

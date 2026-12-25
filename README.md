@@ -195,7 +195,7 @@ ORDER BY a.office_name, a.item_order;
 | `source_sha256` | この行を読んだファイルの SHA-256。`source_files` の `sha256` と結合すると、取得した URL と日時を確認できます |
 
 - 事業所が同じでも、提供するサービス種類が異なると別の行になります。緯度経度の扱いは `long_term_care` と同じです
-- `legal_entity_number` は原典の値をそのまま持っています。基本は 13 桁ですが、桁数の異なる値も一部に含まれます
+- `legal_entity_number` は、13 桁で検査用数字（1 桁目）が合う値だけです。障害福祉の 12 桁の値は会社法人等番号とみなし、先頭に検査用数字を付けた 13 桁が `houjin_bangou` にあれば、その 13 桁を入れています。配布元の値そのままは `reported_legal_entity_number` にあります
 
 ## 特定健診（health_checkups）
 

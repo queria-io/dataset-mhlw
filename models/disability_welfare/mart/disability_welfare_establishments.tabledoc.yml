@@ -69,8 +69,11 @@ columns:
     title: 事業所URL
   - name: legal_entity_number
     title: 法人番号
-    description: 13 桁の法人番号。houjin_bangou と結合可。未登録は NULL
+    description: 13 桁の法人番号。houjin_bangou と結合可。配布元の値が 13 桁で検査用数字（1 桁目）が合うときは、その値。配布元の値が 12 桁のときは会社法人等番号とみなし、先頭に検査用数字を付けた 13 桁が houjin_bangou にあれば、その 13 桁。それ以外は NULL
     entity: legal_entity
+  - name: reported_legal_entity_number
+    title: 法人番号（配布元の値）
+    description: 配布元の法人番号の欄の値そのまま。13 桁でない値や、検査用数字が合わない値を含む
   - name: corporate_name
     title: 法人の名称
   - name: corporate_name_kana

@@ -21,6 +21,7 @@ select
     fax,
     website_url,
     legal_entity_number,
+    reported_legal_entity_number,
     corporate_name,
     corporate_name_kana,
     corporate_address_city,

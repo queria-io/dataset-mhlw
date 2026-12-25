@@ -21,6 +21,7 @@ select
     phone,
     fax,
     legal_entity_number,
+    reported_legal_entity_number,
     corporate_name,
     capacity,
     available_days,

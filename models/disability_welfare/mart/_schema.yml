@@ -21,6 +21,7 @@ models:
       - name: fax
       - name: website_url
       - name: legal_entity_number
+      - name: reported_legal_entity_number
       - name: corporate_name
       - name: corporate_name_kana
       - name: corporate_address_city
