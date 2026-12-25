@@ -49,6 +49,9 @@ language: ja
 licenses:
   - JP-PDL-1.0
 sources:
+  - id: white_papers
+    title: 厚生労働省の白書
+    url: https://www.mhlw.go.jp/toukei_hakusho/hakusho/
   - id: rssystem
     title: 行政事業レビュー見える化サイト（行政改革推進本部事務局）
     url: https://rssystem.go.jp
@@ -108,6 +111,10 @@ spatial_coverage:
   - JP
 update_frequency: yearly
 schemas:
+  - name: white_papers
+    title:
+      ja: 白書
+      en: White papers
   - name: plans
     title:
       ja: 計画・通知等
