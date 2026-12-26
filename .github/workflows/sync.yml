@@ -32,6 +32,8 @@ jobs:
       mode: ${{ github.event.schedule == '0 21 * * *' && 'documents' || inputs.mode }}
       # 日本国内の実行で取得と dbt に約 55 分かかった。食品等営業許可の座標の無い所在地（約 6 万）の geocode が足される
       timeout_minutes: 350
+      # 会議の資料と白書だけの回は、1 回に取得する PDF が 10GB ほどになる
+      free_disk: ${{ inputs.mode == 'documents' || github.event.schedule == '0 21 * * *' }}
     secrets:
       DISCORD_WEBHOOK_URL: ${{ secrets.DISCORD_WEBHOOK_URL }}
       QUERIA_API_KEY: ${{ secrets.QUERIA_API_KEY }}

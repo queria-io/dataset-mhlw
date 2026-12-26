@@ -80,7 +80,7 @@ def main() -> None:
     WORK_DIR.mkdir(exist_ok=True)
 
     if os.environ.get("SYNC_MODE") == "documents":
-        councils.download_councils()
+        councils.download_councils(max_minutes=180)
         white_papers.download_white_papers()
         dbt_build(DOCUMENTS_SELECT)
         return
