@@ -30,14 +30,15 @@ BASE_URL = "https://kouseikyoku.mhlw.go.jp"
 
 # 局 → (一覧のページ, 全体の一覧のファイルを選ぶ正規表現, ページの先頭から何件取るか)。
 # ページには前月までの一覧や新規・廃止の一覧も並ぶので、局ごとにファイル名か並び順で選ぶ。
+# 差し替えたファイルは名前の後ろに -1 などが付く（shitei_shika_r0812-1.zip）。
 BUREAUS: dict[str, tuple[str, str, int | None]] = {
     "hokkaido": ("/hokkaido/gyomu/gyomu/hoken_kikan/code_ichiran.html", r"\.xlsx$", None),
     "tohoku": (
         "/tohoku/gyomu/gyomu/hoken_kikan/itiran.html",
-        r"/shitei-touhoku-(ika|shika|yakkyoku)-r\d+\.xlsx$",
+        r"/shitei-touhoku-(ika|shika|yakkyoku)-r\d+(-\d*)?\.xlsx$",
         None,
     ),
-    "kantoshinetsu": ("/kantoshinetsu/chousa/shitei.html", r"/shitei_(ika|shika|yakkyoku)_r\d+\.zip$", None),
+    "kantoshinetsu": ("/kantoshinetsu/chousa/shitei.html", r"/shitei_(ika|shika|yakkyoku)_r\d+(-\d+)?\.zip$", None),
     "tokaihokuriku": ("/tokaihokuriku/newpage_00287.html", r"\.zip$", None),
     "kinki": ("/kinki/tyousa/shinkishitei.html", r"_kikanzentai_(ika|sika|yakkyoku)\.zip$", None),
     # 医科・歯科・薬局の全体の一覧が先頭の 3 件。後ろは月ごとの新規・廃止の一覧
@@ -264,8 +265,9 @@ def download_and_flatten(path: Path) -> int:
                             record["bureau"] = bureau
                             out.write(json.dumps(record, ensure_ascii=False) + "\n")
                             rows += 1
-        prefectures = {code[:2] for code in seen}
-        missing = sorted(set(_PREFECTURE_CODE.values()) - prefectures)
+        # コードの先頭 3 桁は 都道府県 2 桁 + 点数表 1 桁。ファイル名が変わって 1 つでも拾えなければ止める
+        expected = {prefecture + table for prefecture in _PREFECTURE_CODE.values() for table in _TABLE_CODE.values()}
+        missing = sorted(expected - {code[:3] for code in seen})
         if missing:
-            raise RuntimeError(f"コード内容別医療機関一覧表: 都道府県 {missing} の行が無い")
+            raise RuntimeError(f"コード内容別医療機関一覧表: 都道府県と点数表 {missing} の行が無い")
     return rows

@@ -1,0 +1,8 @@
+version: 2
+
+sources:
+  - name: institution_source
+    database: mhlw
+    schema: _source
+    tables:
+      - name: institution_lists
