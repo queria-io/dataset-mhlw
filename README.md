@@ -373,7 +373,7 @@ ORDER BY suicides DESC;
 
 ## 更新
 
-毎月 25 日に取り込みます。自殺の月次の集計はこのとき最新の月が追加され、確定値が出た月は差し替わります。
+会議の資料と白書は毎日、ほかは毎月 25 日に取り込みます。自殺の月次の集計はこのとき最新の月が追加され、確定値が出た月は差し替わります。
 
 ```bash
 git clone https://github.com/queria-io/dataset-shared.git shared  # 初回のみ。更新は git -C shared pull

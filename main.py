@@ -15,9 +15,13 @@
 9. food_business: 食品衛生申請等システムの食品等営業許可・届出の CSV を自治体ごとに取得する。
 10. drugs: 薬価基準収載品目リストと、NDB オープンデータの処方薬の数量を取得し、Parquet にする。
 11. dbt:   dbt ビルド。
+
+会議の資料と白書は時間で打ち切り、残りは次の回に取り込む。SYNC_MODE が documents のときはこの続きだけを行い、
+ほかのテーブルは前のバージョンのまま残す。
 """
 
 import logging
+import os
 from pathlib import Path
 
 from dbt.cli.main import dbtRunner
@@ -60,9 +64,13 @@ FOOD_BUSINESS_DIR = WORK_DIR / "food_business"
 FOOD_SOURCE_FILE_PATH = WORK_DIR / "food_source_file.parquet"
 
 
-def dbt_build() -> None:
+DOCUMENTS_SELECT = ["path:models/councils", "path:models/white_papers"]
+
+
+def dbt_build(select: list[str] | None = None) -> None:
     dbt = dbtRunner()
-    for cmd in (["deps"], ["build"], ["docs", "generate"]):
+    build = ["build", *(["--select", *select] if select else [])]
+    for cmd in (["deps"], build, ["docs", "generate"]):
         result = dbt.invoke(cmd)
         if not result.success:
             raise SystemExit(f"dbt {cmd[0]} failed")
@@ -70,6 +78,12 @@ def dbt_build() -> None:
 
 def main() -> None:
     WORK_DIR.mkdir(exist_ok=True)
+
+    if os.environ.get("SYNC_MODE") == "documents":
+        councils.download_councils(max_minutes=180)
+        white_papers.download_white_papers()
+        dbt_build(DOCUMENTS_SELECT)
+        return
 
     logger.info("1/11: kaigo (介護サービス事業所)")
     rows = kaigo.download_and_flatten(KAIGO_NDJSON_PATH, KAIGO_SOURCE_FILE_PATH)
