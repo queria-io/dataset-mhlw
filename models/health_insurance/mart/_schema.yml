@@ -38,3 +38,12 @@ models:
       - name: part_time_pharmacists
       - name: as_of
       - name: bureau
+  - name: insured_institutions_history
+    access: public
+    columns:
+      - name: medical_institution_code
+      - name: name
+      - name: designated_on
+      - name: listed_from
+      - name: listed_to
+      - name: successor_medical_institution_code

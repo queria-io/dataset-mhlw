@@ -10,6 +10,7 @@
 5. dpc:     DPC 退院患者調査の施設概要表と MDC 別医療機関別件数の Excel を年度ごとに取得し、
             2 本の NDJSON へ統合する。
 6. kouseikyoku:   地方厚生局のコード内容別医療機関一覧表（8 局）を取得し、1 機関 1 行の NDJSON へ整形する。
+                  毎月の一覧は institution_lists.py が _source にためる。
 7. iryo_joho_net: 医療情報ネットの施設票と診療科・診療時間票を取得し、2 本の NDJSON へ整形する。
 8. hellowork: 都道府県労働局所在地一覧から公共職業安定所の所在地と管轄区域を取得し、2 本の NDJSON へ整形する。
 9. food_business: 食品衛生申請等システムの食品等営業許可・届出の CSV を自治体ごとに取得する。
@@ -30,6 +31,7 @@ import dpc
 import drugs
 import food_business
 import hellowork
+import institution_lists
 import iryo_joho_net
 import jisatsu
 import kaigo
@@ -110,6 +112,7 @@ def main() -> None:
     logger.info("6/11: kouseikyoku (コード内容別医療機関一覧表)")
     rows = kouseikyoku.download_and_flatten(KOUSEIKYOKU_NDJSON_PATH)
     logger.info(f"  kouseikyoku_insured_institution.ndjson: {rows} rows")
+    institution_lists.store(KOUSEIKYOKU_NDJSON_PATH)
 
     logger.info("7/11: iryo_joho_net (医療情報ネット)")
     facilities, specialities = iryo_joho_net.download_and_flatten(

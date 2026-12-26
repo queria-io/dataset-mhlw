@@ -2,3 +2,4 @@ version: 2
 
 models:
   - name: stg_insured_institutions
+  - name: stg_institution_lists

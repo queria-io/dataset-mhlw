@@ -2,3 +2,4 @@ version: 2
 
 models:
   - name: raw_insured_institutions
+  - name: raw_institution_lists

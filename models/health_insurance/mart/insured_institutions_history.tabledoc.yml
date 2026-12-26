@@ -1,0 +1,80 @@
+$schema: https://tabledoc.queria.io/schemas/table/v1.json
+title:
+  ja: 保険医療機関・保険薬局の履歴
+  en: History of insured medical institutions and insurance pharmacies
+description:
+  ja: |-
+    医療機関コードごとに、名称と指定年月日が同じだった期間を持つ履歴です。毎月の「コード内容別医療機関一覧表」を前の月と比べて作り、2026 年 11 月 1 日時点の一覧から収録しています。
+
+    - listed_from と listed_to は一覧の時点です。名称の変更や廃止があった日ではなく、その日は前の一覧の時点から listed_from・listed_to までの間です
+    - 開設者の変更や法人化、移転では、同じ場所や名称でもコードが変わることがあります。引き継いだとみられるコードは successor_medical_institution_code にあります
+    - 今の一覧は listed_to が NULL の行です。所在地や病床数は insured_institutions にあります
+  en: |-
+    A history of the periods in which each medical institution code kept the same name and designation date. It is made by comparing each monthly "List of Medical Institutions by Code Content" with the one before, starting with the list as of November 1, 2026.
+
+    - listed_from and listed_to are list dates, not the days on which a name changed or an institution closed. The actual day falls between the date of the previous list and listed_from or listed_to
+    - A change of founder, incorporation, or a move can give an institution a new code even when its place or name stays the same. The code that appears to have taken over is in successor_medical_institution_code
+    - Rows where listed_to is NULL are on the latest list. Addresses and bed counts are in insured_institutions
+topics:
+  - 医療機関コード
+  - 保険医療機関
+  - 保険薬局
+  - 病院
+  - 診療所
+  - 薬局
+  - 履歴
+  - 廃止
+  - 地方厚生局
+sources:
+  - code_ichiran
+  - itiran
+  - shitei
+  - newpage_00287
+  - shinkishitei
+  - iryoukikanshitei
+  - shitei-2
+  - index_00006
+primary_key: [medical_institution_code, listed_from]
+columns:
+  - name: medical_institution_code
+    title:
+      ja: 医療機関コード
+      en: Medical institution code
+    description:
+      ja: 10 桁の医療機関コード。insured_institutions の同じ名前の列と結合できる
+      en: 10-digit medical institution code. Joins to the column of the same name in insured_institutions
+  - name: name
+    title:
+      ja: 名称
+      en: Name
+    description:
+      ja: この期間の一覧にあった名称（元データの表記のまま）
+      en: Name on the lists of this period, as written in the source data
+  - name: designated_on
+    title:
+      ja: 指定年月日
+      en: Designation date
+    description:
+      ja: 一覧に書かれた、保険医療機関・保険薬局の指定の日。移転で同じコードのまま新しい日になることがある
+      en: Date of designation written on the list. A move can give it a new date while the code stays the same
+  - name: listed_from
+    title:
+      ja: 載り始めた一覧の時点
+      en: First list date
+    description:
+      ja: この名称と指定年月日で載っていた最初の一覧の時点。2026-11-01 の行は、それより前から同じだったものを含む
+      en: Date of the first list with this name and designation date. Rows of 2026-11-01 may have been the same before then
+  - name: listed_to
+    title:
+      ja: 載らなくなった一覧の時点
+      en: List date when no longer listed
+    description:
+      ja: この名称と指定年月日で載らなくなった最初の一覧の時点（この日を含まない）。最新の一覧にあれば NULL
+      en: Date of the first list without this name and designation date (exclusive). NULL if on the latest list
+  - name: successor_medical_institution_code
+    title:
+      ja: 引き継いだ医療機関コード
+      en: Successor medical institution code
+    description:
+      ja: 消えた一覧に初めて現れた、都道府県・点数表・電話番号が同じコード。Queria の推定で、1 つに決まらなければ NULL
+      en: Code first listed when this one disappeared, with the same prefecture, fee schedule and phone. Inferred by Queria; NULL if not unique

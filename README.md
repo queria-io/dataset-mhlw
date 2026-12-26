@@ -64,6 +64,7 @@ LIMIT 20;
 | テーブル | 内容 |
 | --- | --- |
 | `health_insurance.insured_institutions` | 全国の保険医療機関・保険薬局。1 行が 1 医療機関コード |
+| `health_insurance.insured_institutions_history` | 医療機関コードの履歴。1 行が 1 コードの名称と指定年月日が同じだった期間 |
 | `medical_facilities.facilities` | 医療情報ネットの病院・診療所・歯科診療所・助産所・薬局。1 行が 1 施設 |
 | `medical_facilities.specialities` | 医療情報ネットの診療科。1 行が施設 × 診療科 |
 | `medical_facilities.source_files` | 医療情報ネットから取得したファイル。1 行が 1 ファイル |
@@ -178,6 +179,31 @@ ORDER BY clinics DESC;
 - 緯度経度は、都道府県名を付けた所在地を Queria の geocoder で検索した座標です。町字まで一致しなかった行は NULL です
 - 市区町村コードは持ちません
 - 局によって一覧表の時点が 1 か月ずれることがあります
+
+`insured_institutions` は最新の一覧だけを持ちます。過去の名称と、一覧から消えたコードは `insured_institutions_history` にあります。毎月の一覧を前の月と比べて作り、2026 年 11 月 1 日時点の一覧から収録しています。
+
+| 列 | 内容 |
+| --- | --- |
+| `medical_institution_code` / `name` | 医療機関コードと、この期間の名称 |
+| `designated_on` | 一覧表に書かれた指定年月日 |
+| `listed_from` / `listed_to` | この名称と指定年月日で載り始めた一覧の時点と、載らなくなった一覧の時点（この日を含まない）。最新の一覧にあれば `listed_to` は NULL |
+| `successor_medical_institution_code` | 引き継いだとみられる医療機関コード |
+
+- `listed_from` と `listed_to` は一覧の時点で、名称の変更や廃止があった日ではありません。その日は、1 つ前の一覧の時点からこの時点までの間です
+- `successor_medical_institution_code` は推定です。コードが消えた一覧に初めて現れた、都道府県・点数表・電話番号が同じコードを入れ、1 対 1 に決まらないときは NULL にしています
+
+2026 年 11 月から 12 月の間に一覧から消えたコードと、引き継いだとみられるコードを出す:
+
+```sql
+SELECT h.medical_institution_code, h.name, n.medical_institution_code AS successor, n.name AS successor_name
+FROM mhlw.health_insurance.insured_institutions_history AS h
+LEFT JOIN mhlw.health_insurance.insured_institutions AS n
+  ON n.medical_institution_code = h.successor_medical_institution_code
+WHERE h.listed_to = DATE '2026-12-01'
+  AND h.medical_institution_code NOT IN (
+    SELECT medical_institution_code FROM mhlw.health_insurance.insured_institutions
+  );
+```
 
 ## 医療情報ネット（medical_facilities）
 
