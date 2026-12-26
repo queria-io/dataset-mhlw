@@ -25,62 +25,138 @@ sources:
   - newpage_00137
 columns:
   - name: fiscal_year
-    title: 年度
-    description: 調査対象の年度（西暦）。4 月から翌年 3 月までに退院した患者を集計
+    title:
+      ja: 年度
+      en: Fiscal year
+    description:
+      ja: 調査対象の年度（西暦）。4 月から翌年 3 月までに退院した患者を集計
+      en: Fiscal year surveyed (Western calendar). Aggregates patients discharged from April to March of the following year
   - name: notification_number
-    title: 告示番号
-    description: 当該年度の告示番号（5 桁）。DPC 準備病院は 9、出来高算定病院は 0 で始まる調査参加年度ごとの施設コード順
+    title:
+      ja: 告示番号
+      en: Public notification number
+    description:
+      ja: 当該年度の告示番号（5 桁）。DPC 準備病院は 9、出来高算定病院は 0 で始まる調査参加年度ごとの施設コード順
+      en: Notification number of the fiscal year (5 digits). In order of facility codes by year of survey participation, with DPC preparatory hospitals starting with 9 and fee-for-service hospitals starting with 0
   - name: serial_number
-    title: 通番
-    description: 前年度の告示番号。当該年度から調査に参加した病院と、合併後の病院は NULL
+    title:
+      ja: 通番
+      en: Serial number
+    description:
+      ja: 前年度の告示番号。当該年度から調査に参加した病院と、合併後の病院は NULL
+      en: Notice number of the previous fiscal year. NULL for hospitals that joined the survey from the current fiscal year and for hospitals after a merger
   - name: hospital_name
-    title: 施設名
-    description: 病院の名称
+    title:
+      ja: 施設名
+      en: Facility name
+    description:
+      ja: 病院の名称
+      en: Hospital name
   - name: facility_group
-    title: 施設類型
-    description: 大学病院本院群／DPC特定病院群／DPC標準病院群／DPC準備病院／出来高算定病院。2017 年度までは DPC対象病院Ⅰ群・Ⅱ群・Ⅲ群
+    title:
+      ja: 施設類型
+      en: Facility type
+    description:
+      ja: 大学病院本院群／DPC特定病院群／DPC標準病院群／DPC準備病院／出来高算定病院。2017 年度までは DPC対象病院Ⅰ群・Ⅱ群・Ⅲ群
+      en: '"大学病院本院群" (university hospital main hospital group) / "DPC特定病院群" (DPC specified hospital group) / "DPC標準病院群" (DPC standard hospital group) / "DPC準備病院" (DPC preparatory hospital) / "出来高算定病院" (fee-for-service hospital). Up to FY2017, "DPC対象病院Ⅰ群・Ⅱ群・Ⅲ群" (DPC hospital groups I, II, III)'
   - name: hospital_category
-    title: 病院類型
-    description: DPC に参加した年度と参加の種別（例 平成15年度DPC参加病院、令和5年度出来高算定病院）
+    title:
+      ja: 病院類型
+      en: Hospital type
+    description:
+      ja: DPC に参加した年度と参加の種別（例 平成15年度DPC参加病院、令和5年度出来高算定病院）
+      en: Fiscal year of joining DPC and type of participation (e.g. "平成15年度DPC参加病院" (hospital participating in DPC, fiscal Heisei 15), "令和5年度出来高算定病院" (fee-for-service billing hospital, fiscal Reiwa 5))
   - name: prefecture_code
-    title: 都道府県コード
-    description: 市町村番号の上 2 桁
+    title:
+      ja: 都道府県コード
+      en: Prefecture code
+    description:
+      ja: 市町村番号の上 2 桁
+      en: First 2 digits of the municipality number
     entity: prefecture
   - name: city_code
-    title: 市区町村コード
-    description: 所在地の市区町村コード（5 桁）。local_government_code / address_br と結合できる
+    title:
+      ja: 市区町村コード
+      en: Municipality code
+    description:
+      ja: 所在地の市区町村コード（5 桁）。local_government_code / address_br と結合できる
+      en: Municipality code (5 digits) of the address. Joins to local_government_code / address_br
     entity: city
   - name: local_government_code
-    title: 地方公共団体コード
-    description: 市区町村コードに検査数字を付けた全国地方公共団体コード（6 桁）
+    title:
+      ja: 地方公共団体コード
+      en: Local government code
+    description:
+      ja: 市区町村コードに検査数字を付けた全国地方公共団体コード（6 桁）
+      en: Local government code (6 digits), the municipality code with a check digit
     entity: city
   - name: diagnosis_procedure_combination_beds
-    title: DPC 算定病床数
-    description: DPC 算定病床の数
+    title:
+      ja: DPC 算定病床数
+      en: Number of DPC-reimbursed beds
+    description:
+      ja: DPC 算定病床の数
+      en: Number of DPC-calculation beds
   - name: diagnosis_procedure_combination_basic_fee
-    title: DPC 算定病床の入院基本料
-    description: DPC 算定病床で届け出ている入院基本料（例 急性期一般1、特定機能7対1）。DPC 算定病床が無い病院は NULL
+    title:
+      ja: DPC 算定病床の入院基本料
+      en: Basic inpatient fee of DPC-reimbursed beds
+    description:
+      ja: DPC 算定病床で届け出ている入院基本料（例 急性期一般1、特定機能7対1）。DPC 算定病床が無い病院は NULL
+      en: Basic hospitalization fee notified for DPC-calculation beds (e.g. "急性期一般1" (acute care general 1), "特定機能7対1" (advanced treatment hospital 7:1)). NULL for hospitals without DPC-calculation beds
   - name: diagnosis_procedure_combination_bed_ratio
-    title: DPC 算定病床割合
-    description: 病床総数に占める DPC 算定病床の割合（0〜1）
+    title:
+      ja: DPC 算定病床割合
+      en: Share of DPC-reimbursed beds
+    description:
+      ja: 病床総数に占める DPC 算定病床の割合（0〜1）
+      en: Share of DPC-reimbursed beds in the total number of beds (0 to 1)
   - name: rehabilitation_beds
-    title: 回復期リハビリテーション病棟入院料等病床数
-    description: 回復期リハビリテーション病棟入院料などを算定する病床の数
+    title:
+      ja: 回復期リハビリテーション病棟入院料等病床数
+      en: Number of beds under convalescent rehabilitation ward hospitalization fees, etc.
+    description:
+      ja: 回復期リハビリテーション病棟入院料などを算定する病床の数
+      en: Number of beds for which fees such as the convalescent rehabilitation ward inpatient fee are calculated
   - name: community_care_beds
-    title: 地域包括ケア病棟入院料病床数
-    description: 地域包括ケア病棟入院料を算定する病床の数
+    title:
+      ja: 地域包括ケア病棟入院料病床数
+      en: Number of beds under community-based integrated care ward hospitalization fees
+    description:
+      ja: 地域包括ケア病棟入院料を算定する病床の数
+      en: Number of beds for which the community-based comprehensive care ward inpatient fee is calculated
   - name: psychiatric_beds
-    title: 精神病床数
-    description: 精神病床の数
+    title:
+      ja: 精神病床数
+      en: Number of psychiatric beds
+    description:
+      ja: 精神病床の数
+      en: Number of psychiatric beds
   - name: long_term_care_beds
-    title: 療養病床数
-    description: 療養病床の数
+    title:
+      ja: 療養病床数
+      en: Number of long-term care beds
+    description:
+      ja: 療養病床の数
+      en: Number of long-term care beds
   - name: tuberculosis_beds
-    title: 結核病床数
-    description: 結核病床の数
+    title:
+      ja: 結核病床数
+      en: Number of tuberculosis beds
+    description:
+      ja: 結核病床の数
+      en: Number of tuberculosis beds
   - name: total_beds
-    title: 病床総数
-    description: 医療保険の対象となる病床の総数
+    title:
+      ja: 病床総数
+      en: Total beds
+    description:
+      ja: 医療保険の対象となる病床の総数
+      en: Total number of beds covered by health insurance
   - name: months_submitted
-    title: 提出月数
-    description: 当該年度にデータを提出した月の数（最大 12）
+    title:
+      ja: 提出月数
+      en: Number of months submitted
+    description:
+      ja: 当該年度にデータを提出した月の数（最大 12）
+      en: Number of months in which data was submitted in the fiscal year (maximum 12)

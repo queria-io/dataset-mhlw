@@ -23,30 +23,66 @@ sources:
   - '0000177182'
 columns:
   - name: fiscal_year
-    title: 年度
-    description: 集計対象年度（西暦）
+    title:
+      ja: 年度
+      en: Fiscal year
+    description:
+      ja: 集計対象年度（西暦）
+      en: Fiscal year covered (Western calendar)
   - name: test_item
-    title: 検査項目
-    description: BMI・HbA1C・収縮期血圧・眼底検査（SCOTT分類）など、特定健診の検査項目
+    title:
+      ja: 検査項目
+      en: Test item
+    description:
+      ja: BMI・HbA1C・収縮期血圧・眼底検査（SCOTT分類）など、特定健診の検査項目
+      en: Specific health checkup test items such as BMI, HbA1C, systolic blood pressure and fundus examination (SCOTT classification)
   - name: unit
-    title: 単位
-    description: 検査値階層の単位・注記（kg/㎡・mmHg・％※NGSP値 など）。分類項目は NULL
+    title:
+      ja: 単位
+      en: Unit
+    description:
+      ja: 検査値階層の単位・注記（kg/㎡・mmHg・％※NGSP値 など）。分類項目は NULL
+      en: Unit and note of the test value tier (kg/㎡, mmHg, "%※NGSP値" (NGSP value), etc.). NULL for categorical items
   - name: prefecture_code
-    title: 都道府県コード
-    description: 都道府県コード（2 桁）。都道府県判別不可は NULL
+    title:
+      ja: 都道府県コード
+      en: Prefecture code
+    description:
+      ja: 都道府県コード（2 桁）。都道府県判別不可は NULL
+      en: Prefecture code (2 digits). NULL if the prefecture cannot be determined
     entity: prefecture
   - name: prefecture
-    title: 都道府県名
-    description: 施設所在地の都道府県名。判別不可は「都道府県判別不可」
+    title:
+      ja: 都道府県名
+      en: Prefecture name
+    description:
+      ja: 施設所在地の都道府県名。判別不可は「都道府県判別不可」
+      en: Name of the prefecture where the facility is located. If it cannot be determined, "都道府県判別不可" (prefecture undeterminable)
   - name: sex
-    title: 性
-    description: 男／女
+    title:
+      ja: 性
+      en: Sex
+    description:
+      ja: 男／女
+      en: '"男" (male) / "女" (female)'
   - name: age_class
-    title: 年齢階級
-    description: 40〜74 歳を 5 歳刻みで区分（特定健診の対象年齢）
+    title:
+      ja: 年齢階級
+      en: Age group
+    description:
+      ja: 40〜74 歳を 5 歳刻みで区分（特定健診の対象年齢）
+      en: Ages 40-74 in 5-year classes (ages subject to the specific health checkup)
   - name: value_class
-    title: 検査値階層
-    description: 検査値階層。数値範囲・分類・判定・所見など項目により異なる
+    title:
+      ja: 検査値階層
+      en: Test value hierarchy
+    description:
+      ja: 検査値階層。数値範囲・分類・判定・所見など項目により異なる
+      en: Test value tier. Numeric range, category, judgment, finding, etc., differing by item
   - name: count
-    title: 人数
-    description: 当該区分に該当する受診者数。集計結果 10 未満の秘匿セルは NULL
+    title:
+      ja: 人数
+      en: Number of persons
+    description:
+      ja: 当該区分に該当する受診者数。集計結果 10 未満の秘匿セルは NULL
+      en: Number of examinees falling in the category. Suppressed cells with aggregate results under 10 are NULL

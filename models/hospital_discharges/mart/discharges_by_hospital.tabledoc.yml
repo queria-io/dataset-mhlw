@@ -26,23 +26,51 @@ sources:
   - newpage_00137
 columns:
   - name: fiscal_year
-    title: 年度
-    description: 調査対象の年度（西暦）。4 月から翌年 3 月までに退院した患者を集計
+    title:
+      ja: 年度
+      en: Fiscal year
+    description:
+      ja: 調査対象の年度（西暦）。4 月から翌年 3 月までに退院した患者を集計
+      en: Fiscal year surveyed (Western calendar). Aggregates patients discharged from April to March of the following year
   - name: notification_number
-    title: 告示番号
-    description: 当該年度の告示番号（5 桁）。hospitals と結合するキー
+    title:
+      ja: 告示番号
+      en: Public notification number
+    description:
+      ja: 当該年度の告示番号（5 桁）。hospitals と結合するキー
+      en: Notification number of the fiscal year (5 digits). Key for joining to hospitals
   - name: serial_number
-    title: 通番
-    description: 前年度の告示番号。当該年度から調査に参加した病院と、合併後の病院は NULL
+    title:
+      ja: 通番
+      en: Serial number
+    description:
+      ja: 前年度の告示番号。当該年度から調査に参加した病院と、合併後の病院は NULL
+      en: Notice number of the previous fiscal year. NULL for hospitals that joined the survey from the current fiscal year and for hospitals after a merger
   - name: major_diagnostic_category_code
-    title: MDC コード
-    description: 主要診断群（MDC）の 2 桁のコード（01〜18）
+    title:
+      ja: MDC コード
+      en: MDC code
+    description:
+      ja: 主要診断群（MDC）の 2 桁のコード（01〜18）
+      en: 2-digit code (01-18) of the major diagnostic category (MDC)
   - name: major_diagnostic_category_name
-    title: MDC 名称
-    description: 主要診断群の名称（例 05 循環器系疾患）
+    title:
+      ja: MDC 名称
+      en: MDC name
+    description:
+      ja: 主要診断群の名称（例 05 循環器系疾患）
+      en: Name of the major diagnostic category (e.g., "05 循環器系疾患" (05 diseases of the circulatory system))
   - name: has_surgery
-    title: 手術の有無
-    description: 手術があった症例なら true。輸血関連の手技だけの症例は手術なしとして数える
+    title:
+      ja: 手術の有無
+      en: Whether surgery was performed
+    description:
+      ja: 手術があった症例なら true。輸血関連の手技だけの症例は手術なしとして数える
+      en: true for cases with surgery. Cases with only transfusion-related procedures are counted as without surgery
   - name: patients
-    title: 退院患者数
-    description: 当該年度に退院または転棟した患者の数（件）。10 以上の値だけを持つ
+    title:
+      ja: 退院患者数
+      en: Number of discharged patients
+    description:
+      ja: 当該年度に退院または転棟した患者の数（件）。10 以上の値だけを持つ
+      en: Number of patients discharged or transferred out of the ward in the fiscal year (cases). Only values of 10 or more are kept

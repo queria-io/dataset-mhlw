@@ -26,42 +26,92 @@ sources:
   - roudoukyoku
 columns:
   - name: prefecture_code
-    title: 都道府県コード
-    description: 都道府県コード（2 桁）
+    title:
+      ja: 都道府県コード
+      en: Prefecture code
+    description:
+      ja: 都道府県コード（2 桁）
+      en: Prefecture code (2 digits)
     entity: prefecture
   - name: prefecture
-    title: 都道府県名
+    title:
+      ja: 都道府県名
+      en: Prefecture name
   - name: name
-    title: 名称
-    description: 一覧に書かれた名称（例 水戸、笠間(出)、横浜（本庁舎）、ハローワークプラザよこはま）。「公共職業安定所」「ハローワーク」は付かないことが多い
+    title:
+      ja: 名称
+      en: Name
+    description:
+      ja: 一覧に書かれた名称（例 水戸、笠間(出)、横浜（本庁舎）、ハローワークプラザよこはま）。「公共職業安定所」「ハローワーク」は付かないことが多い
+      en: Name written in the list (e.g., "水戸" (Mito), "笠間(出)" (Kasama branch office), "横浜(本庁舎)" (Yokohama, main building), "ハローワークプラザよこはま" (Hello Work Plaza Yokohama)). "公共職業安定所" (Public Employment Security Office) and "ハローワーク" (Hello Work) are often not attached
   - name: office_name
-    title: 安定所名
-    description: name から出張所・分室の印と、庁舎・窓口の添え書きを除いた名前（例 笠間、横浜）。jurisdictions と結合するキー
+    title:
+      ja: 安定所名
+      en: Employment security office name
+    description:
+      ja: name から出張所・分室の印と、庁舎・窓口の添え書きを除いた名前（例 笠間、横浜）。jurisdictions と結合するキー
+      en: Name obtained by removing from name the branch or annex office marks and the notes on government buildings and service counters (e.g. "笠間" (Kasama), "横浜" (Yokohama)). Key that joins with jurisdictions
   - name: office_kind
-    title: 種類
-    description: main=本所（印の無いもの）、branch=出張所（(出)）、annex=分室（(分)）。ハローワークプラザなども main になる
+    title:
+      ja: 種類
+      en: Kind
+    description:
+      ja: main=本所（印の無いもの）、branch=出張所（(出)）、annex=分室（(分)）。ハローワークプラザなども main になる
+      en: main=main office (no mark), branch=branch office ("(出)"), annex=annex office ("(分)"). Hello Work Plaza and the like are also main
   - name: has_jurisdiction
-    title: 管轄一覧表にある
-    description: 管轄一覧表に同じ office_name・office_kind の安定所があれば true。ハローワークプラザや相談窓口など、管轄区域を持たない施設は false
+    title:
+      ja: 管轄一覧表にある
+      en: Listed in the jurisdiction list
+    description:
+      ja: 管轄一覧表に同じ office_name・office_kind の安定所があれば true。ハローワークプラザや相談窓口など、管轄区域を持たない施設は false
+      en: true if the jurisdiction list has an employment security office with the same office_name and office_kind. false for facilities without a jurisdiction area, such as Hello Work plazas and consultation counters
   - name: postal_code
-    title: 郵便番号
-    description: 7 桁（ハイフンなし）
+    title:
+      ja: 郵便番号
+      en: Postal code
+    description:
+      ja: 7 桁（ハイフンなし）
+      en: 7 digits (no hyphen)
   - name: address
-    title: 所在地
-    description: 一覧に書かれた所在地。多くは都道府県名を含まない
+    title:
+      ja: 所在地
+      en: Location
+    description:
+      ja: 一覧に書かれた所在地。多くは都道府県名を含まない
+      en: Location written in the list. Mostly does not include the prefecture name
   - name: full_address
-    title: 所在地（都道府県から）
-    description: address の先頭に都道府県名を付けたもの
+    title:
+      ja: 所在地（都道府県から）
+      en: Location (from prefecture)
+    description:
+      ja: address の先頭に都道府県名を付けたもの
+      en: address with the prefecture name prepended
   - name: phone
-    title: 電話番号
-    description: 電話の欄の最初の番号。部門ごとに番号が分かれる施設は phone_text を見てください。東京の分庁舎は本庁舎と同じ欄なので NULL
+    title:
+      ja: 電話番号
+      en: Phone number
+    description:
+      ja: 電話の欄の最初の番号。部門ごとに番号が分かれる施設は phone_text を見てください。東京の分庁舎は本庁舎と同じ欄なので NULL
+      en: First number in the telephone field. For facilities with separate numbers per division, see phone_text. NULL for annex offices in Tokyo because they share a field with the main office
   - name: fax
-    title: FAX 番号
+    title:
+      ja: FAX 番号
+      en: FAX number
   - name: phone_text
-    title: 電話の欄
-    description: 一覧の電話の欄の全文（改行は「 / 」）
+    title:
+      ja: 電話の欄
+      en: Telephone field
+    description:
+      ja: 一覧の電話の欄の全文（改行は「 / 」）
+      en: Full text of the telephone field in the list (line breaks become " / ")
   - name: guide_url
-    title: 案内図の URL
-    description: 一覧からリンクされた、各労働局のサイトの案内図・アクセスのページ
+    title:
+      ja: 案内図の URL
+      en: Guide map URL
+    description:
+      ja: 一覧からリンクされた、各労働局のサイトの案内図・アクセスのページ
+      en: Guide map and access page on each Labor Bureau's website, linked from the list
   - name: source_url
-    title: 出典のページ
+    title:
+      ja: 出典のページ
+      en: Source page

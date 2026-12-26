@@ -41,92 +41,198 @@ sources:
   - index_00006
 columns:
   - name: medical_institution_code
-    title: 医療機関コード
-    description: 10 桁の医療機関コード（都道府県 2 桁 + 点数表 1 桁 + 医療機関番号 7 桁）。点数表は 1 が医科、3 が歯科、4 が調剤（薬局）
+    title:
+      ja: 医療機関コード
+      en: Medical institution code
+    description:
+      ja: 10 桁の医療機関コード（都道府県 2 桁 + 点数表 1 桁 + 医療機関番号 7 桁）。点数表は 1 が医科、3 が歯科、4 が調剤（薬局）
+      en: 10-digit medical institution code (prefecture 2 digits + fee schedule 1 digit + medical institution number 7 digits). In the fee schedule digit, 1 is medical, 3 is dental, 4 is dispensing (pharmacy)
   - name: prefecture_code
-    title: 都道府県コード
-    description: 所在地の都道府県コード（2 桁）
+    title:
+      ja: 都道府県コード
+      en: Prefecture code
+    description:
+      ja: 所在地の都道府県コード（2 桁）
+      en: Prefecture code (2 digits) of the address
     entity: prefecture
   - name: fee_schedule
-    title: 点数表
-    description: 医科／歯科／薬局。一覧表の種類
+    title:
+      ja: 点数表
+      en: Score table
+    description:
+      ja: 医科／歯科／薬局。一覧表の種類
+      en: Medical / dental / pharmacy. Type of list
   - name: institution_number
-    title: 医療機関番号
-    description: 7 桁の医療機関番号（郡市区 2 桁 + 番号 4 桁 + 検証番号 1 桁）。都道府県の中で一意
+    title:
+      ja: 医療機関番号
+      en: Medical institution number
+    description:
+      ja: 7 桁の医療機関番号（郡市区 2 桁 + 番号 4 桁 + 検証番号 1 桁）。都道府県の中で一意
+      en: 7-digit medical institution number (county/city 2 digits + number 4 digits + verification number 1 digit). Unique within a prefecture
   - name: name
-    title: 名称
+    title:
+      ja: 名称
+      en: Name
   - name: postal_code
-    title: 郵便番号
-    description: 7 桁の郵便番号。所在地の先頭の「〒」から切り出した値
+    title:
+      ja: 郵便番号
+      en: Postal code
+    description:
+      ja: 7 桁の郵便番号。所在地の先頭の「〒」から切り出した値
+      en: 7-digit postal code. Value extracted from the "〒" (postal mark) at the start of the address
     entity: postal_code
   - name: address
-    title: 所在地
-    description: 郵便番号を除いた所在地（元データの表記のまま）
+    title:
+      ja: 所在地
+      en: Location
+    description:
+      ja: 郵便番号を除いた所在地（元データの表記のまま）
+      en: Address excluding the postal code (as written in the source data)
   - name: latitude
-    title: 緯度
+    title:
+      ja: 緯度
+      en: Latitude
   - name: longitude
-    title: 経度
+    title:
+      ja: 経度
+      en: Longitude
   - name: geometry
-    title: ジオメトリ
-    description: 緯度経度がある機関の位置（POINT）
+    title:
+      ja: ジオメトリ
+      en: Geometry
+    description:
+      ja: 緯度経度がある機関の位置（POINT）
+      en: Location of the institution that has latitude and longitude (POINT)
   - name: geocoding_level
-    title: geocoder の一致の細かさ
-    description: prefecture（都道府県）・city（市区町村）・larger_section_town（大字・町）とそれより細かい段階。prefecture と city の行は緯度経度を入れない
+    title:
+      ja: geocoder の一致の細かさ
+      en: Geocoder match granularity
+    description:
+      ja: prefecture（都道府県）・city（市区町村）・larger_section_town（大字・町）とそれより細かい段階。prefecture と city の行は緯度経度を入れない
+      en: prefecture, city (municipality), larger_section_town (oaza/town) and finer levels. Latitude and longitude are not filled in for prefecture and city rows
   - name: phone
-    title: 電話番号
+    title:
+      ja: 電話番号
+      en: Phone number
   - name: institution_type
-    title: 種別
-    description: 病院／診療所／薬局。特定機能病院・地域医療支援病院・総合病院は病院
+    title:
+      ja: 種別
+      en: Type
+    description:
+      ja: 病院／診療所／薬局。特定機能病院・地域医療支援病院・総合病院は病院
+      en: '"病院" (hospital) / "診療所" (clinic) / "薬局" (pharmacy). Advanced treatment hospitals, regional medical care support hospitals and general hospitals are "病院"'
   - name: categories
-    title: 種別の欄
-    description: 一覧表の種別の欄の値（病院・診療所・薬局・特定機能・地域支援・総合病院・療養病床）。元データの表記のまま
+    title:
+      ja: 種別の欄
+      en: Type field
+    description:
+      ja: 一覧表の種別の欄の値（病院・診療所・薬局・特定機能・地域支援・総合病院・療養病床）。元データの表記のまま
+      en: Value of the type field in the list (hospital, clinic, pharmacy, advanced treatment, regional support, general hospital, long-term care beds). As written in the source data
   - name: status
-    title: 状態
-    description: 現存／休止／辞退
+    title:
+      ja: 状態
+      en: Status
+    description:
+      ja: 現存／休止／辞退
+      en: '"現存" (existing) / "休止" (suspended) / "辞退" (withdrawn)'
   - name: designated_on
-    title: 指定年月日
-    description: この医療機関コードで保険医療機関・保険薬局の指定を受けた日
+    title:
+      ja: 指定年月日
+      en: Designation date
+    description:
+      ja: この医療機関コードで保険医療機関・保険薬局の指定を受けた日
+      en: Date designated as an insurance medical institution or insurance pharmacy under this medical institution code
   - name: designation_reason
-    title: 登録理由
-    description: 新規・組織変更・交代・移転など。局によって略し方が異なる（例 組変、開変）。元データの表記のまま
+    title:
+      ja: 登録理由
+      en: Reason for registration
+    description:
+      ja: 新規・組織変更・交代・移転など。局によって略し方が異なる（例 組変、開変）。元データの表記のまま
+      en: New, reorganization, replacement, relocation, etc. Abbreviations differ by bureau (e.g. "組変" (reorganization), "開変" (opening change)). As written in the source data
   - name: designation_period_start
-    title: 指定期間の始期
-    description: 現在の指定期間（6 年ごとに更新）が始まった日
+    title:
+      ja: 指定期間の始期
+      en: Start of designation period
+    description:
+      ja: 現在の指定期間（6 年ごとに更新）が始まった日
+      en: Date the current designation period (renewed every 6 years) started
   - name: annex_institution_number
-    title: 併設の医療機関番号
-    description: 医科と歯科の両方の指定を受けた機関の、もう一方の点数表の医療機関番号（7 桁）。医科の行なら歯科の番号
+    title:
+      ja: 併設の医療機関番号
+      en: Co-located medical institution number
+    description:
+      ja: 医科と歯科の両方の指定を受けた機関の、もう一方の点数表の医療機関番号（7 桁）。医科の行なら歯科の番号
+      en: Medical institution number (7 digits) in the other fee schedule for institutions designated for both medical and dental care. For a medical row, the dental number
   - name: general_beds
-    title: 一般病床数
-    description: 種類が「一般」の病床の数。病床の無い機関は NULL
+    title:
+      ja: 一般病床数
+      en: Number of general beds
+    description:
+      ja: 種類が「一般」の病床の数。病床の無い機関は NULL
+      en: Number of beds of type "general". NULL for institutions without beds
   - name: long_term_care_beds
-    title: 療養病床数
+    title:
+      ja: 療養病床数
+      en: Number of long-term care beds
   - name: psychiatric_beds
-    title: 精神病床数
+    title:
+      ja: 精神病床数
+      en: Number of psychiatric beds
   - name: tuberculosis_beds
-    title: 結核病床数
+    title:
+      ja: 結核病床数
+      en: Number of tuberculosis beds
   - name: infectious_beds
-    title: 感染症病床数
+    title:
+      ja: 感染症病床数
+      en: Number of infectious disease beds
   - name: beds
-    title: 病床
-    description: 一覧表の病床の欄（種類と数）。「一般（感染）」「介護」など上の列に無い種類もここにある
+    title:
+      ja: 病床
+      en: Beds
+    description:
+      ja: 一覧表の病床の欄（種類と数）。「一般（感染）」「介護」など上の列に無い種類もここにある
+      en: Bed field of the list (type and number). Types not in the columns above, such as "一般（感染）" (general (infectious)) and "介護" (long-term care), are also here
   - name: departments
-    title: 診療科
-    description: 診療科の一覧。元データの略称のまま（例 内、小、整外、耳い）
+    title:
+      ja: 診療科
+      en: Clinical department
+    description:
+      ja: 診療科の一覧。元データの略称のまま（例 内、小、整外、耳い）
+      en: List of clinical departments. Kept as abbreviated in the source data (e.g. "内" (internal medicine), "小" (pediatrics), "整外" (orthopedics), "耳い" (otorhinolaryngology))
   - name: full_time_doctors
-    title: 常勤の医師数
+    title:
+      ja: 常勤の医師数
+      en: Number of full-time physicians
   - name: full_time_dentists
-    title: 常勤の歯科医師数
+    title:
+      ja: 常勤の歯科医師数
+      en: Number of full-time dentists
   - name: full_time_pharmacists
-    title: 常勤の薬剤師数
+    title:
+      ja: 常勤の薬剤師数
+      en: Number of full-time pharmacists
   - name: part_time_doctors
-    title: 非常勤の医師数
+    title:
+      ja: 非常勤の医師数
+      en: Number of part-time physicians
   - name: part_time_dentists
-    title: 非常勤の歯科医師数
+    title:
+      ja: 非常勤の歯科医師数
+      en: Number of part-time dentists
   - name: part_time_pharmacists
-    title: 非常勤の薬剤師数
+    title:
+      ja: 非常勤の薬剤師数
+      en: Number of part-time pharmacists
   - name: as_of
-    title: 時点
-    description: 一覧表の時点（毎月 1 日現在）
+    title:
+      ja: 時点
+      en: As of
+    description:
+      ja: 一覧表の時点（毎月 1 日現在）
+      en: Point in time of the list (as of the 1st of each month)
   - name: bureau
-    title: 地方厚生局
+    title:
+      ja: 地方厚生局
+      en: Regional Bureau of Health and Welfare
     description: hokkaido / tohoku / kantoshinetsu / tokaihokuriku / kinki / chugokushikoku / shikoku / kyushu

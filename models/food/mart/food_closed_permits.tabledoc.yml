@@ -31,68 +31,144 @@ sources:
 primary_key: [jurisdiction_code, facility_id, business_type, closed_date]
 columns:
   - name: jurisdiction_code
-    title: 管轄の自治体コード
-    description: 許可・届出を受けた自治体（都道府県と保健所を置く市・特別区）のコード（5 桁）。都道府県は「12000」のように下 3 桁が 000
+    title:
+      ja: 管轄の自治体コード
+      en: Local government code of jurisdiction
+    description:
+      ja: 許可・届出を受けた自治体（都道府県と保健所を置く市・特別区）のコード（5 桁）。都道府県は「12000」のように下 3 桁が 000
+      en: Code (5 digits) of the local government (prefecture, or city or special ward with a public health center) that received the permit application or notification. Prefectures have 000 as the last 3 digits, such as "12000"
   - name: jurisdiction_prefecture
-    title: 管轄の都道府県名
+    title:
+      ja: 管轄の都道府県名
+      en: Name of prefecture under jurisdiction
   - name: jurisdiction_city
-    title: 管轄の市区町村名
-    description: 許可を出した自治体の所在地の市区町村。施設の所在地ではない
+    title:
+      ja: 管轄の市区町村名
+      en: Name of municipality under jurisdiction
+    description:
+      ja: 許可を出した自治体の所在地の市区町村。施設の所在地ではない
+      en: Municipality where the local government that granted the permit is located. Not the location of the facility
   - name: facility_id
-    title: 施設の行番号
-    description: 食品衛生申請等システムの営業施設の番号。同じ施設の許可・届出の行は同じ値になる
+    title:
+      ja: 施設の行番号
+      en: Facility row number
+    description:
+      ja: 食品衛生申請等システムの営業施設の番号。同じ施設の許可・届出の行は同じ値になる
+      en: Number of the business facility in the Food Sanitation Application System. Permit and notification rows of the same facility have the same value
   - name: name
-    title: 営業施設の名称
-    description: 営業施設の名称、屋号または商号
+    title:
+      ja: 営業施設の名称
+      en: Name of business facility
+    description:
+      ja: 営業施設の名称、屋号または商号
+      en: Name, trade name, or business name of the business facility
   - name: name_kana
-    title: 営業施設の名称（フリガナ）
+    title:
+      ja: 営業施設の名称（フリガナ）
+      en: Name of business facility (furigana)
   - name: business_type
-    title: 営業の種類
-    description: 食品衛生法の営業の種類（飲食店営業、菓子製造業、そうざい製造業、コンビニエンスストアなど）。元の丸数字は外している
+    title:
+      ja: 営業の種類
+      en: Type of business
+    description:
+      ja: 食品衛生法の営業の種類（飲食店営業、菓子製造業、そうざい製造業、コンビニエンスストアなど）。元の丸数字は外している
+      en: Type of business under the Food Sanitation Act (restaurant business, confectionery manufacturing, side dish manufacturing, convenience stores, etc.). The original circled numbers are removed
     dimension: categorical
   - name: business_form
-    title: 業態
-    description: 飲食店営業などの業態（一般食堂、すし屋、喫茶店など）。書いていない行が多い
+    title:
+      ja: 業態
+      en: Business type
+    description:
+      ja: 飲食店営業などの業態（一般食堂、すし屋、喫茶店など）。書いていない行が多い
+      en: Business format of restaurant businesses, etc. (general restaurant, sushi restaurant, coffee shop, etc.). Many rows do not state it
     dimension: categorical
   - name: application_type
-    title: 申請区分
-    description: 許可(廃業) / 届出(廃業)
+    title:
+      ja: 申請区分
+      en: Application category
+    description:
+      ja: 許可(廃業) / 届出(廃業)
+      en: Permit (business closure) / notification (business closure)
     dimension: categorical
   - name: address
-    title: 営業施設の所在地
+    title:
+      ja: 営業施設の所在地
+      en: Location of business facility
   - name: building
-    title: 営業施設の方書
-    description: 建物名・部屋番号など
+    title:
+      ja: 営業施設の方書
+      en: Address supplement of business facility
+    description:
+      ja: 建物名・部屋番号など
+      en: Building name, room number, etc.
   - name: latitude
-    title: 緯度
+    title:
+      ja: 緯度
+      en: Latitude
   - name: longitude
-    title: 経度
+    title:
+      ja: 経度
+      en: Longitude
   - name: geometry
-    title: ジオメトリ
-    description: 緯度経度が有効な施設の位置（POINT）
+    title:
+      ja: ジオメトリ
+      en: Geometry
+    description:
+      ja: 緯度経度が有効な施設の位置（POINT）
+      en: Location of the facility with valid latitude and longitude (POINT)
   - name: coordinates_source
-    title: 緯度経度の出典
-    description: source は配布元の値、geocoder は所在地（address）を Queria の geocoder で検索した値。緯度経度が無ければ NULL
+    title:
+      ja: 緯度経度の出典
+      en: Source of latitude and longitude
+    description:
+      ja: source は配布元の値、geocoder は所在地（address）を Queria の geocoder で検索した値。緯度経度が無ければ NULL
+      en: source is the distributor's value, geocoder is the value obtained by searching the location (address) with the Queria geocoder. NULL if there is no latitude/longitude
   - name: geocoding_level
-    title: geocoder の一致の細かさ
-    description: geocoder で検索した行だけ。prefecture（都道府県）・city（市区町村）・larger_section_town（大字・町）とそれより細かい段階。prefecture と city の行は緯度経度を入れない
+    title:
+      ja: geocoder の一致の細かさ
+      en: Geocoder match granularity
+    description:
+      ja: geocoder で検索した行だけ。prefecture（都道府県）・city（市区町村）・larger_section_town（大字・町）とそれより細かい段階。prefecture と city の行は緯度経度を入れない
+      en: Only for rows searched with the geocoder. prefecture, city (municipality), larger_section_town (oaza/town) and finer levels. Latitude and longitude are not filled in for prefecture and city rows
   - name: legal_entity_number
-    title: 法人番号
-    description: 申請者が法人のときの法人番号（13 桁）
+    title:
+      ja: 法人番号
+      en: Corporate number
+    description:
+      ja: 申請者が法人のときの法人番号（13 桁）
+      en: Corporate number (13 digits) when the applicant is a corporation
     entity: legal_entity
   - name: corporate_name
-    title: 法人名
+    title:
+      ja: 法人名
+      en: Corporation name
   - name: permit_number
-    title: 許可番号
-    description: 届出の行は NULL
+    title:
+      ja: 許可番号
+      en: Permit number
+    description:
+      ja: 届出の行は NULL
+      en: NULL for notification rows
   - name: first_permit_date
-    title: 初回の許可年月日
+    title:
+      ja: 初回の許可年月日
+      en: Date of initial permit
   - name: permit_date
-    title: 許可年月日
+    title:
+      ja: 許可年月日
+      en: Permit date
   - name: permit_start_date
-    title: 許可の開始日
+    title:
+      ja: 許可の開始日
+      en: Permit start date
   - name: permit_expire_date
-    title: 許可の満了日
+    title:
+      ja: 許可の満了日
+      en: Permit expiry date
   - name: closed_date
-    title: 廃業年月日
-    description: 届け出られた廃業の日
+    title:
+      ja: 廃業年月日
+      en: Date of business discontinuation
+    description:
+      ja: 届け出られた廃業の日
+      en: Date of business closure as notified

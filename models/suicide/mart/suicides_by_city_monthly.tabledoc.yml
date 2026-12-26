@@ -29,44 +29,96 @@ sources:
   - '0000140901'
 columns:
   - name: year
-    title: 年
-    description: 集計対象の年（西暦）。自殺日で集計
+    title:
+      ja: 年
+      en: Year
+    description:
+      ja: 集計対象の年（西暦）。自殺日で集計
+      en: Year covered (Western calendar). Aggregated by date of suicide
   - name: month
-    title: 月
-    description: 集計対象の月（1〜12）。自殺日で集計
+    title:
+      ja: 月
+      en: Month
+    description:
+      ja: 集計対象の月（1〜12）。自殺日で集計
+      en: Month covered (1-12). Aggregated by date of suicide
   - name: status
-    title: 確定・暫定
-    description: 確定値／暫定値。暫定値は確定値の公表時に差し替わる
+    title:
+      ja: 確定・暫定
+      en: Final or preliminary
+    description:
+      ja: 確定値／暫定値。暫定値は確定値の公表時に差し替わる
+      en: Final or preliminary value. Preliminary values are replaced when final values are published
   - name: location_basis
-    title: 集計地
-    description: 住居地（自殺者の住居があった市区町村）／発見地（自殺死体が発見された市区町村）
+    title:
+      ja: 集計地
+      en: Tabulation place
+    description:
+      ja: 住居地（自殺者の住居があった市区町村）／発見地（自殺死体が発見された市区町村）
+      en: Place of residence (municipality where the person who died by suicide lived) / place of discovery (municipality where the body was found)
   - name: prefecture_code
-    title: 都道府県コード
-    description: 全国地方公共団体コードの上 2 桁。area_level が都道府県不詳の行は NULL
+    title:
+      ja: 都道府県コード
+      en: Prefecture code
+    description:
+      ja: 全国地方公共団体コードの上 2 桁。area_level が都道府県不詳の行は NULL
+      en: First 2 digits of the local government code. NULL for rows whose area_level is prefecture unknown
     entity: prefecture
   - name: local_government_code
-    title: 地方公共団体コード
-    description: 全国地方公共団体コード（6 桁）。市区町村と区の行だけが持つ
+    title:
+      ja: 地方公共団体コード
+      en: Local government code
+    description:
+      ja: 全国地方公共団体コード（6 桁）。市区町村と区の行だけが持つ
+      en: Local government code (6 digits). Only municipality and ward rows have it
     entity: city
   - name: city_code
-    title: 市区町村コード
-    description: 地方公共団体コードの上 5 桁。local_government_code / address_br と結合できる
+    title:
+      ja: 市区町村コード
+      en: Municipality code
+    description:
+      ja: 地方公共団体コードの上 5 桁。local_government_code / address_br と結合できる
+      en: First 5 digits of the local government code. Joins to local_government_code / address_br
     entity: city
   - name: municipality
-    title: 市区町村名
-    description: 都道府県名を付けた市区町村名（例 北海道函館市、札幌市中央区）
+    title:
+      ja: 市区町村名
+      en: Municipality name
+    description:
+      ja: 都道府県名を付けた市区町村名（例 北海道函館市、札幌市中央区）
+      en: Municipality name with the prefecture name (e.g. "北海道函館市" (Hakodate City, Hokkaido), "札幌市中央区" (Chuo Ward, Sapporo City))
   - name: area_level
-    title: 行の種別
-    description: 行の種別。市区町村／区／区不詳／市区町村不詳／都道府県不詳
+    title:
+      ja: 行の種別
+      en: Row type
+    description:
+      ja: 行の種別。市区町村／区／区不詳／市区町村不詳／都道府県不詳
+      en: Row type. Municipality / ward / ward unknown / municipality unknown / prefecture unknown
   - name: sex
-    title: 性
-    description: 総数／男／女
+    title:
+      ja: 性
+      en: Sex
+    description:
+      ja: 総数／男／女
+      en: Total / male / female
   - name: attribute
-    title: 属性区分
-    description: 総数／年齢階級
+    title:
+      ja: 属性区分
+      en: Attribute category
+    description:
+      ja: 総数／年齢階級
+      en: Total / age group
   - name: category
-    title: 区分
-    description: 属性区分の中の区分（年齢階級なら 20-29歳 など）。attribute が総数の行は総数
+    title:
+      ja: 区分
+      en: Category
+    description:
+      ja: 属性区分の中の区分（年齢階級なら 20-29歳 など）。attribute が総数の行は総数
+      en: Category within the attribute classification (such as "20-29歳" (ages 20-29) for age groups). For rows where attribute is total, total
   - name: count
-    title: 自殺者数
-    description: 当該区分の自殺者数（人）。秘匿された欄は NULL
+    title:
+      ja: 自殺者数
+      en: Number of suicides
+    description:
+      ja: 当該区分の自殺者数（人）。秘匿された欄は NULL
+      en: Number of suicides in the category (persons). Suppressed cells are NULL
