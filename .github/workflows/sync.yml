@@ -6,7 +6,15 @@ on:
   schedule:
     # 地域における自殺の基礎資料は毎月 1 か月分ずつ追加される。毎月 25 日 04:00 JST に取る
     - cron: "0 19 24 * *"
+    # 会議の資料と白書の取り込みの続き。毎日 06:00 JST
+    - cron: "0 21 * * *"
   workflow_dispatch:
+    inputs:
+      mode:
+        description: all はすべて、documents は会議の資料と白書の取り込みの続きだけを行う
+        type: choice
+        options: [all, documents]
+        default: all
 
 concurrency:
   group: sync
@@ -21,6 +29,7 @@ jobs:
     uses: queria-io/dataset-shared/.github/workflows/sync.yml@main
     with:
       dataset_name: mhlw
+      mode: ${{ github.event.schedule == '0 21 * * *' && 'documents' || inputs.mode }}
       # 日本国内の実行で取得と dbt に約 55 分かかった。食品等営業許可の座標の無い所在地（約 6 万）の geocode が足される
       timeout_minutes: 350
     secrets:
