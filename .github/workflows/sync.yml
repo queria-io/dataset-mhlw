@@ -19,6 +19,8 @@ on:
 concurrency:
   group: sync
   cancel-in-progress: false
+  # 既定では待てる実行が 1 つだけで、毎日の続きの取り込みが、待っている main への push の実行を取り消す
+  queue: max
 
 jobs:
   sync:
