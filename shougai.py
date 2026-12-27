@@ -9,7 +9,7 @@
 で行う。
 """
 
-import csv
+import io
 import json
 import re
 import urllib.error
@@ -17,8 +17,10 @@ import urllib.request
 import zipfile
 from pathlib import Path
 
-import source_file
 from shared.fetch import fetch_file
+
+import source_file
+from csv_rows import read_rows
 
 INDEX_URL = "https://www.wam.go.jp/content/wamnet/pcpub/top/sfkopendata/"
 ZIP_URL = (
@@ -99,18 +101,17 @@ def _fetch_rows(period: str, code: str, work_dir: Path) -> tuple[list[list[str]]
     try:
         with zipfile.ZipFile(path) as zf:
             name = zf.namelist()[0]
-            text = zf.read(name).decode("utf-8-sig")
+            with io.TextIOWrapper(zf.open(name), encoding="utf-8-sig", newline="") as stream:
+                _, rows = read_rows(stream, path.name, len(FIELDS))
+                return list(rows), source
     finally:
         path.unlink(missing_ok=True)
-    rows = list(csv.reader(text.splitlines()))
-    return rows[1:], source  # ヘッダ行を除く
 
 
 def _to_record(row: list[str], source_sha256: str) -> dict[str, str | None]:
     """29 列の 1 行を英語キーのレコードへ変換する。空文字は None にする。"""
-    padded = row + [""] * (len(FIELDS) - len(row))
     record: dict[str, str | None] = {}
-    for value, key in zip(padded, FIELDS):
+    for value, key in zip(row, FIELDS, strict=True):
         value = value.strip()
         record[key] = value or None
     record["source_sha256"] = source_sha256

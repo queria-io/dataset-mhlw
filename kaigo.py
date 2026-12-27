@@ -7,12 +7,13 @@ CSV で公開している（1 サービス種類 = 1 全国 CSV）。各 CSV は
 取得した CSV の一覧（source_file）も書き出す。型変換・座標クレンジングは dbt（stg / mart）で行う。
 """
 
-import csv
 import json
 from pathlib import Path
 
-import source_file
 from shared.fetch import fetch_file
+
+import source_file
+from csv_rows import read_rows
 
 PAGE_URL = "https://www.mhlw.go.jp/stf/kaigo-kouhyou_opendata.html"
 BASE_URL = "https://www.mhlw.go.jp/content/12300000/jigyosho_{code}.csv"
@@ -66,18 +67,17 @@ def _fetch_rows(code: str, work_dir: Path) -> tuple[list[list[str]], dict]:
     path = work_dir / f"jigyosho_{code}.csv"
     source = fetch_file(BASE_URL.format(code=code), path) | {"page_url": PAGE_URL}
     try:
-        text = path.read_text(encoding="utf-8-sig")
+        with path.open(encoding="utf-8-sig", newline="") as stream:
+            _, rows = read_rows(stream, path.name, len(FIELDS))
+            return list(rows), source
     finally:
         path.unlink(missing_ok=True)
-    rows = list(csv.reader(text.splitlines()))
-    return rows[1:], source  # ヘッダ行を除く
 
 
 def _to_record(row: list[str], source_sha256: str) -> dict[str, str | None]:
     """24 列の 1 行を英語キーのレコードへ変換する。空文字は None にする。"""
-    padded = row + [""] * (len(FIELDS) - len(row))
     record: dict[str, str | None] = {}
-    for value, key in zip(padded, FIELDS):
+    for value, key in zip(row, FIELDS, strict=True):
         if key is None:
             continue
         value = value.strip()

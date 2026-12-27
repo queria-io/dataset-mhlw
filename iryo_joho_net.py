@@ -15,15 +15,16 @@
 ID は医療情報ネットが振る施設の番号で、保険医療機関コードではない。
 """
 
-import csv
 import io
 import json
 import re
 import zipfile
 from pathlib import Path
 
-import source_file
 from shared.fetch import fetch, fetch_file, replacing
+
+import source_file
+from csv_rows import read_rows
 
 PAGE_URL = "https://www.mhlw.go.jp/stf/seisakunitsuite/bunya/kenkou_iryou/iryou/newpage_43373.html"
 BASE_URL = "https://www.mhlw.go.jp"
@@ -92,7 +93,8 @@ def _read_csv(url: str, work_dir: Path) -> tuple[list[dict[str, str]], dict]:
             text = archive.read(names[0]).decode("utf-8-sig")
     finally:
         path.unlink(missing_ok=True)
-    return list(csv.DictReader(io.StringIO(text))), source
+    header, rows = read_rows(io.StringIO(text, newline=""), path.name)
+    return [dict(zip(header, row, strict=True)) for row in rows], source
 
 
 def _as_of(url: str) -> str:
