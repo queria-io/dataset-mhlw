@@ -47,6 +47,7 @@ columns:
     description:
       ja: 10 桁の医療機関コード（都道府県 2 桁 + 点数表 1 桁 + 医療機関番号 7 桁）。点数表は 1 が医科、3 が歯科、4 が調剤（薬局）
       en: 10-digit medical institution code (prefecture 2 digits + fee schedule 1 digit + medical institution number 7 digits). In the fee schedule digit, 1 is medical, 3 is dental, 4 is dispensing (pharmacy)
+    entity: jp.medical_institution
   - name: prefecture_code
     title:
       ja: 都道府県コード

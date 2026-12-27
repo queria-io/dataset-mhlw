@@ -72,6 +72,7 @@ columns:
     description:
       ja: 7 桁（ハイフンなし）
       en: 7 digits (no hyphen)
+    entity: jp.postal_code
   - name: address
     title:
       ja: 所在地

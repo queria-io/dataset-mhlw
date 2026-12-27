@@ -43,6 +43,7 @@ columns:
     description:
       ja: 10 桁の医療機関コード。insured_institutions の同じ名前の列と結合できる
       en: 10-digit medical institution code. Joins to the column of the same name in insured_institutions
+    entity: jp.medical_institution
   - name: name
     title:
       ja: 名称
@@ -78,3 +79,4 @@ columns:
     description:
       ja: 消えた一覧に初めて現れた、都道府県・点数表・電話番号が同じコード。Queria の推定で、1 つに決まらなければ NULL
       en: Code first listed when this one disappeared, with the same prefecture, fee schedule and phone. Inferred by Queria; NULL if not unique
+    entity: jp.medical_institution
