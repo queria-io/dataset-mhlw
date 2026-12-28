@@ -21,6 +21,7 @@ topics:
   - 歯科
   - 医療情報ネット
   - 厚生労働省
+primary_key: [id, speciality_code]
 sources:
   - newpage_43373
 columns:

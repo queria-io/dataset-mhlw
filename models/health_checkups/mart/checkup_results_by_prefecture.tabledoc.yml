@@ -19,6 +19,7 @@ topics:
   - NDB
   - 医療
   - 厚生労働省
+primary_key: [fiscal_year, test_item, prefecture, sex, age_class, value_class]
 sources:
   - '0000177182'
 columns:
