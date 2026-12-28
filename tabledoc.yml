@@ -14,33 +14,62 @@ description:
     Source: Created by processing data of the Ministry of Health, Labour and Welfare (Regional Bureaus of Health and Welfare "List of Medical Institutions by Code Content", Medical Information Net open data, Long-term Care Service Information Publication System, Disability Welfare Service Information Publication System, NDB Open Data, Basic Data on Suicide in the Region, the survey on evaluating the impact of DPC introduction "Discharged Patient Survey", the list of prefectural labour bureau locations, Food Sanitation Application System open data, and the drug price list).
 image: cover.png
 topics:
-  - 介護
-  - 障害福祉
-  - 福祉
-  - 事業所
-  - GIS
-  - 法人番号
-  - 特定健診
-  - 健康診断
-  - NDB
-  - 自殺統計
-  - DPC
-  - 病院
-  - 医療機関コード
-  - 保険医療機関
-  - 診療所
-  - 薬局
-  - 医療情報ネット
-  - ハローワーク
-  - 公共職業安定所
-  - 食品営業許可
-  - 飲食店
-  - 医薬品
-  - 薬価
-  - 処方薬
-  - 厚生労働省
-  - 行政事業レビュー
-  - 計画・通知等
+  ja:
+    - 介護
+    - 障害福祉
+    - 福祉
+    - 事業所
+    - GIS
+    - 法人番号
+    - 特定健診
+    - 健康診断
+    - NDB
+    - 自殺統計
+    - DPC
+    - 病院
+    - 医療機関コード
+    - 保険医療機関
+    - 診療所
+    - 薬局
+    - 医療情報ネット
+    - ハローワーク
+    - 公共職業安定所
+    - 食品営業許可
+    - 飲食店
+    - 医薬品
+    - 薬価
+    - 処方薬
+    - 厚生労働省
+    - 行政事業レビュー
+    - 計画・通知等
+  en:
+    - long-term care
+    - disability welfare
+    - welfare
+    - establishments
+    - GIS
+    - corporate number
+    - specific health checkups
+    - health checkups
+    - NDB
+    - suicide statistics
+    - DPC
+    - hospitals
+    - medical institution codes
+    - insured medical institutions
+    - clinics
+    - pharmacies
+    - medical information network
+    - Hello Work
+    - public employment security offices
+    - food business permits
+    - restaurants
+    - pharmaceuticals
+    - drug prices
+    - prescription drugs
+    - Ministry of Health, Labour and Welfare
+    - administrative project review
+    - plans and notices
 synonyms:
   - 医療機関コード
   - 保険医療機関
