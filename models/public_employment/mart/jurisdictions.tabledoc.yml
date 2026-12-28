@@ -24,6 +24,7 @@ topics:
   - 管轄
   - 労働局
   - 厚生労働省
+primary_key: [prefecture_code, office_name, office_kind]
 sources:
   - roudoukyoku
 columns:

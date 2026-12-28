@@ -23,6 +23,7 @@ topics:
   - 管轄区域
   - 市区町村
   - 厚生労働省
+primary_key: [prefecture_code, office_name, office_kind, item_order]
 sources:
   - roudoukyoku
 columns:

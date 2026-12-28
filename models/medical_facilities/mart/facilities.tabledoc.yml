@@ -27,6 +27,7 @@ topics:
   - 医療情報ネット
   - ナビイ
   - 厚生労働省
+primary_key: [id]
 sources:
   - newpage_43373
 columns:
