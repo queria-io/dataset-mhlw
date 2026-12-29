@@ -1,0 +1,5 @@
+$schema: https://fdl.queria.io/schemas/schema/v1.json
+schema: medical_facilities
+title:
+  ja: 医療情報ネット
+  en: Medical Information Net

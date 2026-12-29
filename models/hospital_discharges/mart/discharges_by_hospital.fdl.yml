@@ -1,0 +1,77 @@
+$schema: https://fdl.queria.io/schemas/table/v1.json
+table: hospital_discharges.discharges_by_hospital
+title:
+  ja: DPC 病院別・MDC 別の退院患者数
+  en: Discharged patients by DPC hospital and MDC
+description:
+  ja: |-
+    DPC 退院患者調査に参加した病院ごとの退院患者数を、MDC（主要診断群 18 区分）と手術の有無で分けて持ちます（2016〜2023 年度）。
+
+    - 症例数が 10 未満の組み合わせと 0 件の組み合わせは公表されていないため行がありません
+    - 病院の所在地や病床数は hospitals と fiscal_year・notification_number・serial_number で結合してください。serial_number は NULL を含むので、`is not distinct from` で比較します
+  en: |-
+    The number of discharged patients for each hospital that took part in the DPC discharged patient survey, split by MDC (18 major diagnostic categories) and presence of surgery, for fiscal 2016 to 2023.
+
+    - Combinations with fewer than 10 cases and combinations with 0 cases are not published, so they have no row
+    - Join hospitals by fiscal_year, notification_number, and serial_number for the hospital location and beds. serial_number can be NULL, so compare it with `is not distinct from`
+topics:
+  - DPC
+  - MDC
+  - 主要診断群
+  - 退院患者数
+  - 手術
+  - 病院
+  - 診療実績
+  - 厚生労働省
+sources:
+  - newpage_00137
+columns:
+  - name: fiscal_year
+    title:
+      ja: 年度
+      en: Fiscal year
+    description:
+      ja: 調査対象の年度（西暦）。4 月から翌年 3 月までに退院した患者を集計
+      en: Fiscal year surveyed (Western calendar). Aggregates patients discharged from April to March of the following year
+  - name: notification_number
+    title:
+      ja: 告示番号
+      en: Public notification number
+    description:
+      ja: 当該年度の告示番号（5 桁）。hospitals と結合するキー
+      en: Notification number of the fiscal year (5 digits). Key for joining to hospitals
+  - name: serial_number
+    title:
+      ja: 通番
+      en: Serial number
+    description:
+      ja: 前年度の告示番号。当該年度から調査に参加した病院と、合併後の病院は NULL
+      en: Notice number of the previous fiscal year. NULL for hospitals that joined the survey from the current fiscal year and for hospitals after a merger
+  - name: major_diagnostic_category_code
+    title:
+      ja: MDC コード
+      en: MDC code
+    description:
+      ja: 主要診断群（MDC）の 2 桁のコード（01〜18）
+      en: 2-digit code (01-18) of the major diagnostic category (MDC)
+  - name: major_diagnostic_category_name
+    title:
+      ja: MDC 名称
+      en: MDC name
+    description:
+      ja: 主要診断群の名称（例 05 循環器系疾患）
+      en: Name of the major diagnostic category (e.g., "05 循環器系疾患" (05 diseases of the circulatory system))
+  - name: has_surgery
+    title:
+      ja: 手術の有無
+      en: Whether surgery was performed
+    description:
+      ja: 手術があった症例なら true。輸血関連の手技だけの症例は手術なしとして数える
+      en: true for cases with surgery. Cases with only transfusion-related procedures are counted as without surgery
+  - name: patients
+    title:
+      ja: 退院患者数
+      en: Number of discharged patients
+    description:
+      ja: 当該年度に退院または転棟した患者の数（件）。10 以上の値だけを持つ
+      en: Number of patients discharged or transferred out of the ward in the fiscal year (cases). Only values of 10 or more are kept

@@ -1,0 +1,5 @@
+$schema: https://fdl.queria.io/schemas/schema/v1.json
+schema: hospital_discharges
+title:
+  ja: DPC 退院患者調査
+  en: DPC discharged patient survey
