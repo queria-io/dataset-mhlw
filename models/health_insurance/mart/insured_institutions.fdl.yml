@@ -8,8 +8,6 @@ description:
     8 局分まとめています。1 行が 1 医療機関コードです。
 
 
-    - 医療機関コードは 10 桁（都道府県 2 桁 + 点数表 1 桁 + 医療機関番号 7 桁）です
-
     - 医科と歯科の両方の指定を受けた機関は点数表ごとに 2 行あります。もう一方の番号は annex_institution_number にあります
 
     - 開設者と管理者は個人の氏名を含むため収録していません
@@ -17,16 +15,16 @@ description:
     - 局によって一覧の時点が 1 か月ずれることがあります（as_of）。前の月までの名称と、一覧から消えたコードは insured_institutions_history
     にあります
 
-    - 緯度経度は、都道府県名を付けた所在地を Queria の geocoder で検索した座標です。町字まで一致しなかった行は NULL です'
+    - 緯度経度は、都道府県名を付けた所在地を Queria の geocoder で検索した座標です。町字まで一致しなかった行は NULL です。番地まで一致しなかった行は、街区・丁目・大字などの点です（geocoding_level）。半径を決めて数えると、境目の施設の分だけ件数がずれることがあります
+
+    - 病院・診療所・薬局の件数を地域ごとに数えるときは、この表を使います。fee_schedule・institution_type を選び、status = ''現存''
+    に絞ります。保険の指定を受けていない、自由診療だけの施設は載りません'
   en: 'The medical institution codes, names, addresses, phone numbers, designation
     dates, bed counts, and departments of insured medical institutions and insurance
     pharmacies nationwide. It combines the "List of Medical Institutions by Code Content"
     published monthly by the eight Regional Bureaus of Health and Welfare. Each row
     is one medical institution code.
 
-
-    - A medical institution code has 10 digits (2-digit prefecture + 1-digit fee schedule
-    + 7-digit institution number)
 
     - An institution designated for both medical and dental care has two rows, one
     per fee schedule. The number of the other is in annex_institution_number
@@ -39,7 +37,13 @@ description:
 
     - The coordinates are geocoded from the address, prefixed with the prefecture
     name, with Queria''s geocoder. Rows that did not match down to the town or section
-    are NULL'
+    are NULL. Rows that did not match down to the lot or residence number have the
+    coordinates of a block, chome, or oaza (geocoding_level), so counts within a radius
+    can be off by the facilities near its edge
+
+    - Use this table to count hospitals, clinics, or pharmacies by area. Choose fee_schedule
+    and institution_type, and keep status = ''現存'' (existing). Facilities that offer
+    only self-pay care and have no insurance designation are not listed'
 topics:
 - 医療機関コード
 - 保険医療機関

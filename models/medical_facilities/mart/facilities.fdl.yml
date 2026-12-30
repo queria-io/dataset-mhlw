@@ -13,7 +13,9 @@ description:
 
     - 病床数は病院と診療所だけが持ちます
 
-    - 緯度経度の欠測（元データの 0.0）と日本の範囲外の値は NULL です'
+    - 緯度経度の欠測（元データの 0.0）と日本の範囲外の値は NULL です。医療機関などの報告をもとにした一覧で、載っていない施設や緯度経度の無い施設があり、その割合は都道府県で大きく違います。歯科診療所で緯度経度のある行は、2026
+    年 12 月 1 日時点で health_insurance.insured_institutions の現存する歯科の診療所に対して沖縄県 9%・京都府 29%・東京都
+    84% です。施設の件数を地域ごとに数えるときは insured_institutions を使います'
   en: 'The names, locations, coordinates, websites, and bed counts of hospitals, clinics,
     dental clinics, midwifery homes, and pharmacies nationwide listed on Medical Information
     Net (Navii). Each row is one facility. The data is updated twice a year, as of
@@ -26,7 +28,11 @@ description:
     - Only hospitals and clinics have bed counts
 
     - Missing coordinates (0.0 in the original data) and values outside Japan are
-    NULL'
+    NULL. The list is based on reports from the facilities. Some facilities are missing
+    or have no coordinates, and the share varies widely by prefecture. As of December
+    1, 2026, dental clinics with coordinates here number 9% (Okinawa), 29% (Kyoto),
+    and 84% (Tokyo) of the existing dental clinics in health_insurance.insured_institutions.
+    Use insured_institutions to count facilities by area'
 topics:
 - 医療機関
 - 病院
