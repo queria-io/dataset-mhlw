@@ -415,3 +415,7 @@ bash scripts/build.sh
 ## ライセンス
 
 このリポジトリのコードのライセンスは [MIT](LICENSE.md) です。データには適用されません。データの利用条件は、出典の説明を確認してください。
+
+## 住所の座標変換に使う認証
+
+main の Sync は GitHub OIDC で geocoder 専用の短期トークンを取得します。ローカルで座標を補うときだけ `QUERIA_API_KEY` を設定してください。
