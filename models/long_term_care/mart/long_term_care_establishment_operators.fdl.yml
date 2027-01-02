@@ -1,0 +1,55 @@
+$schema: https://fdl.queria.io/schemas/table/v1.json
+table: long_term_care.establishment_operators
+title:
+  ja: 介護サービス情報公表システムの事業所と運営法人の履歴
+  en: Long-term care establishment operators by snapshot
+description:
+  ja: |-
+    介護サービス情報公表システム（https://www.mhlw.go.jp/stf/kaigo-kouhyou_opendata.html）から抽出した公開データをもとに Queria が加工して作成しました（CC BY 4.0 https://creativecommons.org/licenses/by/4.0/）。
+    2025-12-31 からの各基準日について、1 行が原票の 1 事業所の 1 サービスです。運営開始・終了日や公表時点の間の所属は推定していません。法人番号の検査は登記の確認を含みません。
+  en: |-
+    Queria processed the public long-term care service information files (CC BY 4.0 https://creativecommons.org/licenses/by/4.0/).
+    One source record per establishment and service at each snapshot since 2025-12-31. Dates between snapshots and registration status are unknown.
+sources:
+  - kaigo-kouhyou_opendata
+columns:
+  - name: observed_on
+    title:
+      ja: 公表データの基準日
+      en: Snapshot date
+  - name: service_code
+    title:
+      ja: サービス種類コード
+      en: Service code
+  - name: service_type
+    title:
+      ja: サービス種類
+      en: Service type
+  - name: establishment_number
+    title:
+      ja: 事業所番号
+      en: Establishment number
+  - name: name
+    title:
+      ja: 事業所名
+      en: Establishment name
+  - name: address
+    title:
+      ja: 事業所所在地
+      en: Establishment address
+  - name: corporate_name
+    title:
+      ja: 運営法人名
+      en: Operator name
+  - name: legal_entity_number
+    title:
+      ja: 法人番号（13 桁で検査用数字が一致する値）
+      en: Corporate number with a valid check digit
+  - name: source_url
+    title:
+      ja: 原票の URL
+      en: Source file URL
+  - name: source_sha256
+    title:
+      ja: 原票の SHA-256
+      en: Source file SHA-256

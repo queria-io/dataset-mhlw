@@ -44,3 +44,21 @@ models:
       - name: retrieved_at
       - name: etag
       - name: last_modified
+
+  - name: long_term_care_establishment_operators
+    access: public
+    columns:
+      - name: observed_on
+        data_tests: [not_null]
+      - name: service_code
+        data_tests: [not_null]
+      - name: service_type
+      - name: establishment_number
+      - name: name
+      - name: address
+      - name: corporate_name
+      - name: legal_entity_number
+      - name: source_url
+        data_tests: [not_null]
+      - name: source_sha256
+        data_tests: [not_null]

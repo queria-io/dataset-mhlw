@@ -3,3 +3,5 @@ version: 2
 models:
   - name: stg_long_term_care_establishments
   - name: stg_long_term_care_source_files
+
+  - name: stg_long_term_care_establishment_operators
