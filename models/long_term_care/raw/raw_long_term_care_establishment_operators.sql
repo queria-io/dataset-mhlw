@@ -10,7 +10,7 @@ from read_json(
         'name': 'VARCHAR',
         'address': 'VARCHAR',
         'corporate_name': 'VARCHAR',
-        'corporate_number': 'VARCHAR',
+        'reported_legal_entity_number': 'VARCHAR',
         'source_url': 'VARCHAR',
         'source_sha256': 'VARCHAR'
     }

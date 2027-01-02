@@ -55,7 +55,7 @@ class PublicationTests(unittest.TestCase):
             )
             row, = ops.records(path)
             self.assertEqual(row["establishment_number"], "0012345678")
-            self.assertIsNone(row["corporate_number"])
+            self.assertIsNone(row["reported_legal_entity_number"])
             self.assertNotIn("phone", row)
             path.write_text("法人番号,事業所番号\n")
             with self.assertRaises(ValueError):

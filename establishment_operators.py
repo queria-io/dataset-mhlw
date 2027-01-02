@@ -73,7 +73,7 @@ def _records(stream: TextIO, filename: str, welfare: bool) -> Iterator[dict]:
         "establishment_number": "事業所番号",
         "name": "事業所の名称" if welfare else "事業所名",
         "service_type": "サービス種別" if welfare else "サービスの種類",
-        "corporate_number": "法人番号",
+        "reported_legal_entity_number": "法人番号",
         "corporate_name": "法人の名称",
         "address": "事業所住所（市区町村）" if welfare else "住所",
     }
