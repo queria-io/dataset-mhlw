@@ -34,6 +34,7 @@ import hellowork
 import institution_lists
 import iryo_joho_net
 import jisatsu
+import establishment_operators
 import kaigo
 import kouseikyoku
 import ndb
@@ -94,6 +95,10 @@ def main() -> None:
     logger.info("2/11: shougai (障害福祉サービス等事業所)")
     rows = shougai.download_and_flatten(SHOUGAI_NDJSON_PATH, SHOUGAI_SOURCE_FILE_PATH)
     logger.info(f"  shougai_establishment.ndjson: {rows} rows")
+
+    for schema in ("long_term_care", "disability_welfare"):
+        rows = establishment_operators.download(schema, WORK_DIR)
+        logger.info(f"  {schema}.establishment_operators: {rows} rows")
 
     logger.info("3/11: ndb (特定健診 検査値分布)")
     rows = ndb.download_and_flatten(NDB_NDJSON_PATH)

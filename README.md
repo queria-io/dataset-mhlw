@@ -244,6 +244,39 @@ WHERE a.prefecture_code = '08' AND a.name_only AND NOT a.after_partial
 ORDER BY a.office_name, a.item_order;
 ```
 
+## 公表時点ごとの事業所と運営法人
+
+- `long_term_care.establishment_operators` は 2025 年 12 月末からの介護サービスです。6 月末と 12 月末の原票を使います。
+- `disability_welfare.establishment_operators` は 2025 年 9 月末からの障害福祉サービスです。3 月末と 9 月末の原票を使います。
+
+各行は原票にある 1 事業所の 1 サービスです。`observed_on` は原票の基準日です。サービスの開始日や終了日、前後の期間の所属は分かりません。原票に行がなくても廃止とは限りません。既存の `establishments` とは取得対象が異なります。検証時の介護の固定ファイル名は 2025 年 12 月末を指し、障害福祉の既存表のサービス一覧には 2026 年 9 月末に追加されたコード 43 がありません。履歴表は掲載ページの各時点のリンクを使います。
+
+[連続した観測を集計する SQL](scripts/operator_observations.sql) は、同じ運営法人を確認した最初と最後の基準日、確認回数、次の確認日を返します。半年おきの基準日が欠けた場合、番号が不明な行や複数の法人が混在する場合、運営法人が替わった場合は区切ります。確認が 1 回なら最初と最後の日付は同じです。次の確認日は最終基準日の半年後の月末で、運営の終了日ではありません。
+
+介護には 3 文字目が A や B の事業所番号があります。文字列のまま扱ってください。[点検用 SQL](scripts/check_establishment_operators.sql) で基準日とサービス数、番号の空欄と想定外の形式、ハッシュの形式、履歴表の全列が一致する重複行の超過数、運営法人が複数の組を確認できます。
+
+事業所番号の先頭のゼロを残し、制度ごとに基準日・サービス種類コード・事業所番号を組にして検索します。法人番号の桁数や検査用数字が合わない値は NULL にします。登記の有無は別途確認してください。同じ組に異なる法人番号がある場合も、候補を一つに絞らずに原票の URL と SHA-256 を残しています。
+
+次の例では、同じ組に複数の法人番号がある件数を調べます。
+
+```sql
+SELECT observed_on, count(*) AS conflicting_keys
+FROM (
+    SELECT observed_on, service_code, establishment_number
+    FROM mhlw.disability_welfare.establishment_operators
+    GROUP BY observed_on, service_code, establishment_number
+    HAVING count(DISTINCT legal_entity_number) > 1
+)
+GROUP BY observed_on
+ORDER BY observed_on;
+```
+
+出典と加工内容
+
+- 厚生労働省の[介護サービス情報公表システム](https://www.mhlw.go.jp/stf/kaigo-kouhyou_opendata.html)から抽出したデータを Queria が加工しました。[厚生労働省の利用規約](https://www.mhlw.go.jp/chosakuken/index.html)と [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/deed.ja) が適用されます。
+- [障害福祉サービス等情報公表システム](https://www.wam.go.jp/content/wamnet/pcpub/top/sfkopendata/)をもとに Queria が加工しました。[システムの利用規約](https://www.wam.go.jp/content/wamnet/pcpub/syogai/shofukupubsys/shofukupubsys02.html)と [PDL 1.0](https://www.digital.go.jp/resources/open_data/public_data_license_v1.0) が適用されます。
+- 両方とも商用利用・加工・再配布ができます。再利用時には出典、加工内容、適用される利用条件を示してください。第三者の権利や個別の制限を確認し、加工結果を原典の提供者が作成したものと誤解させないでください。
+
 ## 介護サービス（long_term_care）
 
 | 列 | 内容 |
